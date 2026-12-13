@@ -1,7 +1,7 @@
 # v13 "LEAKED: THE UNCENSORED DIRECTOR'S CUT" page. Camcorder leak UI (REC, running timecode, file name, scanlines),
 # cold open with a face-flash montage, EXHIBIT chapter cards, keyframed REDACTED bars over every designer bottle,
 # black strips over burned-in designer captions, karaoke captions with bleeped words as redaction blocks,
-# CASE CLOSED stamp and the ANY 3 FOR $109 end card. Usage: gen13.py timeline.json out.html
+# CASE CLOSED stamp and the ANY 3 FOR $129 end card (anchored against $147 for three singles). Usage: gen13.py timeline.json out.html
 # gen13v: the same page for the v13a/b/c variants: "$49 ... THIS CAN'T BE REAL." hook over the first (negative) line,
 # typed deposition Q cards, CASE #0049 file, IT'S REAL stamp, THE $49 SECRET IS OUT end card.
 import json, sys, html
@@ -28,9 +28,11 @@ A(f'tl.to(["#h0","#h1","#h2"],{{opacity:0,duration:0.15}},{r3(HE - 0.15)});')
 qn = 0
 for p in PL:
     if p["kind"] != "q": continue
-    qn += 1; qid = f"q_{p['id']}"; chars = "".join(f'<span id="{qid}c{j}">{html.escape(c) if c != " " else "&#160;"}</span>' for j, c in enumerate(p["txt"]))
+    qn += 1; qid = f"q_{p['id']}"; chars = "".join(f'<span id="{qid}c{j}">{html.escape(c)}</span>' if c != " " else " " for j, c in enumerate(p["txt"]))
     els.append(f'<div id="{qid}" class="qc clip" data-start="{p["s0"]}" data-duration="{r3(p["s1"] - p["s0"])}" data-track-index="7"><i>DEPOSITION · CASE #0049 · Q{qn}</i><b>{chars}</b></div>')
-    for j, c in enumerate(p["txt"]): A(f'tl.fromTo("#{qid}c{j}",{{opacity:0}},{{opacity:1,duration:0.01}},{r3(p["s0"] + 0.2 + j * 0.035)});')
+    for j, c in enumerate(p["txt"]):
+        if c == " ": continue
+        A(f'tl.fromTo("#{qid}c{j}",{{opacity:0}},{{opacity:1,duration:0.01}},{r3(p["s0"] + 0.2 + j * 0.035)});')
 # glitch tear on every cut
 for p in PL[1:] + [dict(s0=END_T, kind="s")]:
     A(f'tl.fromTo("#tear",{{opacity:0.9,y:-40}},{{opacity:0,y:40,duration:0.1,ease:"none",immediateRender:false}},{r3(p["s0"] - 0.02)});')
@@ -43,8 +45,9 @@ for i, p in enumerate(PL):
     if p.get("ch"):
         cid = f"ex_{p['id']}"
         els.append(f'<div id="{cid}" class="ex"><b>{html.escape(p["ch"])}</b><span>{html.escape(p["cht"])}</span></div>')
-        A(f'tl.fromTo("#{cid}",{{x:-60,opacity:0}},{{x:0,opacity:1,duration:0.22,ease:"power3.out"}},{r3(p["s0"])});')
-        A(f'tl.to("#{cid}",{{opacity:0,duration:0.2}},{r3(p["s0"] + 1.5)});')
+        t_ex = max(p["s0"], HE + 0.05)
+        A(f'tl.fromTo("#{cid}",{{x:-60,opacity:0}},{{x:0,opacity:1,duration:0.22,ease:"power3.out"}},{r3(t_ex)});')
+        A(f'tl.to("#{cid}",{{opacity:0,duration:0.2}},{r3(t_ex + 1.5)});')
 # redaction bars (base 100x100 box scaled, label moved separately) and static strips
 bi = 0
 for p in PL:
@@ -57,7 +60,9 @@ for p in PL:
             return (x0 * 1080, y0 * 1920, (x1 - x0) * 1080, (y1 - y0) * 1920)
         x, y, w, h = st(kf[0])
         A(f'tl.set("#{bid}",{{opacity:1,x:{x:.1f},y:{y:.1f},scaleX:{w/100:.4f},scaleY:{h/100:.4f}}},{p["s0"]});')
-        A(f'tl.set("#{lid}",{{opacity:1,x:{x + w/2:.1f},y:{y + min(70, h/2):.1f}}},{p["s0"]});')
+        lop = 1 if w >= 230 else 0                          # no label on thin bars, none under the hook titles
+        A(f'tl.set("#{lid}",{{opacity:{0 if p["s0"] < HE else lop},x:{x + w/2:.1f},y:{y + min(70, h/2):.1f}}},{p["s0"]});')
+        if p["s0"] < HE and lop and end > HE: A(f'tl.set("#{lid}",{{opacity:1}},{r3(HE)});')
         for a_, b_ in zip(kf, kf[1:]):
             x, y, w, h = st(b_); t0 = max(a_[0], p["s0"]); d = b_[0] - t0
             if d <= 0.01: continue
@@ -99,7 +104,7 @@ for k in range(int(END / 1.0)): A(f'tl.set("#dot",{{opacity:{0.15 if k % 2 else 
 A(f'tl.fromTo("#case",{{scale:2.6,opacity:0,rotation:-8}},{{scale:1,opacity:1,rotation:-8,duration:0.14,ease:"power4.in"}},{END_T});')
 A(f'tl.to("#case",{{y:-360,scale:0.62,duration:0.4,ease:"power3.inOut"}},{r3(END_T + 0.75)});')
 A(f'tl.fromTo("#eshade",{{opacity:0}},{{opacity:1,duration:0.3}},{r3(END_T + 0.6)});')
-for sel, d in (("#eo0", 0.7), ("#eo1", 0.8), ("#eo2", 0.9), ("#ep", 1.1), ("#ess", 1.2), ("#eb", 1.35)):
+for sel, d in (("#eo0", 0.7), ("#eo1", 0.8), ("#eo2", 0.9), ("#ev", 1.0), ("#ep", 1.1), ("#ess", 1.2), ("#eb", 1.35)):
     A(f'tl.fromTo("{sel}",{{y:40,opacity:0}},{{y:0,opacity:1,duration:0.3,ease:"power3.out"}},{r3(END_T + d)});')
 A(f'tl.fromTo("#eb",{{scale:1}},{{scale:1.06,duration:0.25,yoyo:true,repeat:1,ease:"sine.inOut"}},{r3(END_T + 1.9)});')
 page = f'''<!doctype html>
@@ -164,9 +169,11 @@ page = f'''<!doctype html>
       .ec {{ position: absolute; left: 120px; width: 740px; text-align: center; opacity: 0; }}
       #eo1 {{ top: 640px; font-size: 60px; letter-spacing: 0.2em; color: #fff; }}
       #eo2 {{ top: 710px; font-family: "Cinzel", serif; font-weight: 700; font-size: 170px; line-height: 1.1; color: var(--gold); }}
-      #ep {{ top: 920px; font-size: 36px; letter-spacing: 0.08em; color: #fff; }}
-      #ess {{ top: 972px; font-size: 28px; letter-spacing: 0.06em; color: #d9d2c4; }}
-      #eb {{ top: 1100px; left: 190px; width: 600px; height: 110px; border-radius: 55px; background: linear-gradient(180deg,#D8B062,#A57B2C); color: #000;
+      #ev {{ top: 912px; font-size: 30px; letter-spacing: 0.14em; color: #d9d2c4; }}
+      #ev s {{ color: #fff; text-decoration-color: var(--gold); text-decoration-thickness: 3px; }}
+      #ep {{ top: 972px; font-size: 36px; letter-spacing: 0.08em; color: #fff; }}
+      #ess {{ top: 1024px; font-size: 28px; letter-spacing: 0.06em; color: #d9d2c4; }}
+      #eb {{ top: 1110px; left: 190px; width: 600px; height: 110px; border-radius: 55px; background: linear-gradient(180deg,#D8B062,#A57B2C); color: #000;
         display: flex; align-items: center; justify-content: center; font-size: 34px; letter-spacing: 0.06em; }}
     </style>
   </head>
@@ -195,7 +202,8 @@ page = f'''<!doctype html>
         <div id="case"><b>IT&#8217;S REAL.</b><i>CASE #0049 · CLOSED</i></div>
         <div id="eo0" class="ec">THE $49 SECRET IS OUT</div>
         <div id="eo1" class="ec">ANY 3 FOR</div>
-        <div id="eo2" class="ec">$109</div>
+        <div id="eo2" class="ec">$129</div>
+        <div id="ev" class="ec">VS <s>$147</s> BOUGHT SEPARATELY</div>
         <div id="ep" class="ec">35% PERFUME OIL · 10+ HOURS</div>
         <div id="ess" class="ec">FREE US SHIPPING · 30-DAY RETURNS</div>
         <div id="eb" class="ec">SHOP WEARVELARIO.COM</div>

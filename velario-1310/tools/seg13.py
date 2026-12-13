@@ -39,7 +39,7 @@ S = {
  "pineapple":   dict(k="ffd64b03", t0=56.08, n=12, bleep=[56.56], strips=[CAP(0.53, 0.63)]),
  "shouldbe":    dict(k="7a428f27", t0=26.40, n=6, bleep=[27.28], strips=[CAP(0.64, 0.73)]),
  "flex":        dict(k="7a428f27", t0=39.44, n=23, bleep=[41.68], fix={"wish.": "wish", "That": "that"}, strips=[CAP(0.64, 0.73)]),
- "notsell":     dict(k="3c04e35e", t0=0.96, n=7, bleep=[1.76]),
+ "notsell":     dict(k="3c04e35e", t0=0.96, n=7, bleep=[1.76], strips=[CAP(0.69, 0.80)]),
  "loveex":      dict(k="3c04e35e", t0=10.48, n=11, bleep=[11.68], fix={"Exclusive.": "Xclusiv."}, strips=[CAP(0.68, 0.8)],
                      bars=[[[10.4, 0.0, 0.15, 0.62, 0.9], [11.9, 0.0, 0.1, 0.6, 0.9], [12.8, 0.0, 0.1, 0.55, 0.9], [13.7, 0.0, 0.4, 0.38, 1.0], [14.6, 0.0, 0.5, 0.27, 1.0], [16.6, 0.0, 0.5, 0.3, 1.0]]]),
  "hefty":       dict(k="f375d82d", t0=29.68, n=11, bleep=[30.48]),

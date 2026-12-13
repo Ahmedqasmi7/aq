@@ -132,8 +132,7 @@ for p in PL:
         for j in range(len(p["txt"])):
             if p["txt"][j] != " ": put(FXB, p["s0"] + 0.2 + j * 0.035, tick(0.5))
     elif p["s0"] > 0.1: put(FXB, p["s0"] - 0.03, glitch(0.5 if V == "b" else 0.6))
-w109 = [w for p in PL for w in p["words"] if "$109" in w[0]]
-if w109: fx("kaching", w109[0][1] + 0.15, 0.9)
+fx("kaching", END_T + 0.9, 0.9)                     # the $129 price lands on the end card
 w49 = [w for p in PL if p["kind"] != "q" for w in p["words"] if "49" in w[0] or "fifty" in w[0].lower()]
 if w49: fx("kaching", w49[0][1] + 0.1, 0.7)
 for p in PL:
@@ -142,7 +141,7 @@ for p in PL:
 BL = np.zeros(N)
 for p in PL:
     for a, b in p["bleeps"]:
-        i, j = int(a * SR), int(b * SR); VO[i:j] = 0; BL[i:j] += bleep((j - i) / SR)[:j - i]
+        i, j = int(a * SR), int(b * SR); VO[i:j] = 0; bb = bleep((j - i) / SR)[:j - i]; BL[i:i + len(bb)] += bb
 VO = VO + 0.12 * sosfilt(butter(2, 200, fs=SR, output="sos"), VO) + 0.3 * sosfilt(butter(2, [2200, 5500], btype="band", fs=SR, output="sos"), VO)
 e = np.sqrt(np.convolve(VO ** 2, np.ones(int(0.05 * SR)) / int(0.05 * SR), "same")) + 1e-6; ref = np.percentile(e[e > 0.01], 70); VO = VO * np.clip((ref / e) ** 0.4, 0.7, 2.0)
 SPK = VO + BL                                       # the bleep sits where the voice was, so it ducks the bed like speech

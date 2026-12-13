@@ -12,17 +12,17 @@ CFG = {
    ("s", "robbing", "EXHIBIT 01", "THE MARKUP"), ("s", "fourhundred"), ("s", "lv500"), ("s", "paying300"), ("s", "creed400"),
    ("s", "notsell", "EXHIBIT 02", "THE [REDACTED]"), ("s", "shouldbe"), ("s", "pineapple"), ("s", "obviously"), ("s", "seebottle"), ("s", "getout"),
    ("s", "spend49", "EXHIBIT 03", "THE $49 SECRET"), ("s", "cannotbeat"), ("s", "underfifty"),
-   ("s", "apart", "EXHIBIT 04", "THE VERDICT"), ("s", "nose"), ("r", "c2276d57"), ("r", "04cee639"), ("r", "44a7c07d"), ("r", "7b013f10")]),
+   ("s", "apart", "EXHIBIT 04", "THE VERDICT"), ("s", "nose"), ("r", "c2276d57"), ("r", "04cee639"), ("r", "7b013f10")]),
  "b": dict(name="THE DEPOSITION", BPM=84, SPD=1.0, grid=0.5, gap=0.15, plan=[
    ("s", "advice"), ("q", "STATE THE PROBLEM."), ("s", "robbing"), ("s", "luxury"),
-   ("q", "WHAT WERE THEY SELLING YOU?"), ("s", "iconic"), ("s", "hardearned"),
+   ("q", "WHAT WERE THEY SELLING YOU?"), ("s", "hardearned"), ("s", "obviously"),
    ("q", "AND WHAT DOES IT COST NOW?"), ("s", "inspired49"), ("s", "only4999l"),
-   ("q", "YOUR VERDICT?"), ("s", "flex"), ("r", "3c04e35e"), ("r", "1249314f"), ("r", "44a7c07d")]),
+   ("q", "YOUR VERDICT?"), ("s", "flex"), ("r", "3c04e35e"), ("r", "1249314f")]),
  "c": dict(name="THE BLEEP BEAT", BPM=96, SPD=1.06, grid=None, gap=0.0, plan=[
    ("s", "hardearned", "TRACK 01", "THE CONFESSION"), ("s", "takeon"), ("s", "pineapple"), ("s", "smelllike"), ("s", "lv500"),
    ("s", "loveex", "TRACK 02", "THE [REDACTED] TAPES"), ("s", "obviously"), ("s", "rougeon"),
    ("s", "shy295", "TRACK 03", "THE $49 SECRET"), ("s", "only4999"), ("s", "inspired49"),
-   ("r", "45b04b7e", "TRACK 04", "THE VERDICT"), ("r", "04cee639"), ("r", "44a7c07d")]),
+   ("r", "45b04b7e", "TRACK 04", "THE VERDICT"), ("r", "04cee639")]),
 }[V]
 OUT = U.R + f"film-hf/assets/d13{V}/"; os.makedirs(OUT, exist_ok=True)
 AUD = f"/tmp/claude-0/s/698467489436/scratchpad/v13{V}/"; os.makedirs(AUD, exist_ok=True)
@@ -77,7 +77,7 @@ for it in pre:
                          ch=it["ch"], cht=it["cht"]))
     T = s0 + it["d"] + CFG["gap"]
     if CFG["grid"]: T = up(T + 0.03, CFG["grid"] * BT)
-END_T = up(T + 0.1, BT); END = round(END_T + 4 * BT * max(1, round(3.6 / (4 * BT))), 3)
+END_T = up(T + 0.1, BT); END = round(END_T + 4.2, 3)
 # render each slot's video to run until the next slot starts
 for i, p in enumerate(plan):
     nxt = plan[i + 1]["s0"] if i + 1 < len(plan) else END_T
