@@ -1,0 +1,10 @@
+# creator UGC footage/voice: keep out of the public repo (usage rights)
+film-hf/assets/a12/
+film-hf/assets/a13/
+film-hf/assets/ugc/
+film-hf/assets/v1[123]_mix.wav
+exports/*RealReviews*
+exports/*Anthem*
+exports/*Leaked*
+reel-src/ugc/
+tools/__pycache__/
