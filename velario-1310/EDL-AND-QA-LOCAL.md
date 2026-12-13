@@ -101,3 +101,30 @@ Decisions logged (no-questions mode)
 - Hook B/C second line set in gold, not steel: steel blue stays reserved for the alcohol moment.
 - Masters are ~71 MB (CRF high quality). Meta and TikTok accept them as is.
 - Nothing posted, uploaded to ad platforms, or launched.
+
+## Reel v3: beat-cut rebuild - 2026-12-13
+
+Ahmed's feedback on v2: abrupt cut at "WATCH.", wrong bottles and a weak image at "Inspired by your favorites", weak end. He wants a high-energy beat-cut reel: each line challenges a belief and exposes the industry, Velario comes in seamlessly, with fast hyper-editing.
+
+Rebuild
+- Voiceover dropped: it set the slow 45s pace. Music-led, 32.5s, with on-screen type locked to the beat.
+- Music: music.wav from 4.59s, so film 0 is a downbeat and the drop lands at 13.0s (frame 390 = white flash, verified).
+- 61 shots, average 0.51s, cut on beats and half-beats. Strobe into the drop (shots shrink 0.4s to 1 frame). Speed-ups of 1.2x to 2x, punch zooms on every cut, impact zooms on downbeats, whip-ins (directional blur plus slide), shakes on the drop, $1,635, NAME? and NOT THE LOGO. Gold flash on $129.
+- Sound effects (synthesized): riser into the drop, sub impacts at 13.0, 22.1 and 28.6, whooshes on whips, ticks on price slams.
+- The 5 Velario hero videos (Aurus, Azur, Imagine, Nomade, Rougeon) replace the bottle cutouts and the trio image. The Sin bottle is no longer used.
+- End card: Rougeon hero full-bleed with VELARIO / ANY 3 FOR $129 / WEARVELARIO.COM / FREE US SHIPPING ON 2+ · 30-DAY RETURNS, held 3.9s.
+
+Script (on screen): YOU PAID $1,635 / MOSTLY ALCOHOL. / THE BILLBOARD? YOU PAID FOR IT. / THE RED CARPET? YOU PAID FOR IT. / THE NAME? THAT'S MOST OF THE PRICE. / SO WHAT'S ACTUALLY IN THE BOTTLE? / WATCH. / [drop] VELARIO / 35% PERFUME OIL / EXTRAIT DE PARFUM / 10+ HOURS ON SKIN / SMALL BATCH, MADE IN USA / INSPIRED BY YOUR FAVORITES. / $1,635 (struck) / ANY 3 / $129, FREE US SHIPPING ON 2+ / DON'T LOVE IT? SEND IT BACK. / PAY FOR THE PERFUME. NOT THE LOGO.
+
+| File | Length | Loudness | True peak |
+|---|---|---|---|
+| Velario-1635-Reel-v3-32s-9x16.mp4 | 32.5s | -14.0 LUFS | -1.7 dB |
+| Velario-1635-Reel-v3-15s-9x16.mp4 | 14.3s | -14.0 LUFS | -1.8 dB |
+| Velario-1635-Reel-v3-32s-4x5.mp4 | 32.5s | -14.0 LUFS | -1.7 dB |
+
+Notes
+- Check: 0 errors. Remaining warnings: a few lines on screen under the reading-time floor (deliberate for this pace; the key offer repeats on the end card). Big words graze the YouTube Shorts right-edge UI zone mid-slam.
+- "THAT'S MOST OF THE PRICE." is opinion-style rhetoric about the name or brand share of a designer price [Likely defensible, not a measured figure]. Swap it if legal wants a softer line.
+- Not yet made for v3: Hook B/C variants. Make them once this cut is approved.
+- reel3_picture.mp4 is rebuilt with tools/conform2.py, audio with tools/mix3.py, and the composition with tools/gen3.py.
+- Nothing posted or launched.
