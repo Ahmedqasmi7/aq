@@ -44,3 +44,26 @@ Brand note: official Velario PNGs print EXTRAIT DE PARFUM in gold; spec says whi
 
 ## Still needed from Flow
 Wrist spray; direct-to-camera "Watch."; dinner "THEY'LL ASK"; optional top-down cold pour.
+
+## Stills cut v1 (rendered in the cloud container, 2026-12-13)
+Ahmed sent 20 real Velario product photos. With those plus the VO stem already in the repo, the film was built and rendered in the container with HyperFrames 0.10.40. Project: velario-1310/film-hf/. Exports: velario-1310/exports/.
+
+| File | Length | Loudness |
+|---|---|---|
+| Velario-1635-Myths-45s-9x16.mp4 | 45.0s | -14.0 LUFS, peak -2.5 dBFS |
+| Velario-1635-Myths-30s-9x16.mp4 | 29.5s (0-4.59, 17.6-27.99, 30.59-45) | -14.0 LUFS |
+| Velario-1635-Myths-15s-9x16.mp4 | 15.0s (0-4.59, 17.6-20.9, 37.34-44.4) | -14.0 LUFS |
+| Velario-1635-Myths-45s-4x5.mp4 | 45.0s (center crop, y 100-1450) | -14.0 LUFS |
+
+Gate 2 checks:
+- Reveal frame equals drop frame: frame 527 is black and frame 528 (17.600s) is the white flash into the trio. The boom in the bed is placed at 17.600s. PASS
+- HyperFrames check: 0 errors. Remaining warnings: TikTok right-rail safe zone on some centered lines, and VO-locked lines under the read-time floor. Brand safe zones (top 12%, bottom 20%) are clear.
+- MYTH stamp: punched on downbeats 4.59, 9.79, 13.04, 15.64 and 27.99, with a 2-frame freeze then a settle. One steel-blue moment: "MOSTLY ALCOHOL" at 11.5s. Two speed ramps: the reveal push and the flip whip.
+- Claims: 35% oil, Extrait, 10+ hours, small batch made in USA, any 3 $129, singles $49, free US shipping on 2+, 30-day returns, "Inspired by your favorites." Designer names appear as text only, with verified prices, and with no logos or bottles. PASS
+- Bottles: real product photos only, never morphed. Trio is Rougeon/Aurus/Sin. EXTRAIT DE PARFUM is white on the 1024px shots and gold-toned on the 2000px shots; the label spec is otherwise consistent.
+
+Calls made (no-questions mode):
+- No designer bottles: there are no real reference photos in the container, so the fallback is typographic price cards. That avoids the 1.4x height rule altogether.
+- Score: The_Prime_Asset.mp3 is only on the Mac, so the bed was synthesized at 92.3 BPM with the same grid (pulse, stamp hits, silence from 16.9 to 17.6, a boom on the drop, a pad) and sidechained under the VO. Swap in the real track in a later pass.
+- Glacial Indifference comes from the npm package typeface-glacial-indifference; Cinzel comes from Google Fonts.
+- Not delivered: the direct-to-camera look, the wrist spray, the pour footage and the Alexa grade (they need footage), plus Hook B/C variants (hook verdict A was used).
