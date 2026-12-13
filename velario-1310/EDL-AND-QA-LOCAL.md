@@ -1,0 +1,46 @@
+# Velario-1635-Myths 45s: local run log (2026-12-13)
+Status: NOT RENDERED. Nothing posted, published or launched.
+
+## Blockers
+1. Renderer: HyperFrames is not installed on the Mac and Claude Code's sandbox there blocks all network. The sandbox exception to install it was refused twice by the auto-mode safety check. No substitute renderer used (brief locks HyperFrames).
+2. VO stem is on branch claude/epic-pasteur-fmjlnk; the Mac sandbox cannot reach GitHub.
+3. Designer refs: retailer and image hosts blocked; only ref_real_creed_aventus.jpg exists locally.
+4. Google Flow: no browser control in this session. 0 generations, 0 credits.
+
+## Price and stock (2026-12-13)
+BR540 Extrait 70ml $495 (Neiman Marcus, Bloomingdale's, Dillard's; Saks sold out) | Aventus 100ml $510 (creedboutique.com, Macy's) | Lost Cherry 100ml $630 (Sephora 2251148, Bloomingdale's, Dillard's) | Total $1,635.
+Shopify: Rougeon 42, Aurus 40, Sin 10 (CONTINUE policy), Rose Xclusiv 61.
+
+## Score: The_Prime_Asset.mp3 (60.58s)
+- 92.3 BPM (period 0.650s), phase 0.036s, bar 2.600s. Brief assumed ~140.
+- Breakdown 39.55-41.00s (about -30 dB); drop onset 41.00s.
+- Music in-point 23.40s -> drop at film 17.600s = frame 528. VO "This is Velario" at 17.65s.
+- Film downbeats: 1.99 4.59 7.19 9.79 12.39 14.99 17.59 20.19 22.79 25.39 27.99 30.59 33.19 35.79 38.39 40.99 43.59.
+- Post-drop: repeat track 43.59-51.39 (3 bars) at a downbeat splice to fill 27.4s.
+
+## Section starts snapped
+01/05 4.59 | 02/05 9.79 | 03/05 13.04 (beat) | 04/05 15.64 (beat) | REVEAL 17.60 | 05/05 27.99 | FLIP 30.59 | CALLBACK 37.34 | END CARD 39.69-45.00
+
+## Gate 1 picks (by content; Flow filenames do not match content)
+| Slot | Clip | Src in-out | Verdict |
+|---|---|---|---|
+| Hook | HyperFrames checkout UI + real bottle photos | | needs refs |
+| Question | Camera_rushing_down_empty_aisle_f57811ca | 0.0-1.3 @1.5x | PASS |
+| Question tags | r3_br540 / r6_creed / r3_lostcherry | 0.5-1.1 | HOLD (ref gate) |
+| 01/05 | billboard 7c589bb9, red carpet 54926ffd, r3_queue, r3_rope, rcpt_test_brass, r5_moneyrain | ~0.7s each | PASS |
+| 02/05 cold | Alcohol_pouring_into_glass_cylinder_0e6c35d0 (ramp), bottling line 15b7dcf1 | 0.0-1.2, 0.8-1.6 | PASS (side angle) |
+| 02/05 warm | Fragrance_oil_dissolving_in_alcohol_b2256ff3 | 0.2-1.0 | PASS |
+| 03/05 | r6_brlabel slider creep | 0.4-2.4 | HOLD (ref gate) |
+| 03/05 spray, 04/05 face, 05/05 dinner | none | | GAP (Flow) |
+| Black beat | rc2_burn | 0.3-1.0 | PASS |
+| Reveal | Oil_drop_hitting_liquid_pool_46e05c2a; Pouring_oil_into_perfume_bottle_4a76e189 | 0.0-1.1; 1.5-3.0 | PASS |
+| Trio | Velario Rougeon/Aurus/Sin transparent PNGs, composite | | PASS |
+| 35% OIL | Oil_drop_sinking_in_liquid_a7dbdac8 | 0.4-2.0 | PASS |
+| 10+ HOURS | Man_resting_wrist_on_desk_02d99e96_1080p | 0.0-3.0 | PASS |
+| SMALL BATCH | rcpt_v_wrist (amber pour, US flag); crimping f5adb2f1 | 0.5-2.5 | PASS |
+
+Rejects: LV Ombre Nomade and Delina clips (not in cart); BR540 EDP clips incl. a $360 tag (wrong product/price); Velario beside BR540 at 1:1 (needs 1.4x); torn MFK-style box; duty-free mixed houses; Lost Cherry with juice over the label; partial luxury storefront name; smashing bottle; one of two conflicting Aventus renders.
+Brand note: official Velario PNGs print EXTRAIT DE PARFUM in gold; spec says white. Kept the photo.
+
+## Still needed from Flow
+Wrist spray; direct-to-camera "Watch."; dinner "THEY'LL ASK"; optional top-down cold pour.
