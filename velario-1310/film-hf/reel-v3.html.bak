@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Cinzel"; src: url("assets/fonts/Cinzel.woff2") format("woff2"); font-weight: 400 900; }
+      @font-face { font-family: "Glacial Indifference"; src: url("assets/fonts/Glacial-700.woff2") format("woff2"); font-weight: 700; }
+      :root { --ground: #050505; --gold: #d4ae66; --ink: #f4f1ea; --steel: #9fc0dc; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; background: var(--ground); overflow: hidden; }
+      #cam { position: absolute; inset: 0; }
+      #pic { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #shade { position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(0,0,0,0.30) 0%, rgba(0,0,0,0.55) 18%, rgba(0,0,0,0.45) 40%, rgba(0,0,0,0.05) 62%, rgba(0,0,0,0.35) 100%); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+      #gflash { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, #f3d48f 0%, #d4ae66 45%, rgba(212,174,102,0) 80%); opacity: 0; mix-blend-mode: screen; }
+      .scene { position: absolute; inset: 0; }
+      .grp { position: absolute; left: 70px; right: 70px; top: 300px; height: 560px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; opacity: 0; }
+      .t { font-family: "Glacial Indifference", sans-serif; font-weight: 700; color: var(--ink); text-align: center; line-height: 1.0; white-space: nowrap;
+        text-shadow: 0 4px 10px rgba(0,0,0,0.65), 0 0 50px rgba(0,0,0,0.6); }
+      .big { font-size: 112px; letter-spacing: 0.01em; }
+      .mid { font-size: 92px; }
+      .huge { font-size: 190px; }
+      .huge2 { font-size: 150px; }
+      .word { font-size: 168px; letter-spacing: 0.1em; }
+      .serif { font-family: "Cinzel", serif; font-weight: 500; }
+      .gold { color: var(--gold); }
+      .steel { color: var(--steel); }
+      .label { font-size: 46px; letter-spacing: 0.3em; color: var(--gold); margin-top: 18px; }
+      .small { font-size: 32px; letter-spacing: 0.12em; color: var(--ink); }
+      #strike { position: absolute; left: 190px; width: 700px; top: 576px; height: 12px; background: rgba(212,174,102,0.95); transform-origin: left center; box-shadow: 0 3px 14px rgba(0,0,0,0.7); }
+      #s-end .e { position: absolute; left: 0; right: 0; text-align: center; color: var(--ink); text-shadow: 0 3px 12px rgba(0,0,0,0.8); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-layout-allow-blank data-start="0" data-duration="32.5" data-width="1080" data-height="1920">
+      <div id="cam">
+        <video id="pic" class="clip" src="assets/reel3_picture.mp4" muted playsinline data-start="0" data-duration="32.5" data-track-index="0"></video>
+      </div>
+      <div id="shade" class="clip" data-start="0" data-duration="32.5" data-track-index="1"></div>
+      <div id="s-type" class="scene clip" data-start="0" data-duration="28.6" data-track-index="2" data-layout-allow-overlap data-layout-allow-occlusion>
+        <div id="g0" class="grp"><div id="g0-0" class="t big">YOU PAID</div><div id="g0-1" class="t huge serif gold">$1,635</div></div><div id="g1" class="grp"><div id="g1-0" class="t big">MOSTLY</div><div id="g1-1" class="t huge2 serif steel">ALCOHOL.</div></div><div id="g2" class="grp"><div id="g2-0" class="t big">THE</div><div id="g2-1" class="t big">BILLBOARD?</div></div><div id="g3" class="grp"><div id="g3-0" class="t big">YOU PAID</div><div id="g3-1" class="t big gold">FOR IT.</div></div><div id="g4" class="grp"><div id="g4-0" class="t big">THE RED</div><div id="g4-1" class="t big">CARPET?</div></div><div id="g5" class="grp"><div id="g5-0" class="t big">YOU PAID</div><div id="g5-1" class="t big gold">FOR IT.</div></div><div id="g6" class="grp"><div id="g6-0" class="t big">THE</div><div id="g6-1" class="t huge serif gold">NAME?</div></div><div id="g7" class="grp"><div id="g7-0" class="t big">THAT&#x27;S MOST</div><div id="g7-1" class="t big gold">OF THE PRICE.</div></div><div id="g8" class="grp"><div id="g8-0" class="t mid">SO WHAT&#x27;S ACTUALLY</div><div id="g8-1" class="t big gold">IN THE BOTTLE?</div></div><div id="g9" class="grp"><div id="g9-0" class="t huge2 serif">WATCH.</div></div><div id="g10" class="grp"><div id="g10-0" class="t word serif gold">VELARIO</div></div><div id="g11" class="grp"><div id="g11-0" class="t huge serif gold">35%</div><div id="g11-1" class="t label">PERFUME OIL</div></div><div id="g12" class="grp"><div id="g12-0" class="t huge2 serif">EXTRAIT</div><div id="g12-1" class="t label">DE PARFUM</div></div><div id="g13" class="grp"><div id="g13-0" class="t huge serif gold">10+</div><div id="g13-1" class="t label">HOURS ON SKIN</div></div><div id="g14" class="grp"><div id="g14-0" class="t big">SMALL BATCH</div><div id="g14-1" class="t label">MADE IN USA</div></div><div id="g15" class="grp"><div id="g15-0" class="t big">INSPIRED BY</div><div id="g15-1" class="t mid gold">YOUR FAVORITES.</div></div><div id="g16" class="grp"><div id="g16-0" class="t huge serif strikeme">$1,635</div></div><div id="g17" class="grp"><div id="g17-0" class="t huge serif">ANY 3</div></div><div id="g18" class="grp"><div id="g18-0" class="t huge serif gold">$129</div><div id="g18-1" class="t label">FREE US SHIPPING ON 2+</div></div><div id="g19" class="grp"><div id="g19-0" class="t mid">DON&#x27;T LOVE IT?</div><div id="g19-1" class="t big gold">SEND IT BACK.</div></div><div id="g20" class="grp"><div id="g20-0" class="t big">PAY FOR</div><div id="g20-1" class="t big gold">THE PERFUME.</div></div><div id="g21" class="grp"><div id="g21-0" class="t big">NOT</div><div id="g21-1" class="t huge2 serif gold">THE LOGO.</div></div>
+        <div id="strike" data-layout-allow-overlap></div>
+      </div>
+      <div id="s-end" class="scene clip" data-start="28.6" data-duration="3.9" data-track-index="3">
+        <div id="e-fade" style="position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(180deg,#050505 0px,#050505 330px,rgba(5,5,5,0.85) 420px,rgba(5,5,5,0) 640px)"></div>
+        <div id="e-w" class="e" style="top:290px;font-family:Cinzel,serif;font-size:124px;letter-spacing:0.12em;color:var(--gold)">VELARIO</div>
+        <div id="e-1" class="e" style="top:440px;font-family:Cinzel,serif;font-size:66px">ANY 3 FOR $129</div>
+        <div id="e-4" class="e" style="top:530px;font-family:Cinzel,serif;font-size:46px;letter-spacing:0.12em">WEARVELARIO.COM</div>
+        <div id="e-2" class="e" style="top:598px;font-family:'Glacial Indifference',sans-serif;font-weight:700;font-size:26px;letter-spacing:0.14em;color:var(--gold)">FREE US SHIPPING ON 2+ · 30-DAY RETURNS</div>
+      </div>
+      <div id="flash" class="clip" data-start="0" data-duration="32.5" data-track-index="4"></div>
+      <div id="gflash" class="clip" data-start="0" data-duration="32.5" data-track-index="5"></div>
+      <audio id="mix" src="assets/audio/reel3_mix.wav" data-start="0" data-duration="32.5"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const F = 1 / 30;
+      tl.set("#flash", { opacity: 0 }, 0); tl.set("#gflash", { opacity: 0 }, 0); tl.set("#cam", { x: 0, y: 0 }, 0);
+      function show(s, a, b) { tl.set(s, { opacity: 1 }, a); tl.set(s, { opacity: 0 }, b - 0.001); }
+      function slam(s, t) { tl.fromTo(s, { opacity: 0, scale: 1.7 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2.2)" }, t); }
+      function up(s, t) { tl.fromTo(s, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out" }, t); }
+      function pop(s, t, a) { tl.fromTo(s, { opacity: a }, { opacity: 0, duration: 0.14, ease: "power2.out" }, t); }
+      function shake(t, d, amp) { const n = Math.round(d / F); for (let i = 0; i < n; i++) { const k = amp * (1 - i / n);
+        tl.set("#cam", { x: (i % 2 ? 1 : -1) * k * ((i * 7) % 3 + 1) / 3, y: (i % 3 - 1) * k * 0.7 }, t + i * F); } tl.set("#cam", { x: 0, y: 0 }, t + n * F); }
+            tl.fromTo("#pic",{x:0,scale:1.22},{x:0,scale:1.0,duration:0.3,ease:"expo.out"},0.0);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:0.025,ease:"none",immediateRender:false},0.3);
+      tl.fromTo("#pic",{x:0,scale:1.0},{x:0,scale:1.07,duration:0.325,ease:"none"},0.325);
+      tl.fromTo("#pic",{x:-90,scale:1.14},{x:0,scale:1.04,duration:0.18,ease:"expo.out"},0.65);
+      tl.fromTo("#pic",{scale:1.04},{scale:1.09,duration:0.47,ease:"none",immediateRender:false},0.83);
+      tl.fromTo("#pic",{x:-90,scale:1.14},{x:0,scale:1.04,duration:0.18,ease:"expo.out"},1.3);
+      tl.fromTo("#pic",{scale:1.04},{scale:1.09,duration:0.47,ease:"none",immediateRender:false},1.48);
+      tl.fromTo("#pic",{x:0,scale:1.1},{x:0,scale:1.02,duration:0.65,ease:"none"},1.95);
+      tl.fromTo("#pic",{x:-90,scale:1.14},{x:0,scale:1.04,duration:0.18,ease:"expo.out"},2.6);
+      tl.fromTo("#pic",{scale:1.04},{scale:1.09,duration:0.47,ease:"none",immediateRender:false},2.78);
+      tl.fromTo("#pic",{x:0,scale:1.1},{x:0,scale:1.02,duration:0.65,ease:"none"},3.25);
+      tl.fromTo("#pic",{x:-90,scale:1.14},{x:0,scale:1.04,duration:0.18,ease:"expo.out"},3.9);
+      tl.fromTo("#pic",{scale:1.04},{scale:1.09,duration:0.145,ease:"none",immediateRender:false},4.08);
+      tl.fromTo("#pic",{x:0,scale:1.1},{x:0,scale:1.02,duration:0.325,ease:"none"},4.225);
+      tl.fromTo("#pic",{x:0,scale:1.0},{x:0,scale:1.07,duration:0.65,ease:"none"},4.55);
+      tl.fromTo("#pic",{x:-90,scale:1.14},{x:0,scale:1.04,duration:0.18,ease:"expo.out"},5.2);
+      tl.fromTo("#pic",{scale:1.04},{scale:1.09,duration:0.47,ease:"none",immediateRender:false},5.38);
+      tl.fromTo("#pic",{x:0,scale:1.0},{x:0,scale:1.07,duration:0.65,ease:"none"},5.85);
+      tl.fromTo("#pic",{x:-90,scale:1.14},{x:0,scale:1.04,duration:0.18,ease:"expo.out"},6.5);
+      tl.fromTo("#pic",{scale:1.04},{scale:1.09,duration:0.145,ease:"none",immediateRender:false},6.68);
+      tl.fromTo("#pic",{x:0,scale:1.0},{x:0,scale:1.07,duration:0.325,ease:"none"},6.825);
+      tl.fromTo("#pic",{x:0,scale:1.1},{x:0,scale:1.02,duration:0.65,ease:"none"},7.15);
+      tl.fromTo("#pic",{x:-90,scale:1.14},{x:0,scale:1.04,duration:0.18,ease:"expo.out"},7.8);
+      tl.fromTo("#pic",{scale:1.04},{scale:1.09,duration:0.47,ease:"none",immediateRender:false},7.98);
+      tl.fromTo("#pic",{x:0,scale:1.1},{x:0,scale:1.02,duration:0.65,ease:"none"},8.45);
+      tl.fromTo("#pic",{x:-90,scale:1.14},{x:0,scale:1.04,duration:0.18,ease:"expo.out"},9.1);
+      tl.fromTo("#pic",{scale:1.04},{scale:1.09,duration:0.145,ease:"none",immediateRender:false},9.28);
+      tl.fromTo("#pic",{x:0,scale:1.1},{x:0,scale:1.02,duration:0.325,ease:"none"},9.425);
+      tl.fromTo("#pic",{x:0,scale:1.0},{x:0,scale:1.07,duration:0.65,ease:"none"},9.75);
+      tl.fromTo("#pic",{x:-90,scale:1.14},{x:0,scale:1.04,duration:0.18,ease:"expo.out"},10.4);
+      tl.fromTo("#pic",{scale:1.04},{scale:1.09,duration:0.47,ease:"none",immediateRender:false},10.58);
+      tl.fromTo("#pic",{x:0,scale:1.0},{x:0,scale:1.07,duration:0.65,ease:"none"},11.05);
+      tl.fromTo("#pic",{x:0,scale:1.1},{x:0,scale:1.02,duration:0.4,ease:"none"},11.7);
+      tl.fromTo("#pic",{x:0,scale:1.0},{x:0,scale:1.07,duration:0.3,ease:"none"},12.1);
+      tl.fromTo("#pic",{x:0,scale:1.1},{x:0,scale:1.02,duration:0.2,ease:"none"},12.4);
+      tl.fromTo("#pic",{x:0,scale:1.0},{x:0,scale:1.07,duration:0.133,ease:"none"},12.6);
+      tl.fromTo("#pic",{x:0,scale:1.1},{x:0,scale:1.02,duration:0.1,ease:"none"},12.733);
+      tl.fromTo("#pic",{x:0,scale:1.0},{x:0,scale:1.07,duration:0.067,ease:"none"},12.833);
+      tl.fromTo("#pic",{x:0,scale:1.1},{x:0,scale:1.02,duration:0.05,ease:"none"},12.9);
+      tl.fromTo("#pic",{x:0,scale:1.0},{x:0,scale:1.07,duration:0.017,ease:"none"},12.95);
+      tl.fromTo("#pic",{x:0,scale:1.22},{x:0,scale:1.0,duration:0.3,ease:"expo.out"},13.0);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:0.35,ease:"none",immediateRender:false},13.3);
+      tl.fromTo("#pic",{x:-90,scale:1.14},{x:0,scale:1.04,duration:0.18,ease:"expo.out"},13.65);
+      tl.fromTo("#pic",{scale:1.04},{scale:1.09,duration:0.47,ease:"none",immediateRender:false},13.83);
+      tl.fromTo("#pic",{x:-90,scale:1.14},{x:0,scale:1.04,duration:0.18,ease:"expo.out"},14.3);
+      tl.fromTo("#pic",{scale:1.04},{scale:1.09,duration:0.47,ease:"none",immediateRender:false},14.48);
+      tl.fromTo("#pic",{x:0,scale:1.1},{x:0,scale:1.02,duration:0.65,ease:"none"},14.95);
+      tl.fromTo("#pic",{x:-90,scale:1.14},{x:0,scale:1.04,duration:0.18,ease:"expo.out"},15.6);
+      tl.fromTo("#pic",{scale:1.04},{scale:1.09,duration:0.47,ease:"none",immediateRender:false},15.78);
+      tl.fromTo("#pic",{x:0,scale:1.1},{x:0,scale:1.02,duration:0.65,ease:"none"},16.25);
+      tl.fromTo("#pic",{x:-90,scale:1.14},{x:0,scale:1.04,duration:0.18,ease:"expo.out"},16.9);
+      tl.fromTo("#pic",{scale:1.04},{scale:1.09,duration:0.47,ease:"none",immediateRender:false},17.08);
+      tl.fromTo("#pic",{x:0,scale:1.1},{x:0,scale:1.02,duration:0.65,ease:"none"},17.55);
+      tl.fromTo("#pic",{x:-90,scale:1.14},{x:0,scale:1.04,duration:0.18,ease:"expo.out"},18.2);
+      tl.fromTo("#pic",{scale:1.04},{scale:1.09,duration:0.47,ease:"none",immediateRender:false},18.38);
+      tl.fromTo("#pic",{x:0,scale:1.1},{x:0,scale:1.02,duration:0.65,ease:"none"},18.85);
+      tl.fromTo("#pic",{x:-90,scale:1.14},{x:0,scale:1.04,duration:0.18,ease:"expo.out"},19.5);
+      tl.fromTo("#pic",{scale:1.04},{scale:1.09,duration:0.145,ease:"none",immediateRender:false},19.68);
+      tl.fromTo("#pic",{x:0,scale:1.1},{x:0,scale:1.02,duration:0.325,ease:"none"},19.825);
+      tl.fromTo("#pic",{x:0,scale:1.0},{x:0,scale:1.07,duration:0.325,ease:"none"},20.15);
+      tl.fromTo("#pic",{x:0,scale:1.1},{x:0,scale:1.02,duration:0.325,ease:"none"},20.475);
+      tl.fromTo("#pic",{x:-90,scale:1.14},{x:0,scale:1.04,duration:0.18,ease:"expo.out"},20.8);
+      tl.fromTo("#pic",{scale:1.04},{scale:1.09,duration:0.47,ease:"none",immediateRender:false},20.98);
+      tl.fromTo("#pic",{x:-90,scale:1.14},{x:0,scale:1.04,duration:0.18,ease:"expo.out"},21.45);
+      tl.fromTo("#pic",{scale:1.04},{scale:1.09,duration:0.47,ease:"none",immediateRender:false},21.63);
+      tl.fromTo("#pic",{x:-90,scale:1.14},{x:0,scale:1.04,duration:0.18,ease:"expo.out"},22.1);
+      tl.fromTo("#pic",{scale:1.04},{scale:1.09,duration:0.47,ease:"none",immediateRender:false},22.28);
+      tl.fromTo("#pic",{x:-90,scale:1.14},{x:0,scale:1.04,duration:0.18,ease:"expo.out"},22.75);
+      tl.fromTo("#pic",{scale:1.04},{scale:1.09,duration:0.47,ease:"none",immediateRender:false},22.93);
+      tl.fromTo("#pic",{x:-90,scale:1.14},{x:0,scale:1.04,duration:0.18,ease:"expo.out"},23.4);
+      tl.fromTo("#pic",{scale:1.04},{scale:1.09,duration:0.47,ease:"none",immediateRender:false},23.58);
+      tl.fromTo("#pic",{x:0,scale:1.1},{x:0,scale:1.02,duration:0.65,ease:"none"},24.05);
+      tl.fromTo("#pic",{x:-90,scale:1.14},{x:0,scale:1.04,duration:0.18,ease:"expo.out"},24.7);
+      tl.fromTo("#pic",{scale:1.04},{scale:1.09,duration:0.47,ease:"none",immediateRender:false},24.88);
+      tl.fromTo("#pic",{x:0,scale:1.1},{x:0,scale:1.02,duration:0.65,ease:"none"},25.35);
+      tl.fromTo("#pic",{x:0,scale:1.22},{x:0,scale:1.0,duration:0.3,ease:"expo.out"},26.0);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:0.35,ease:"none",immediateRender:false},26.3);
+      tl.fromTo("#pic",{x:-90,scale:1.14},{x:0,scale:1.04,duration:0.18,ease:"expo.out"},26.65);
+      tl.fromTo("#pic",{scale:1.04},{scale:1.09,duration:0.145,ease:"none",immediateRender:false},26.83);
+      tl.fromTo("#pic",{x:0,scale:1.0},{x:0,scale:1.07,duration:0.325,ease:"none"},26.975);
+      tl.fromTo("#pic",{x:-90,scale:1.14},{x:0,scale:1.04,duration:0.18,ease:"expo.out"},27.3);
+      tl.fromTo("#pic",{scale:1.04},{scale:1.09,duration:0.145,ease:"none",immediateRender:false},27.48);
+      tl.fromTo("#pic",{x:0,scale:1.0},{x:0,scale:1.07,duration:0.325,ease:"none"},27.625);
+      tl.fromTo("#pic",{x:0,scale:1.1},{x:0,scale:1.02,duration:0.325,ease:"none"},27.95);
+      tl.fromTo("#pic",{x:0,scale:1.0},{x:0,scale:1.07,duration:0.325,ease:"none"},28.275);
+      tl.fromTo("#pic",{x:-90,scale:1.14},{x:0,scale:1.04,duration:0.18,ease:"expo.out"},28.6);
+      tl.fromTo("#pic",{scale:1.04},{scale:1.09,duration:3.72,ease:"none",immediateRender:false},28.78);
+            show("#g0",0.0,1.3);
+      slam("#g0-0",0.0);
+      slam("#g0-1",0.65);
+      show("#g1",1.3,2.6);
+      slam("#g1-0",1.3);
+      slam("#g1-1",1.625);
+      show("#g2",2.6,3.9);
+      slam("#g2-0",2.6);
+      slam("#g2-1",2.763);
+      show("#g3",3.9,5.2);
+      slam("#g3-0",3.9);
+      slam("#g3-1",4.225);
+      show("#g4",5.2,6.5);
+      slam("#g4-0",5.2);
+      slam("#g4-1",5.363);
+      show("#g5",6.5,7.8);
+      slam("#g5-0",6.5);
+      slam("#g5-1",6.825);
+      show("#g6",7.8,9.1);
+      slam("#g6-0",7.8);
+      slam("#g6-1",7.963);
+      show("#g7",9.1,10.4);
+      slam("#g7-0",9.1);
+      slam("#g7-1",9.263);
+      show("#g8",10.4,11.7);
+      slam("#g8-0",10.4);
+      slam("#g8-1",10.563);
+      show("#g9",11.7,12.967);
+      slam("#g9-0",11.7);
+      show("#g10",13.0,14.3);
+      slam("#g10-0",13.0);
+      show("#g11",14.3,15.6);
+      slam("#g11-0",14.3);
+      up("#g11-1",14.45);
+      show("#g12",15.6,16.9);
+      slam("#g12-0",15.6);
+      up("#g12-1",15.75);
+      show("#g13",16.9,18.2);
+      slam("#g13-0",16.9);
+      up("#g13-1",17.05);
+      show("#g14",18.2,19.5);
+      slam("#g14-0",18.2);
+      up("#g14-1",18.363);
+      show("#g15",19.5,20.8);
+      slam("#g15-0",19.5);
+      slam("#g15-1",19.825);
+      show("#g16",20.8,21.45);
+      slam("#g16-0",20.8);
+      show("#g17",21.45,22.1);
+      slam("#g17-0",21.45);
+      show("#g18",22.1,23.4);
+      slam("#g18-0",22.1);
+      up("#g18-1",22.45);
+      show("#g19",23.4,24.7);
+      slam("#g19-0",23.4);
+      slam("#g19-1",23.725);
+      show("#g20",24.7,26.0);
+      slam("#g20-0",24.7);
+      slam("#g20-1",24.863);
+      show("#g21",26.0,27.3);
+      slam("#g21-0",26.0);
+      slam("#g21-1",26.325);
+      tl.fromTo("#strike",{scaleX:0},{scaleX:1,duration:0.12,ease:"power3.in"},21.125);
+      tl.set("#strike",{opacity:0},21.449);
+      // strobe into the drop
+      [12.1, 12.4, 12.6, 12.733, 12.833, 12.9, 12.95].forEach(t => pop("#flash", t, 0.35));
+      [12.1, 12.4, 12.6, 12.733, 12.833, 12.9].forEach(t => tl.fromTo("#g9-0", { scale: 1.25 }, { scale: 1, duration: 0.045, ease: "power2.out" }, t));
+      // drop
+      tl.fromTo("#flash", { opacity: 0.95 }, { opacity: 0, duration: 0.3, ease: "power2.out" }, 13.0);
+      shake(13.0, 0.45, 26);
+      shake(22.1, 0.25, 14); tl.fromTo("#gflash", { opacity: 0.75 }, { opacity: 0, duration: 0.35, ease: "power2.out" }, 22.1);
+      shake(0.65, 0.2, 12); shake(7.963, 0.2, 10); shake(26.325, 0.25, 12);
+      // end card: rig drops the frame so the bottle sits under the type
+      tl.set("#cam", { x: 0, y: 300 }, 28.6);
+      tl.fromTo("#flash", { opacity: 0.6 }, { opacity: 0, duration: 0.25 }, 28.6);
+      tl.fromTo("#e-w", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out" }, 28.6);
+      up("#e-1", 28.925); up("#e-2", 29.25); up("#e-4", 29.25);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
