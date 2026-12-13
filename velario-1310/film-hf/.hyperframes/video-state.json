@@ -3627,11 +3627,11 @@
   },
   "renders": {
     "latest": {
-      "id": "3bc34ba3-58c9-47dd-b566-59513c343653",
-      "completedAt": 1797150324923,
-      "output": "/tmp/claude-0/s/698467489436/scratchpad/v4raw.mp4",
+      "id": "c3541cfe-9d64-4e3c-8200-4ba8bfbb30fa",
+      "completedAt": 1797152008285,
+      "output": "/tmp/claude-0/s/698467489436/scratchpad/v5raw.mp4",
       "status": "completed",
-      "revision": "825537df-f243-4476-88d6-f193031dc8dc"
+      "revision": null
     },
     "retainedRevisions": [
       "825537df-f243-4476-88d6-f193031dc8dc",
