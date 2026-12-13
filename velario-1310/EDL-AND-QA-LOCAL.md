@@ -67,3 +67,10 @@ Calls made (no-questions mode):
 - Score: The_Prime_Asset.mp3 is only on the Mac, so the bed was synthesized at 92.3 BPM with the same grid (pulse, stamp hits, silence from 16.9 to 17.6, a boom on the drop, a pad) and sidechained under the VO. Swap in the real track in a later pass.
 - Glacial Indifference comes from the npm package typeface-glacial-indifference; Cinzel comes from Google Fonts.
 - Not delivered: the direct-to-camera look, the wrist spray, the pour footage and the Alexa grade (they need footage), plus Hook B/C variants (hook verdict A was used).
+
+## Hook variants (2026-12-13)
+There was no Hook B/C copy anywhere in the repo or on the Mac, so I wrote it. Only the first 1.2s differs; the rest is the master.
+- A (master, Velario-1635-Myths-45s-9x16.mp4): "YOUR $1,635 PERFUME IS / MOSTLY ALCOHOL."
+- B (-HookB.mp4): "DON'T PRESS ADD TO CART. / NOT YET." It matches the VO "Don't press that."
+- C (-HookC.mp4): "WHAT $1,635 ACTUALLY BUYS / MOSTLY THE NAME." First draft "A NAME. NOT A SCENT." was rejected as a false literal claim.
+All three are at -14.0 LUFS. Lint: 0 errors.
