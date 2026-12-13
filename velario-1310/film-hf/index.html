@@ -11,213 +11,158 @@
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: #030303; }
       #root { position: relative; width: 100%; height: 100%; background: #030303; overflow: hidden; }
-      #cam { position: absolute; inset: 0; }
+      #zoom, #cam { position: absolute; inset: 0; }
       #pic { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
-      #shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.42) 34%, rgba(0,0,0,0.0) 58%, rgba(0,0,0,0.30) 100%); }
+      #shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.42) 36%, rgba(0,0,0,0.0) 60%, rgba(0,0,0,0.35) 100%); }
       #vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%); }
-      #glow { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(214,178,106,0.55) 0%, rgba(214,178,106,0) 65%); mix-blend-mode: screen; opacity: 0; }
-      #hair { position: absolute; left: 140px; right: 140px; top: 959px; height: 2px; background: linear-gradient(90deg, rgba(214,178,106,0), #d6b26a, rgba(214,178,106,0)); transform-origin: 50% 50%; opacity: 0; }
+      #glow { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 38%, rgba(214,178,106,0.55) 0%, rgba(214,178,106,0) 65%); mix-blend-mode: screen; opacity: 0; }
       .scene { position: absolute; inset: 0; }
-      .grp { position: absolute; left: 60px; right: 60px; top: 380px; height: 520px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; opacity: 0; }
-      .t { font-family: "Cinzel", serif; font-weight: 500; color: var(--ink); text-align: center; line-height: 1.05; white-space: nowrap; letter-spacing: 0.06em;
-        text-shadow: 0 2px 18px rgba(0,0,0,0.75), 0 0 60px rgba(0,0,0,0.5); }
-      .cap { font-size: 68px; }
-      .capL { font-size: 86px; font-weight: 600; }
-      .lux { font-size: 62px; letter-spacing: 0.1em; }
-      .luxL { font-size: 76px; letter-spacing: 0.06em; font-weight: 600; }
-      .huge { font-size: 150px; font-weight: 600; letter-spacing: 0.04em; }
+      .grp { position: absolute; left: 50px; right: 50px; top: 280px; height: 600px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; opacity: 0; }
+      .t { font-family: "Cinzel", serif; font-weight: 500; color: var(--ink); text-align: center; line-height: 1.05; white-space: nowrap; letter-spacing: 0.05em;
+        text-shadow: 0 2px 18px rgba(0,0,0,0.8), 0 0 60px rgba(0,0,0,0.55); }
+      .cap { font-size: 62px; }
+      .capL { font-size: 80px; font-weight: 600; }
+      .lux { font-size: 52px; letter-spacing: 0.06em; }
+      .luxL { font-size: 60px; letter-spacing: 0.03em; font-weight: 600; }
+      .huge { font-size: 118px; font-weight: 600; letter-spacing: 0.03em; }
       .num { font-size: 230px; font-weight: 500; color: var(--gold); letter-spacing: 0.02em; }
-      .w { color: var(--ink); font-size: 200px; }
+      .brand { font-size: 132px; font-weight: 500; color: var(--gold); letter-spacing: 0.1em; padding-left: 0.1em; }
       .gold { color: var(--gold); }
-      .label { font-family: "Glacial Indifference", sans-serif; font-weight: 700; font-size: 42px; letter-spacing: 0.36em; color: var(--ink); padding-left: 0.36em; }
-      .ko { position: absolute; inset: 0; background: #000; color: #fff; display: flex; align-items: center; justify-content: center; text-align: center;
-        font-family: "Cinzel", serif; font-weight: 800; line-height: 1.05; letter-spacing: 0.03em; mix-blend-mode: multiply; opacity: 0; padding-bottom: 260px; }
-      .kl { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; color: transparent;
-        font-family: "Cinzel", serif; font-weight: 800; line-height: 1.05; letter-spacing: 0.03em; -webkit-text-stroke: 1.5px rgba(214,178,106,0.9); opacity: 0; padding-bottom: 260px; }
-      #s-end .e { position: absolute; left: 0; right: 0; text-align: center; color: var(--ink); text-shadow: 0 3px 14px rgba(0,0,0,0.85); }
+      .label { font-family: "Glacial Indifference", sans-serif; font-weight: 700; font-size: 40px; letter-spacing: 0.3em; color: var(--ink); padding-left: 0.3em; }
+      .e { position: absolute; left: 0; right: 0; text-align: center; color: var(--ink); text-shadow: 0 3px 14px rgba(0,0,0,0.85); }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-layout-allow-blank data-start="0" data-duration="52.536" data-width="1080" data-height="1920">
-      <div id="cam">
-        <video id="pic" class="clip" src="assets/reel7_picture.mp4" muted playsinline data-start="0" data-duration="52.536" data-track-index="0"></video>
+    <div id="root" data-composition-id="main" data-layout-allow-blank data-start="0" data-duration="33.998" data-width="1080" data-height="1920">
+      <div id="zoom"><div id="cam">
+        <video id="pic" class="clip" src="assets/reel8_picture.mp4" muted playsinline data-start="0" data-duration="33.998" data-track-index="0"></video>
+      </div></div>
+      <div id="shade" class="clip" data-start="0" data-duration="33.998" data-track-index="1"></div>
+      <div id="vig" class="clip" data-start="0" data-duration="33.998" data-track-index="2"></div>
+      <div id="s-type" class="scene clip" data-start="0" data-duration="33.998" data-track-index="3" data-layout-allow-overlap data-layout-allow-occlusion>
+        <div id="g0" class="grp"><div id="g0-0" class="t num">$1,635</div></div><div id="g1" class="grp"><div id="g1-0" class="t cap">FOR THREE BOTTLES OF</div><div id="g1-1" class="t capL">DESIGNER PERFUME.</div></div><div id="g2" class="grp"><div id="g2-0" class="t cap">MOST OF IT?</div></div><div id="g3" class="grp"><div id="g3-0" class="t huge">ALCOHOL.</div></div><div id="g4" class="grp"><div id="g4-0" class="t cap">THE REST?</div></div><div id="g5" class="grp"><div id="g5-0" class="t capL">A BILLBOARD.</div></div><div id="g6" class="grp"><div id="g6-0" class="t capL">A RED CARPET.</div></div><div id="g7" class="grp"><div id="g7-0" class="t capL">A FAMOUS FACE.</div></div><div id="g8" class="grp"><div id="g8-0" class="t cap">YOU&#x27;RE NOT PAYING</div><div id="g8-1" class="t cap">FOR THE SCENT.</div></div><div id="g9" class="grp"><div id="g9-0" class="t cap">YOU&#x27;RE PAYING FOR</div><div id="g9-1" class="t huge gold">THE NAME.</div></div><div id="g10" class="grp"><div id="g10-0" class="t lux">WE&#x27;RE THE BRAND</div><div id="g10-1" class="t lux">THE DESIGNER HOUSES</div><div id="g10-2" class="t luxL gold">DON&#x27;T WANT</div><div id="g10-3" class="t luxL gold">YOU TO FIND.</div></div><div id="g11" class="grp"><div id="g11-0" class="t num">35%</div><div id="g11-1" class="t label">PERFUME OIL</div></div><div id="g12" class="grp"><div id="g12-0" class="t luxL gold">EXTRAIT</div><div id="g12-1" class="t label">DE PARFUM</div></div><div id="g13" class="grp"><div id="g13-0" class="t num">10+</div><div id="g13-1" class="t label">HOURS ON SKIN</div></div><div id="g14" class="grp"><div id="g14-0" class="t lux">INSPIRED BY</div><div id="g14-1" class="t lux">THE SCENTS</div><div id="g14-2" class="t luxL gold">YOU ALREADY LOVE.</div></div><div id="g15" class="grp"><div id="g15-0" class="t num">1/6</div><div id="g15-1" class="t label">OF THE COST</div></div><div id="g16" class="grp"><div id="g16-0" class="t brand">VELARIO</div><div id="g16-1" class="t label">FRAGRANCES</div><div id="g16-2" class="t lux">DESIGNER-INSPIRED</div><div id="g16-3" class="t luxL gold">EXTRAITS THAT LAST.</div></div><div id="g17" class="grp" style="top:200px;height:540px"><div id="g17-0" class="t lux">SO...</div><div id="g17-1" class="t luxL">WILL YOU STILL SPEND</div><div id="g17-2" class="t luxL">YOUR HARD-EARNED</div><div id="g17-3" class="t luxL">MONEY</div><div id="g17-4" class="t huge gold">ON A NAME?</div></div>
       </div>
-      <div id="shade" class="clip" data-start="0" data-duration="52.536" data-track-index="1"></div>
-      <div id="vig" class="clip" data-start="0" data-duration="52.536" data-track-index="2"></div>
-      <div id="dim" class="clip" data-start="0" data-duration="48.201" data-track-index="7" style="position:absolute;inset:0;background:#030303;opacity:0"></div>
-      <div id="s-type" class="scene clip" data-start="0" data-duration="48.201" data-track-index="3" data-layout-allow-overlap data-layout-allow-occlusion>
-        <div id="g0" class="grp"><div id="g0-0" class="t cap">THREE BOTTLES OF</div><div id="g0-1" class="t cap">DESIGNER PERFUME.</div></div><div id="g1" class="grp"><div id="g1-0" class="t cap">NOW ASK YOURSELF</div><div id="g1-1" class="t cap gold">WHAT DID YOU PAY FOR?</div></div><div id="g2" class="grp"><div id="g2-0" class="t cap">MOST OF WHAT&#x27;S INSIDE</div></div><div id="g3" class="grp"><div id="g3-0" class="t cap">THE REST?</div></div><div id="g4" class="grp"><div id="g4-0" class="t capL">A BILLBOARD.</div></div><div id="g5" class="grp"><div id="g5-0" class="t capL">A RED CARPET.</div></div><div id="g6" class="grp"><div id="g6-0" class="t capL">A FAMOUS FACE.</div></div><div id="g7" class="grp"><div id="g7-0" class="t cap">AND A NAME</div><div id="g7-1" class="t capL gold">YOU WERE TAUGHT</div><div id="g7-2" class="t capL gold">TO WANT.</div></div><div id="g8" class="grp"><div id="g8-0" class="t cap">SO WHO CHOSE</div><div id="g8-1" class="t capL">THAT BOTTLE?</div></div><div id="g9" class="grp"><div id="g9-0" class="t huge">YOU...</div></div><div id="g10" class="grp"><div id="g10-0" class="t huge gold">OR THEM?</div></div><div id="g11" class="grp"><div id="g11-0" class="t lux">THE BRAND</div><div id="g11-1" class="t lux">THE DESIGNER HOUSES</div><div id="g11-2" class="t luxL gold">DON&#x27;T WANT</div><div id="g11-3" class="t luxL gold">YOU TO FIND.</div></div><div id="g12" class="grp"><div id="g12-0" class="t num">35%</div><div id="g12-1" class="t label">PERFUME OIL</div></div><div id="g13" class="grp"><div id="g13-0" class="t luxL gold">EXTRAIT</div><div id="g13-1" class="t label">DE PARFUM</div></div><div id="g14" class="grp"><div id="g14-0" class="t num">10+</div><div id="g14-1" class="t label">HOURS ON SKIN</div></div><div id="g15" class="grp"><div id="g15-0" class="t lux">INSPIRED BY</div><div id="g15-1" class="t lux">THE SCENTS</div><div id="g15-2" class="t luxL gold">YOU ALREADY LOVE.</div></div><div id="g16" class="grp"><div id="g16-0" class="t num">1/6</div><div id="g16-1" class="t label">OF THE COST</div></div><div id="g17" class="grp"><div id="g17-0" class="t num w">ANY 3</div></div><div id="g18" class="grp"><div id="g18-0" class="t num">$129</div></div><div id="g19" class="grp"><div id="g19-0" class="t lux">NOW YOU KNOW.</div></div><div id="g20" class="grp"><div id="g20-0" class="t lux">SO...</div><div id="g20-1" class="t luxL">WHAT WILL YOU</div><div id="g20-2" class="t luxL gold">PAY FOR</div></div><div id="g21" class="grp"><div id="g21-0" class="t huge gold">NEXT?</div></div>
-        <div id="hair"></div>
+      <div id="s-end" class="scene clip" data-start="30.407" data-duration="3.591" data-track-index="4">
+        <div id="e-band" style="position:absolute;left:0;right:0;top:700px;height:300px;background:linear-gradient(180deg,rgba(3,3,3,0) 0%,rgba(3,3,3,0.82) 25%,rgba(3,3,3,0.82) 75%,rgba(3,3,3,0) 100%)"></div>
+        <div id="e-1" class="e" style="top:770px;font-family:Cinzel,serif;font-size:52px;letter-spacing:0.08em">ANY 3 FOR $129</div>
+        <div id="e-4" class="e" style="top:842px;font-family:Cinzel,serif;font-size:40px;letter-spacing:0.14em">WEARVELARIO.COM</div>
+        <div id="e-2" class="e" style="top:902px;font-family:'Glacial Indifference',sans-serif;font-weight:700;font-size:26px;letter-spacing:0.1em;color:var(--gold)">FREE US SHIPPING ON 2+ · 30-DAY RETURNS</div>
       </div>
-      <div id="s-ko" class="scene clip" data-start="0" data-duration="48.201" data-track-index="4" data-layout-allow-overlap data-layout-allow-occlusion>
-        <div id="ko0" class="ko" style="font-size:200px;background:rgba(0,0,0,0.68)">$1,635</div><div id="kl0" class="kl" style="font-size:200px">$1,635</div><div id="ko1" class="ko" style="font-size:150px;background:rgba(0,0,0,0.62)">ALCOHOL.</div><div id="kl1" class="kl" style="font-size:150px">ALCOHOL.</div><div id="ko2" class="ko" style="font-size:170px;background:#000">VELARIO</div><div id="kl2" class="kl" style="font-size:170px">VELARIO</div>
-      </div>
-      <div id="s-end" class="scene clip" data-start="48.201" data-duration="4.335" data-track-index="5">
-        <div id="e-fade" style="position:absolute;left:0;right:0;top:0;height:700px;background:linear-gradient(180deg,#030303 0px,#030303 360px,rgba(3,3,3,0.85) 470px,rgba(3,3,3,0) 700px)"></div>
-        <div id="e-mask" style="position:absolute;left:0;right:0;top:1414px;bottom:0;background:linear-gradient(180deg,rgba(3,3,3,0) 0px,#030303 12px)"></div>
-        <div id="e-5" class="e" style="top:1520px;font-family:Cinzel,serif;font-size:46px;letter-spacing:0.18em;color:var(--gold);padding-left:0.18em">EXTRAIT DE PARFUM</div>
-        <div id="e-6" class="e" style="top:1600px;font-family:'Glacial Indifference',sans-serif;font-weight:700;font-size:30px;letter-spacing:0.3em;padding-left:0.3em">35% PERFUME OIL · 10+ HOURS</div>
-        <div id="e-w" class="e" style="top:280px;font-family:Cinzel,serif;font-size:120px;letter-spacing:0.16em;color:var(--gold);padding-left:0.16em">VELARIO</div>
-        <div id="e-l" style="position:absolute;left:390px;width:300px;top:432px;height:1px;background:rgba(214,178,106,0.8)"></div>
-        <div id="e-1" class="e" style="top:458px;font-family:Cinzel,serif;font-size:58px;letter-spacing:0.08em">ANY 3 FOR $129</div>
-        <div id="e-4" class="e" style="top:540px;font-family:Cinzel,serif;font-size:42px;letter-spacing:0.14em">WEARVELARIO.COM</div>
-        <div id="e-2" class="e" style="top:608px;font-family:'Glacial Indifference',sans-serif;font-weight:700;font-size:28px;letter-spacing:0.16em;color:var(--gold)">FREE US SHIPPING ON 2+ · 30-DAY RETURNS</div>
-      </div>
-      <div id="glow" class="clip" data-start="0" data-duration="52.536" data-track-index="6"></div>
-      <audio id="mix" src="assets/audio/reel7_mix.wav" data-start="0" data-duration="52.536"></audio>
+      <div id="glow" class="clip" data-start="0" data-duration="33.998" data-track-index="5"></div>
+      <audio id="mix" src="assets/audio/reel8_mix.wav" data-start="0" data-duration="33.998"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      tl.set("#glow", { opacity: 0 }, 0); tl.set("#dim", { opacity: 0 }, 0); tl.set("#pic", { scale: 1 }, 0); tl.set("#cam", { x: 0, y: 0, scale: 1 }, 0);
+      tl.set("#glow", { opacity: 0 }, 0); tl.set("#pic", { scale: 1 }, 0); tl.set("#cam", { scale: 1 }, 0); tl.set("#zoom", { scale: 1 }, 0);
       function show(s, a, b) { tl.set(s, { opacity: 1 }, a); tl.to(s, { opacity: 0, duration: 0.12 }, b - 0.12); }
-      function rise(s, t) { tl.fromTo(s, { opacity: 0, y: 18, scale: 1.04 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, t); }
-            tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:3.119,ease:"none"},0.0);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:3.0,ease:"none"},3.119);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:3.017,ease:"none"},6.119);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:2.77,ease:"none"},9.136);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:1.125,ease:"none"},11.906);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:1.518,ease:"none"},13.031);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:1.275,ease:"none"},14.549);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:1.25,ease:"none"},15.824);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:1.624,ease:"none"},17.074);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:1.966,ease:"none"},18.698);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:1.904,ease:"none"},20.664);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:0.744,ease:"none"},22.568);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:2.892,ease:"none"},23.312);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:0.926,ease:"none"},26.204);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:1.006,ease:"none"},27.13);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:1.245,ease:"none"},28.136);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:0.609,ease:"none"},29.381);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:0.967,ease:"none"},29.99);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:0.813,ease:"none"},30.957);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.025,duration:0.577,ease:"none"},31.77);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:1.133,ease:"none"},32.347);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:1.104,ease:"none"},33.48);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:1.077,ease:"none"},34.584);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.025,duration:0.53,ease:"none"},35.661);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.025,duration:0.268,ease:"none"},36.191);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.025,duration:0.255,ease:"none"},36.459);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.025,duration:0.517,ease:"none"},36.714);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.025,duration:0.512,ease:"none"},37.231);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.025,duration:0.506,ease:"none"},37.743);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:1.486,ease:"none"},38.249);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:1.912,ease:"none"},39.735);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.025,duration:0.467,ease:"none"},41.647);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.025,duration:0.462,ease:"none"},42.114);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.025,duration:0.457,ease:"none"},42.576);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:1.009,ease:"none"},43.033);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:1.13,ease:"none"},44.042);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.025,duration:0.308,ease:"none"},45.172);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.025,duration:0.217,ease:"none"},45.48);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.025,duration:0.218,ease:"none"},45.697);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.025,duration:0.217,ease:"none"},45.915);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.025,duration:0.217,ease:"none"},46.132);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.025,duration:0.217,ease:"none"},46.349);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.025,duration:0.218,ease:"none"},46.566);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.025,duration:0.217,ease:"none"},46.784);
-      tl.fromTo("#cam",{scale:1.045},{scale:1.0,duration:0.22,ease:"expo.out"},0.55);
-      tl.fromTo("#cam",{scale:1.045},{scale:1.0,duration:0.22,ease:"expo.out"},11.906);
-      tl.fromTo("#cam",{scale:1.045},{scale:1.0,duration:0.22,ease:"expo.out"},14.549);
-      tl.fromTo("#cam",{scale:1.045},{scale:1.0,duration:0.22,ease:"expo.out"},15.824);
-      tl.fromTo("#cam",{scale:1.045},{scale:1.0,duration:0.22,ease:"expo.out"},17.074);
-      tl.fromTo("#cam",{scale:1.045},{scale:1.0,duration:0.22,ease:"expo.out"},20.664);
-      tl.fromTo("#cam",{scale:1.045},{scale:1.0,duration:0.22,ease:"expo.out"},23.312);
-      tl.fromTo("#cam",{scale:1.045},{scale:1.0,duration:0.22,ease:"expo.out"},24.41);
-      tl.fromTo("#cam",{scale:1.045},{scale:1.0,duration:0.22,ease:"expo.out"},26.204);
-      tl.fromTo("#cam",{scale:1.045},{scale:1.0,duration:0.22,ease:"expo.out"},29.99);
-      tl.fromTo("#cam",{scale:1.045},{scale:1.0,duration:0.22,ease:"expo.out"},32.347);
-      tl.fromTo("#cam",{scale:1.045},{scale:1.0,duration:0.22,ease:"expo.out"},33.48);
-      tl.fromTo("#cam",{scale:1.045},{scale:1.0,duration:0.22,ease:"expo.out"},35.661);
-      tl.fromTo("#cam",{scale:1.045},{scale:1.0,duration:0.22,ease:"expo.out"},39.735);
-      tl.fromTo("#cam",{scale:1.045},{scale:1.0,duration:0.22,ease:"expo.out"},41.647);
-      tl.fromTo("#cam",{scale:1.045},{scale:1.0,duration:0.22,ease:"expo.out"},43.033);
-      tl.fromTo("#cam",{scale:1.045},{scale:1.0,duration:0.22,ease:"expo.out"},47.001);
-            show("#g0",3.169,6.069);
-      rise("#g0-0",3.169);
-      rise("#g0-1",4.069);
-      show("#g1",6.169,9.116);
-      rise("#g1-0",6.169);
-      rise("#g1-1",7.876);
-      show("#g2",9.136,11.886);
-      rise("#g2-0",10.015);
-      show("#g3",13.081,14.529);
-      rise("#g3-0",13.081);
-      show("#g4",14.549,15.804);
-      rise("#g4-0",14.549);
-      show("#g5",15.824,17.054);
-      rise("#g5-0",15.824);
-      show("#g6",17.074,18.678);
-      rise("#g6-0",17.074);
-      show("#g7",18.698,21.648);
-      rise("#g7-0",18.698);
-      rise("#g7-1",20.264);
-      rise("#g7-2",20.664);
-      show("#g8",21.668,23.292);
-      rise("#g8-0",21.668);
-      rise("#g8-1",22.568);
-      show("#g9",23.312,24.39);
-      rise("#g9-0",23.312);
-      show("#g10",24.41,25.323);
-      rise("#g10-0",24.41);
-      show("#g11",27.28,30.89);
-      rise("#g11-0",27.28);
-      rise("#g11-1",28.08);
-      rise("#g11-2",29.24);
-      rise("#g11-3",29.59);
-      show("#g12",30.987,33.46);
-      rise("#g12-0",30.987);
-      rise("#g12-1",31.587);
-      show("#g13",33.48,34.481);
-      rise("#g13-0",33.48);
-      rise("#g13-1",33.68);
-      show("#g14",34.501,36.469);
-      rise("#g14-0",34.501);
-      rise("#g14-1",35.001);
-      show("#g15",36.489,39.715);
-      rise("#g15-0",36.489);
-      rise("#g15-1",37.189);
-      rise("#g15-2",37.749);
-      show("#g16",39.435,41.627);
-      rise("#g16-0",39.435);
-      rise("#g16-1",39.735);
-      show("#g17",41.647,43.013);
-      rise("#g17-0",41.647);
-      show("#g18",43.033,44.052);
-      rise("#g18-0",43.033);
-      show("#g19",44.072,45.182);
-      rise("#g19-0",44.172);
-      show("#g20",45.202,47.001);
-      rise("#g20-0",45.202);
-      rise("#g20-1",46.041);
-      rise("#g20-2",46.341);
-      show("#g21",47.001,48.151);
-      rise("#g21-0",47.001);
-      tl.fromTo(["#ko0","#kl0"],{opacity:0,scale:1.12},{opacity:1,scale:1,duration:0.6,ease:"expo.out"},0.0);
-      tl.fromTo(["#ko0","#kl0"],{scale:1},{scale:1.05,duration:2.319,ease:"none",immediateRender:false},0.6);
-      tl.to("#ko0",{opacity:0,duration:0.5,ease:"power2.inOut"},2.469);
-      tl.to("#kl0",{opacity:0,duration:0.3},2.969);
-      tl.fromTo(["#ko1","#kl1"],{opacity:0,scale:1.12},{opacity:1,scale:1,duration:0.25,ease:"expo.out"},11.906);
-      tl.fromTo(["#ko1","#kl1"],{scale:1},{scale:1.05,duration:0.723,ease:"none",immediateRender:false},12.156);
-      tl.set(["#ko1","#kl1"],{opacity:0},12.929);
-      tl.fromTo(["#ko2","#kl2"],{opacity:0,scale:1.12},{opacity:1,scale:1,duration:0.25,ease:"expo.out"},26.204);
-      tl.fromTo(["#ko2","#kl2"],{scale:1},{scale:1.05,duration:0.236,ease:"none",immediateRender:false},26.454);
-      tl.to(["#ko2","#kl2"],{scale:6,duration:0.45,ease:"expo.in",immediateRender:false},26.71);
-      tl.set(["#ko2","#kl2"],{opacity:0},27.16);
-      tl.fromTo("#hair", { opacity: 0, scaleX: 0.02 }, { opacity: 1, scaleX: 1, duration: 0.831, ease: "power2.in" }, 25.373);
-      tl.set("#hair", { opacity: 0 }, 26.203911885221995);
-      tl.fromTo("#dim", { opacity: 0.25 }, { opacity: 0.9, duration: 2.692, ease: "power1.in" }, 23.312);
-      tl.set("#dim", { opacity: 0 }, 26.203911885221995);
-      tl.fromTo("#glow", { opacity: 0.7 }, { opacity: 0, duration: 0.6, ease: "power2.out" }, 26.203911885221995);
-      tl.fromTo("#glow", { opacity: 0.45 }, { opacity: 0, duration: 0.5 }, 43.033);
-      tl.set("#cam", { y: 290 }, 48.201); tl.set("#pic", { scale: 1 }, 48.201);
-      tl.fromTo("#glow", { opacity: 0.5 }, { opacity: 0, duration: 0.8 }, 48.201);
-      tl.fromTo("#e-w", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.9, ease: "power3.out" }, 48.201);
-      tl.fromTo("#e-l", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.6, ease: "power2.out" }, 48.601);
-      tl.fromTo("#e-1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 48.801);
-      tl.fromTo("#e-4", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 49.115);
-      tl.fromTo(["#e-5","#e-6"], { opacity: 0 }, { opacity: 1, duration: 0.6 }, 49.101);
-      tl.fromTo("#e-2", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 49.415);
+      function rise(s, t) { tl.fromTo(s, { opacity: 0, y: 22, scale: 1.05 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "power3.out" }, t); }
+            tl.fromTo("#pic",{scale:1.0},{scale:1.06,duration:1.982,ease:"none"},0.0);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.06,duration:1.43,ease:"none"},1.982);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.03,duration:0.629,ease:"none"},3.412);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.06,duration:1.416,ease:"none"},4.041);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.03,duration:0.733,ease:"none"},5.457);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.06,duration:0.992,ease:"none"},6.19);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.06,duration:0.965,ease:"none"},7.182);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.06,duration:1.019,ease:"none"},8.147);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.06,duration:1.493,ease:"none"},9.166);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.06,duration:1.729,ease:"none"},10.659);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.06,duration:1.964,ease:"none"},12.388);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.06,duration:1.209,ease:"none"},14.352);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.06,duration:0.946,ease:"none"},15.561);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.06,duration:0.857,ease:"none"},16.507);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.06,duration:1.254,ease:"none"},17.364);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.06,duration:0.953,ease:"none"},18.618);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.03,duration:0.673,ease:"none"},19.571);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.03,duration:0.308,ease:"none"},20.244);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.03,duration:0.485,ease:"none"},20.552);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.03,duration:0.479,ease:"none"},21.037);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.03,duration:0.476,ease:"none"},21.516);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.03,duration:0.562,ease:"none"},21.992);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.06,duration:1.949,ease:"none"},22.554);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.06,duration:1.169,ease:"none"},24.503);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.06,duration:0.909,ease:"none"},25.672);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.06,duration:0.909,ease:"none"},26.581);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.06,duration:0.91,ease:"none"},27.49);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.03,duration:0.27,ease:"none"},28.4);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.06,duration:5.328,ease:"none"},28.67);
+      tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:0.25,ease:"expo.out"},0.789);
+      tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:0.25,ease:"expo.out"},4.827);
+      tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:0.25,ease:"expo.out"},6.19);
+      tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:0.25,ease:"expo.out"},7.182);
+      tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:0.25,ease:"expo.out"},8.147);
+      tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:0.25,ease:"expo.out"},11.508);
+      tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:0.25,ease:"expo.out"},14.9);
+      tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:0.25,ease:"expo.out"},15.709);
+      tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:0.25,ease:"expo.out"},17.549);
+      tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:0.25,ease:"expo.out"},18.821);
+      tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:0.25,ease:"expo.out"},22.93);
+      tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:0.25,ease:"expo.out"},24.763);
+      tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:0.25,ease:"expo.out"},27.945);
+      tl.fromTo("#zoom",{scale:1.12},{scale:1.0,duration:0.42,ease:"power3.out"},12.388);
+      tl.fromTo("#zoom",{scale:1.12},{scale:1.0,duration:0.42,ease:"power3.out"},15.561);
+      tl.fromTo("#zoom",{scale:1.12},{scale:1.0,duration:0.42,ease:"power3.out"},24.503);
+      tl.fromTo("#zoom",{scale:1.12},{scale:1.0,duration:0.42,ease:"power3.out"},28.67);
+            show("#g0",0.207,1.952);
+      rise("#g0-0",0.207);
+      show("#g1",2.012,4.011);
+      rise("#g1-0",2.012);
+      rise("#g1-1",2.976);
+      show("#g2",4.071,4.767);
+      rise("#g2-0",4.071);
+      show("#g3",4.827,5.427);
+      rise("#g3-0",4.827);
+      show("#g4",5.487,6.13);
+      rise("#g4-0",5.487);
+      show("#g5",6.19,7.122);
+      rise("#g5-0",6.19);
+      show("#g6",7.182,8.087);
+      rise("#g6-0",7.182);
+      show("#g7",8.147,9.136);
+      rise("#g7-0",8.147);
+      show("#g8",9.196,10.629);
+      rise("#g8-0",9.196);
+      rise("#g8-1",9.764);
+      show("#g9",10.689,12.608);
+      rise("#g9-0",10.689);
+      rise("#g9-1",11.508);
+      show("#g10",12.418,15.531);
+      rise("#g10-0",12.9);
+      rise("#g10-1",13.191);
+      rise("#g10-2",14.064);
+      rise("#g10-3",14.627);
+      show("#g11",15.591,17.334);
+      rise("#g11-0",15.709);
+      rise("#g11-1",16.745);
+      show("#g12",17.394,18.588);
+      rise("#g12-0",17.549);
+      rise("#g12-1",17.799);
+      show("#g13",18.648,20.214);
+      rise("#g13-0",18.821);
+      rise("#g13-1",19.221);
+      show("#g14",20.274,22.524);
+      rise("#g14-0",20.319);
+      rise("#g14-1",21.01);
+      rise("#g14-2",21.483);
+      show("#g15",22.584,24.473);
+      rise("#g15-0",22.93);
+      rise("#g15-1",23.289);
+      show("#g16",24.763,28.66);
+      rise("#g16-0",24.763);
+      rise("#g16-1",25.151);
+      rise("#g16-2",26.309);
+      rise("#g16-3",27.145);
+      show("#g17",28.841,33.998);
+      rise("#g17-0",28.841);
+      rise("#g17-1",29.561);
+      rise("#g17-2",30.652);
+      rise("#g17-3",31.089);
+      rise("#g17-4",31.234);
+      tl.fromTo("#glow", { opacity: 0.75 }, { opacity: 0, duration: 0.9, ease: "power2.out" }, 24.763);
+      tl.fromTo("#e-band", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 30.407);
+      tl.fromTo("#e-1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 30.657);
+      tl.fromTo("#e-4", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 30.857);
+      tl.fromTo("#e-2", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 31.057);
       window.__timelines["main"] = tl;
     </script>
   </body>

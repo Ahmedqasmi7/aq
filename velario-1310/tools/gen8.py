@@ -25,14 +25,14 @@ G=[
  (st(14),nx(14),[(W(14,22.48),"lux","INSPIRED BY"),(W(14,23.24),"lux","THE SCENTS"),(W(14,23.76),"luxL gold","YOU ALREADY LOVE.")]),
  (st(15),nx(15),[(pu(15),"num","1/6"),(W(15,25.60)-0.15,"label","OF THE COST")]),
  (pu(16),nx(17)+0.02,[(pu(16),"brand","VELARIO"),(W(16,26.88),"label","FRAGRANCES"),(W(17,28.04),"lux","DESIGNER-INSPIRED"),(W(17,28.96),"luxL gold","EXTRAITS THAT LAST.")]),
- (pu(18)-0.05,END,[(pu(18)-0.05,"lux","SO..."),(W(19,31.40),"luxL","WILL YOU STILL SPEND"),(W(19,32.60),"luxL","YOUR HARD-EARNED MONEY"),(W(19,33.24),"huge gold","ON A NAME?")]),
+ (pu(18)-0.05,END,[(pu(18)-0.05,"lux","SO..."),(W(19,31.40),"luxL","WILL YOU STILL SPEND"),(W(19,32.60),"luxL","YOUR HARD-EARNED"),(W(19,33.08),"luxL","MONEY"),(W(19,33.24),"huge gold","ON A NAME?")]),
 ]
 HITS=[p["punch"] for p in P if p["pw"]>=2 and p["i"]!=19]
 PUSH=[0.0,st(10)-0.03,st(11)-0.03,st(16)-0.03,st(18)-0.03]          # section changes: smooth push-in landings
 grp=[]; js=[]
 for gi,(a,b,items) in enumerate(G):
     inner="".join(f'<div id="g{gi}-{k}" class="t {c}">{html.escape(t)}</div>' for k,(t0,c,t) in enumerate(items))
-    grp.append(f'<div id="g{gi}" class="grp{" low" if gi==len(G)-1 else ""}">{inner}</div>')
+    grp.append(f'<div id="g{gi}" class="grp"{' style="top:200px;height:540px"' if gi==len(G)-1 else ""}>{inner}</div>')
     js.append(f'show("#g{gi}",{round(a,3)},{round(b,3)});')
     for k,(t0,c,t) in enumerate(items): js.append(f'rise("#g{gi}-{k}",{round(t0,3)});')
 cam=[]
@@ -41,7 +41,7 @@ for s in shots:
     cam.append(f'tl.fromTo("#pic",{{scale:1.0}},{{scale:{1.06 if d>0.8 else 1.03},duration:{d},ease:"none"}},{t});')
 for h in HITS: cam.append(f'tl.fromTo("#cam",{{scale:1.035}},{{scale:1.0,duration:0.25,ease:"expo.out"}},{h});')
 for p in PUSH[1:]: cam.append(f'tl.fromTo("#zoom",{{scale:1.12}},{{scale:1.0,duration:0.42,ease:"power3.out"}},{round(p,3)});')
-E0=round(P[19]["e"]+0.15,3)
+E0=round(P[19]["t"]+0.9,3)   # offer fades in under the question, so the closing lines hold 3s+
 page=f'''<!doctype html>
 <html lang="en">
   <head>
@@ -61,18 +61,18 @@ page=f'''<!doctype html>
       #vig {{ position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%); }}
       #glow {{ position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 38%, rgba(214,178,106,0.55) 0%, rgba(214,178,106,0) 65%); mix-blend-mode: screen; opacity: 0; }}
       .scene {{ position: absolute; inset: 0; }}
-      .grp {{ position: absolute; left: 50px; right: 50px; top: 360px; height: 560px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; opacity: 0; }}
+      .grp {{ position: absolute; left: 50px; right: 50px; top: 280px; height: 600px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; opacity: 0; }}
       .t {{ font-family: "Cinzel", serif; font-weight: 500; color: var(--ink); text-align: center; line-height: 1.05; white-space: nowrap; letter-spacing: 0.05em;
         text-shadow: 0 2px 18px rgba(0,0,0,0.8), 0 0 60px rgba(0,0,0,0.55); }}
-      .cap {{ font-size: 70px; }}
-      .capL {{ font-size: 88px; font-weight: 600; }}
-      .lux {{ font-size: 62px; letter-spacing: 0.08em; }}
-      .luxL {{ font-size: 74px; letter-spacing: 0.04em; font-weight: 600; }}
-      .huge {{ font-size: 150px; font-weight: 600; letter-spacing: 0.03em; }}
+      .cap {{ font-size: 62px; }}
+      .capL {{ font-size: 80px; font-weight: 600; }}
+      .lux {{ font-size: 52px; letter-spacing: 0.06em; }}
+      .luxL {{ font-size: 60px; letter-spacing: 0.03em; font-weight: 600; }}
+      .huge {{ font-size: 118px; font-weight: 600; letter-spacing: 0.03em; }}
       .num {{ font-size: 230px; font-weight: 500; color: var(--gold); letter-spacing: 0.02em; }}
-      .brand {{ font-size: 168px; font-weight: 500; color: var(--gold); letter-spacing: 0.14em; padding-left: 0.14em; }}
+      .brand {{ font-size: 132px; font-weight: 500; color: var(--gold); letter-spacing: 0.1em; padding-left: 0.1em; }}
       .gold {{ color: var(--gold); }}
-      .label {{ font-family: "Glacial Indifference", sans-serif; font-weight: 700; font-size: 42px; letter-spacing: 0.36em; color: var(--ink); padding-left: 0.36em; }}
+      .label {{ font-family: "Glacial Indifference", sans-serif; font-weight: 700; font-size: 40px; letter-spacing: 0.3em; color: var(--ink); padding-left: 0.3em; }}
       .e {{ position: absolute; left: 0; right: 0; text-align: center; color: var(--ink); text-shadow: 0 3px 14px rgba(0,0,0,0.85); }}
     </style>
   </head>
@@ -87,11 +87,10 @@ page=f'''<!doctype html>
         {"".join(grp)}
       </div>
       <div id="s-end" class="scene clip" data-start="{E0}" data-duration="{round(END-E0,3)}" data-track-index="4">
-        <div id="e-fade" style="position:absolute;left:0;right:0;bottom:0;height:620px;background:linear-gradient(0deg,#030303 0px,#030303 300px,rgba(3,3,3,0.8) 420px,rgba(3,3,3,0) 620px)"></div>
-        <div id="e-w" class="e" style="top:1430px;font-family:Cinzel,serif;font-size:76px;letter-spacing:0.18em;color:var(--gold);padding-left:0.18em">VELARIO</div>
-        <div id="e-1" class="e" style="top:1540px;font-family:Cinzel,serif;font-size:52px;letter-spacing:0.08em">ANY 3 FOR $129</div>
-        <div id="e-4" class="e" style="top:1614px;font-family:Cinzel,serif;font-size:40px;letter-spacing:0.14em">WEARVELARIO.COM</div>
-        <div id="e-2" class="e" style="top:1680px;font-family:'Glacial Indifference',sans-serif;font-weight:700;font-size:28px;letter-spacing:0.16em;color:var(--gold)">FREE US SHIPPING ON 2+ · 30-DAY RETURNS</div>
+        <div id="e-band" style="position:absolute;left:0;right:0;top:700px;height:300px;background:linear-gradient(180deg,rgba(3,3,3,0) 0%,rgba(3,3,3,0.82) 25%,rgba(3,3,3,0.82) 75%,rgba(3,3,3,0) 100%)"></div>
+        <div id="e-1" class="e" style="top:770px;font-family:Cinzel,serif;font-size:52px;letter-spacing:0.08em">ANY 3 FOR $129</div>
+        <div id="e-4" class="e" style="top:842px;font-family:Cinzel,serif;font-size:40px;letter-spacing:0.14em">WEARVELARIO.COM</div>
+        <div id="e-2" class="e" style="top:902px;font-family:'Glacial Indifference',sans-serif;font-weight:700;font-size:26px;letter-spacing:0.1em;color:var(--gold)">FREE US SHIPPING ON 2+ · 30-DAY RETURNS</div>
       </div>
       <div id="glow" class="clip" data-start="0" data-duration="{END}" data-track-index="5"></div>
       <audio id="mix" src="assets/audio/reel8_mix.wav" data-start="0" data-duration="{END}"></audio>
@@ -105,7 +104,7 @@ page=f'''<!doctype html>
       {chr(10).join("      "+c for c in cam)}
       {chr(10).join("      "+c for c in js)}
       tl.fromTo("#glow", {{ opacity: 0.75 }}, {{ opacity: 0, duration: 0.9, ease: "power2.out" }}, {pu(16)});
-      tl.fromTo("#e-w", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }}, {E0});
+      tl.fromTo("#e-band", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4 }}, {E0});
       tl.fromTo("#e-1", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }}, {round(E0+0.25,3)});
       tl.fromTo("#e-4", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }}, {round(E0+0.45,3)});
       tl.fromTo("#e-2", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5 }}, {round(E0+0.65,3)});
