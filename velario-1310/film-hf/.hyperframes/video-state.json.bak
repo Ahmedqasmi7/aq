@@ -1460,7 +1460,6 @@
         {
           "id": "92a6abb0-ddec-4761-b924-55acdd53bd9e",
           "scope": "project",
-          "report": "/home/user/aq/velario-1310/film-hf/.hyperframes/artifacts/checks/92a6abb0-ddec-4761-b924-55acdd53bd9e.json",
           "metadata": {
             "ok": true,
             "browserSkipped": false,
@@ -1490,12 +1489,13 @@
           "revision": "a2ce73f4-ad9f-4f33-804e-f878fa849a99",
           "inputFingerprint": "0b4ddbaf4a92c30d9e6fe8c16e5849c4fe35aa70617da682c5409f1230f9c70b",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "c761237a-1845-4f21-a7e1-c2e4325bf171"
         },
         {
           "id": "31ad24c4-177c-4e21-8c50-552c5ae1ccc5",
           "scope": "project",
-          "report": "/home/user/aq/velario-1310/film-hf/.hyperframes/artifacts/checks/31ad24c4-177c-4e21-8c50-552c5ae1ccc5.json",
           "metadata": {
             "ok": true,
             "browserSkipped": false,
@@ -1525,7 +1525,9 @@
           "revision": "a2ce73f4-ad9f-4f33-804e-f878fa849a99",
           "inputFingerprint": "0b4ddbaf4a92c30d9e6fe8c16e5849c4fe35aa70617da682c5409f1230f9c70b",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "c761237a-1845-4f21-a7e1-c2e4325bf171"
         }
       ],
       "b93d8805-d0c4-498c-9085-9ac2c18a2448": [
@@ -4411,16 +4413,31 @@
   },
   "renders": {
     "latest": {
-      "id": "fb08db70-4d36-45bf-8768-6bbfb8bef561",
-      "completedAt": 1797154626377,
-      "output": "/tmp/claude-0/s/698467489436/scratchpad/v6raw.mp4",
+      "id": "c761237a-1845-4f21-a7e1-c2e4325bf171",
+      "completedAt": 1797185285098,
+      "output": "/tmp/claude-0/s/698467489436/scratchpad/v7raw.mp4",
       "status": "completed",
-      "revision": "709f7d4e-6106-4499-86d1-ccd07e04d84e"
+      "revision": "b93d8805-d0c4-498c-9085-9ac2c18a2448"
     },
     "retainedRevisions": [
-      "709f7d4e-6106-4499-86d1-ccd07e04d84e",
-      "825537df-f243-4476-88d6-f193031dc8dc"
+      "b93d8805-d0c4-498c-9085-9ac2c18a2448",
+      "709f7d4e-6106-4499-86d1-ccd07e04d84e"
     ]
   },
-  "pendingArtifactCleanup": []
+  "pendingArtifactCleanup": [
+    {
+      "path": "/home/user/aq/velario-1310/film-hf/.hyperframes/artifacts/checks/92a6abb0-ddec-4761-b924-55acdd53bd9e.json",
+      "hash": "fbc7c8eb8abd1cb0208a806d43d08ad67916d4f1587e684c24c77ed507bc242f",
+      "revision": "a2ce73f4-ad9f-4f33-804e-f878fa849a99",
+      "id": "92a6abb0-ddec-4761-b924-55acdd53bd9e",
+      "kind": "checks"
+    },
+    {
+      "path": "/home/user/aq/velario-1310/film-hf/.hyperframes/artifacts/checks/31ad24c4-177c-4e21-8c50-552c5ae1ccc5.json",
+      "hash": "fbc7c8eb8abd1cb0208a806d43d08ad67916d4f1587e684c24c77ed507bc242f",
+      "revision": "a2ce73f4-ad9f-4f33-804e-f878fa849a99",
+      "id": "31ad24c4-177c-4e21-8c50-552c5ae1ccc5",
+      "kind": "checks"
+    }
+  ]
 }
