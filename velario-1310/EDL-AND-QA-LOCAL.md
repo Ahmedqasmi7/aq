@@ -128,3 +128,14 @@ Notes
 - Not yet made for v3: Hook B/C variants. Make them once this cut is approved.
 - reel3_picture.mp4 is rebuilt with tools/conform2.py, audio with tools/mix3.py, and the composition with tools/gen3.py.
 - Nothing posted or launched.
+
+## v4 QA (42.35s)
+- 60 shots / 22 clips, no repeats. -14.0 LUFS. Rollercoaster pacing. Superseded by v5 on user note "starts slow with a hook and keeps getting faster".
+
+## v5 QA (52.2s)
+- Pacing law: avg cut 2.2s (hook) > 1.9 > 0.6 > 0.34 > 0.31 > 0.19 > climax 0.17 to 2 frames, freeze on "FOR?", silence, end card.
+- Music: Prime Asset on rising rate curve 0.80x to 1.20x, two drops (VELARIO 21.29s, INSPIRED BY 35.23s), clock ticks accelerate with tempo, tick-only climax.
+- VO: crafted take A + pickup "This is the perfume brand the designer houses don't want you to find." Gaps tighten 1.0 to 0.42x.
+- Knockout see-through titles: $1,635, ALCOHOL., MOST OF YOUR MONEY., VELARIO, $129. 3D card transitions at 4.39, 7.56, 15.9, 35.23, 43.29.
+- 147 shots / 21 clips, each clip one contiguous run, no repeats. QUEUE cropped to remove a storefront sign resembling a real brand.
+- Claims: 35% perfume oil, Extrait, 10+ hours, small batch made in USA, inspired by, 1/6 of the cost (true: $49x6 < every cart bottle), any 3 $129, free US shipping on 2+, 30-day returns.
