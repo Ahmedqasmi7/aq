@@ -74,3 +74,30 @@ There was no Hook B/C copy anywhere in the repo or on the Mac, so I wrote it. On
 - B (-HookB.mp4): "DON'T PRESS ADD TO CART. / NOT YET." It matches the VO "Don't press that."
 - C (-HookC.mp4): "WHAT $1,635 ACTUALLY BUYS / MOSTLY THE NAME." First draft "A NAME. NOT A SCENT." was rejected as a false literal claim.
 All three are at -14.0 LUFS. Lint: 0 errors.
+
+## Reel cut v2 (footage-led) - 2026-12-13
+
+Replaces the stills cut (moved to exports/stills-v1/ after it was rejected). Picture: 17 Gate 1 clips conformed to 1080x1920/30 (conform.py EDL), cut to The Prime Asset (92.3 BPM), kinetic type in HyperFrames, real Velario bottle cutouts on flip and end card.
+
+| File | Length | Loudness | True peak |
+|---|---|---|---|
+| Velario-1635-Myths-45s-9x16.mp4 (Hook A) | 45.0s | -14.0 LUFS | -1.6 dB |
+| Velario-1635-Myths-30s-9x16.mp4 | 29.5s | -14.1 LUFS | -1.6 dB |
+| Velario-1635-Myths-15s-9x16.mp4 | 15.0s | -14.1 LUFS | -1.7 dB |
+| Velario-1635-Myths-45s-4x5.mp4 | 45.0s | -14.0 LUFS | -1.6 dB |
+| Velario-1635-Myths-45s-9x16-HookB.mp4 | 45.0s | -14.0 LUFS | -1.6 dB |
+| Velario-1635-Myths-45s-9x16-HookC.mp4 | 45.0s | -14.0 LUFS | -1.6 dB |
+
+Checks
+- hyperframes check: 0 errors. Strike-through lines on myth 01/02 flagged text_occluded; intentional, marked data-layout-allow-occlusion.
+- Drop frame: frames 526-527 black, frame 528 = white flash (luma 228), VELARIO wordmark lands 17.62s. Music drop onset measured ~17.62s.
+- Safe zones: all type between 18% and 69% of frame height in 9x16.
+- 4x5: center crop y 100-1450; contact sheet confirms cart, myth, answers, flip and end card all fit.
+- Cutdowns: 30s = 0-4.59 + 17.6-27.99 + 30.59-45; 15s = 0-4.59 + 17.6-20.9 + 37.34-44.4. 12ms audio fades at joins, two-pass loudnorm plus limiter (first 30s pass peaked +1.5 dB, fixed).
+- Claims on screen: 35% perfume oil, Extrait de Parfum, 10+ hours, small batch made in USA, any 3 for $129, singles $49, free US shipping on 2+, 30-day returns no questions asked, "Inspired by your favorites." No copy/clone/identical language. No designer bottles shown or relabeled (billboard clip shows a generic unbranded bottle).
+
+Decisions logged (no-questions mode)
+- Hook B/C swap the on-screen hook only; the VO still opens "Your $1,635 perfume is mostly alcohol." On-screen and VO differ for the first 1.2s in B/C. Acceptable for a hook test, but if B or C wins, re-record the first VO line to match.
+- Hook B/C second line set in gold, not steel: steel blue stays reserved for the alcohol moment.
+- Masters are ~71 MB (CRF high quality). Meta and TikTok accept them as is.
+- Nothing posted, uploaded to ad platforms, or launched.
