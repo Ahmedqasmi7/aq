@@ -8,3 +8,12 @@ exports/*Anthem*
 exports/*Leaked*
 reel-src/ugc/
 tools/__pycache__/
+film-hf/assets/b12/
+film-hf/assets/c14/
+film-hf/assets/d13/
+film-hf/assets/v12b_mix.wav
+film-hf/assets/v13_mix.wav
+film-hf/assets/v14_mix.wav
+exports/*TheSong*
+exports/*GroupChat*
+exports/*DirectorsCut*

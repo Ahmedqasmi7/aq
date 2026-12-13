@@ -29,7 +29,7 @@ def bounds(k, t0, cap):
     floor = np.percentile(seg, 15); peak = np.percentile(seg, 95); th = floor + 0.08 * (peak - floor)
     i0 = int(t0 * SR); st = i0
     while st > i0 - int(0.08 * SR) and e[st] > th: st -= int(0.005 * SR)
-    c = int((cap - 0.02) * SR); en = c
+    c = min(len(e) - 1, int((cap - 0.02) * SR)); en = c
     while en > i0 + int(0.15 * SR) and e[en] < th: en -= int(0.005 * SR)
     en = min(c, en + int(0.07 * SR))
     return max(0, st - int(0.02 * SR)) / SR, en / SR
