@@ -17,3 +17,8 @@ python3 tools/plan5.py                    # music rate curve, beat grid, shot li
 python3 tools/conform5.py $S/v5/plan.json $S/c5 && cp $S/c5/picture.mp4 film-hf/assets/reel5_picture.mp4
 python3 tools/mix5.py $S/v5/plan.json $S/v5/vo.json reel-src/The_Prime_Asset.mp3 reel-src/vo/v5_markmont_crafted_takeA.mp3 reel-src/vo/pickup_dontwant.mp3 film-hf/assets/audio/reel5_mix.wav
 cd film-hf && python3 ../tools/gen5.py $S/c5/shots.json $S/v5/plan.json $S/v5/vo.json index.html
+
+## v7 rebuild
+1. `python3 tools/score7.py reel-src/vo/v6_takeA.mp3 film-hf/assets/audio/reel7_mix.wav` (writes scratchpad v6/timeline.json; needs VSCO-2 CE at /home/user/sgossner/vsco-2-ce)
+2. `python3 tools/plan7.py` then `python3 tools/conform6.py <scratch>/v6/shots_plan.json <scratch>/c7` and copy c7/picture.mp4 to film-hf/assets/reel7_picture.mp4
+3. `python3 tools/gen7.py <scratch>/c7/shots.json <scratch>/v6/timeline.json film-hf/index.html`, then HyperFrames check and render.

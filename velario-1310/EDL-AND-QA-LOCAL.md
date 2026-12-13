@@ -139,3 +139,16 @@ Notes
 - Knockout see-through titles: $1,635, ALCOHOL., MOST OF YOUR MONEY., VELARIO, $129. 3D card transitions at 4.39, 7.56, 15.9, 35.23, 43.29.
 - 147 shots / 21 clips, each clip one contiguous run, no repeats. QUEUE cropped to remove a storefront sign resembling a real brand.
 - Claims: 35% perfume oil, Extrait, 10+ hours, small batch made in USA, inspired by, 1/6 of the cost (true: $49x6 < every cart bottle), any 3 $129, free US shipping on 2+, 30-day returns.
+
+## v6 QA (52.5s)
+- Original Requiem-style score from CC0 VSCO-2 CE orchestral samples (tools/score6.py): D-minor string ostinato, tempo 56 to 84 BPM (act 1), 92 to 138 BPM (act 2), VO punch words snapped to beats, timpani + bass drum + string stab on every punch, gong on the biggest. Hard silence before VELARIO and after NEXT?.
+- Act 2 cut on the 16 uploaded premium clips. 46 shots, no repeats. -14.0 LUFS.
+
+## v7 QA (audit of v6)
+- Hook: $1,635 and ALCOHOL. knockouts now see-through (black at 50% / 45%), so the money and the pour show from frame 1 instead of a black screen.
+- 23.3s to 26.2s: was dead black. Now a time-freeze on the wrist shot, slow push, fading to black under YOU... / OR THEM?.
+- 20.7s: dark skin-texture shot replaced by the crowd-in-suits shot (bf95ab59 @4.7, slow-mo).
+- Bug fixed: SO WHO CHOSE overlapped YOU WERE TAUGHT TO WANT at ~22s.
+- Type up about 15%: captions 58 to 68px, large 76 to 86, lux 54 to 62, luxL 64 to 76, labels 34 to 42. Long lines split across two lines.
+- Climax: the build restarts at "So...": violins climb an octave, timpani and snare rolls crescendo into NEXT?. Loudness per second at 44/45/46/46.5s: -19.5 / -18.7 / -17.6 / -14.1 dB (v6 dipped to -21).
+- Known, not changed: 52.5s is long for paid. Next: a 22s cutdown.
