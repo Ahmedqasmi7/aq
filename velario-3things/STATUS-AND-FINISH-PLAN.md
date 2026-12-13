@@ -65,3 +65,8 @@ Run the same build brief in Claude Code on your Mac (local session, or attach th
 2. Inventory ~/Downloads, Gate 1, then generate only the missing beats from SHOT-PROMPTS.md.
 3. Measure the score's BPM/drop, then cut to the VO-locked map above.
 4. For the score: if "The Prime Asset" isn't in Downloads, generate it in Gemini or add the full ElevenLabs connector (https://api.elevenlabs.io/v1/mcp), which has music.
+
+## Update: VO stem delivered
+- audio/VO-Grant-takeA.mp3, audio/VO-Grant-takeB.mp3: raw takes.
+- audio/Rougeon-3Things-VO-stem-30s.wav (48kHz mono) + .mp3: take A cut to the VO-locked map. Pre-drop block at 1.10x (0.0-11.1s), reveal line on 12.15s, 35% at 14.6s, 10+ hours at 16.4s, price line at 24.6s, end line at 27.6s, ending 29.7s. High-pass 80Hz, de-ess, +2dB at 4kHz, -1.5dB at 250Hz. -17.1 LUFS, -1.5 dBTP (stem level, set 10-12 dB over the bed at mix).
+- Google Drive checked for footage or score: only vFairs work files and two untitled May Gemini clips. No Velario footage there.
