@@ -62,7 +62,7 @@ S = {
  "only4999":    dict(k="5ff37388", t0=6.96, n=5, strips=[CAP(0.6, 0.69)]),
  "only4999l":   dict(k="5ff37388", t0=6.96, n=12, strips=[CAP(0.6, 0.69)]),
  "cannotbeat":  dict(k="13da8647", t0=20.16, n=5),
- "underfifty":  dict(k="45b04b7e", t0=41.76, n=7),
+ "underfifty":  dict(k="45b04b7e", t0=41.76, n=7, strips=[CAP(0.62, 0.72)]),
  # ---- the verdict
  "apart":       dict(k="1c297230", t0=20.08, n=4, bars=[[[20.0, 0.0, 0.0, 1.0, 0.25], [21.2, 0.0, 0.0, 1.0, 0.25]]], strips=[CAP(0.77, 0.9)]),
 }
