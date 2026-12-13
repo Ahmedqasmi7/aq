@@ -16,7 +16,7 @@ CFG = {
  "b": dict(name="THE DEPOSITION", BPM=84, SPD=1.0, grid=0.5, gap=0.15, plan=[
    ("s", "advice"), ("q", "STATE THE PROBLEM."), ("s", "robbing"), ("s", "luxury"),
    ("q", "WHAT WERE THEY SELLING YOU?"), ("s", "hardearned"), ("s", "obviously"),
-   ("q", "AND WHAT DOES IT COST NOW?"), ("s", "inspired49"), ("s", "only4999l"),
+   ("q", "AND WHAT DOES IT COST NOW?"), ("s", "inspired49"), ("s", "only4999"),
    ("q", "YOUR VERDICT?"), ("s", "flex"), ("r", "3c04e35e"), ("r", "1249314f")]),
  "c": dict(name="THE BLEEP BEAT", BPM=96, SPD=1.06, grid=None, gap=0.0, plan=[
    ("s", "hardearned", "TRACK 01", "THE CONFESSION"), ("s", "takeon"), ("s", "pineapple"), ("s", "smelllike"), ("s", "lv500"),
@@ -28,7 +28,7 @@ OUT = U.R + f"film-hf/assets/d13{V}/"; os.makedirs(OUT, exist_ok=True)
 AUD = f"/tmp/claude-0/s/698467489436/scratchpad/v13{V}/"; os.makedirs(AUD, exist_ok=True)
 BPM = CFG["BPM"]; BT = 60 / BPM; SPD = CFG["SPD"]
 up = lambda t, g: math.ceil(t / g - 1e-6) * g
-QD = 2.2                                                    # deposition question card length
+QD = 1.3                                                    # deposition question card length
 pre = []
 for e in CFG["plan"]:                                       # cut audio first (durations), place, then render video to fill each slot
     kind = e[0]; ch = e[2] if len(e) > 2 else None; cht = e[3] if len(e) > 3 else None
@@ -73,11 +73,11 @@ for it in pre:
             if mb and x[0] - mb[-1][1] < 0.06: mb[-1][1] = x[1]
             else: mb.append(list(x))
         bars = [dict(kf=[[rt(t), x0, y0, x1, y1] for t, x0, y0, x1, y1 in tr], until=rt(s["baruntil"]) if "baruntil" in s else None) for tr in s.get("bars", [])]
-        plan.append(dict(id=idn, kind="s", seg=it["name"], s0=s0, s1=round(s0 + it["d"], 3), k=k, a=a, words=words, bars=bars, strips=s.get("strips", []), bleeps=mb,
+        plan.append(dict(id=idn, kind="s", seg=it["name"], s0=s0, s1=round(s0 + it["d"], 3), k=k, a=a, words=words, bars=bars, strips=s.get("strips", []), masks=s.get("masks", []), capy=s.get("capy"), bleeps=mb,
                          ch=it["ch"], cht=it["cht"]))
     T = s0 + it["d"] + CFG["gap"]
     if CFG["grid"]: T = up(T + 0.03, CFG["grid"] * BT)
-END_T = up(T + 0.1, BT); END = round(END_T + 4.2, 3)
+END_T = up(T + 0.1, BT); END = round(END_T + 4.8, 3)
 # render each slot's video to run until the next slot starts
 for i, p in enumerate(plan):
     nxt = plan[i + 1]["s0"] if i + 1 < len(plan) else END_T
@@ -86,7 +86,7 @@ for i, p in enumerate(plan):
         shutil.copy(U.R + f"film-hf/assets/b12/{p['src']}.mp4", OUT + p["id"] + ".mp4")
         if nxt - p["s0"] > p["s1"] - p["s0"] + 0.25: p["hold"] = True
         continue
-    U.render(OUT + p["id"] + ".mp4", p["k"], p["a"], nxt - p["s0"] + 0.05, spd=SPD, z=1.0, y0=0.0, xc=0.5)
+    U.render(OUT + p["id"] + ".mp4", p["k"], p["a"], nxt - p["s0"] + 0.05, spd=SPD, vstop=seg13.S[p["seg"]].get("vstop"), z=1.0, y0=0.0, xc=0.5)
 U.render(OUT + "broll.mp4", "b0ecd922", 9.0, END - END_T + 0.05, dl=[(426, 700, 146, 80), (380, 790, 194, 110)], bottle=(0.5, 0.42, 0.6))
 TL = dict(name=CFG["name"], V=V, plan=plan, END_T=END_T, END=END, BPM=BPM, dir=f"d13{V}", audio=f"v13{V}_mix.wav")
 json.dump(TL, open(AUD + "timeline.json", "w"), indent=1); json.dump(TL, open(U.R + f"reel-src/ugc/timeline13{V}.json", "w"), indent=1)

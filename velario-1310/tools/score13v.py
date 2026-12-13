@@ -100,7 +100,8 @@ for k, t0 in enumerate(G):
             if ver: put(B, t0, pad([m + 24 for m in c], BT * 4, 0.5))
         put(B, t0 + BT / 2, pluck(c[(k * 2 + 1) % 3] + 24, BT * 0.5, 0.18 if ver else 0.12, 0.6))
     elif V == "b":
-        if any(q["s0"] - 0.01 <= t0 < q["s1"] for q in QS): continue
+        if any(q["s0"] - 0.01 <= t0 < q["s1"] for q in QS):   # under a question card: drone + pulse, never dead air
+            put(B, t0, stomp(0.4)); put(B, t0, drone(c, BT * 1.05, 0.8)); continue
         if not ver:
             if beat in (0, 2): put(B, t0, stomp(0.6)); put(B, t0 + 0.2, stomp(0.36))
             put(B, t0, tick(0.3))
@@ -130,7 +131,7 @@ for p in PL:
     if p["kind"] == "q":
         fx("impact", p["s0"], 0.9)
         for j in range(len(p["txt"])):
-            if p["txt"][j] != " ": put(FXB, p["s0"] + 0.2 + j * 0.035, tick(0.5))
+            if p["txt"][j] != " ": put(FXB, p["s0"] + 0.12 + j * 0.025, tick(0.45))
     elif p["s0"] > 0.1: put(FXB, p["s0"] - 0.03, glitch(0.5 if V == "b" else 0.6))
 fx("kaching", END_T + 0.9, 0.9)                     # the $129 price lands on the end card
 w49 = [w for p in PL if p["kind"] != "q" for w in p["words"] if "49" in w[0] or "fifty" in w[0].lower()]

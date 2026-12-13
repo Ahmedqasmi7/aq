@@ -1,14 +1,15 @@
 # Leak segment library for the v13 variants. Each segment: k (clip), t0 (first ASR word), n (words), bleep (ASR start
 # times of words to bleep), bars (keyframe tracks [[src_t, x0, y0, x1, y1], ...] in source fractions, drawn from the
 # segment start), baruntil (src time the bars lift), strips (static [x0, y0, x1, y1] covers for burned-in captions),
-# fix (display spelling fixes), stop (hard audio cut). Every bar/strip was placed from 10%-grid frame checks.
+# fix (display spelling fixes), stop (hard audio cut), masks (plain black bands over creator titles), capy (caption top px),
+# vstop (freeze the picture before a source cut). Every bar/strip was placed from 10%-grid frame checks.
 CAP = lambda y0, y1: [0.0, y0, 1.0, y1]
 S = {
  # ---- the crime: what designer perfume costs
- "robbing":     dict(k="55c8f4de", t0=0.24, n=6),
- "bought300":   dict(k="55c8f4de", t0=2.72, n=22),
- "nose":        dict(k="55c8f4de", t0=10.16, n=7),
- "advice":      dict(k="131b3479", t0=0.16, n=18),
+ "robbing":     dict(k="55c8f4de", t0=0.24, n=6, strips=[CAP(0.67, 0.735)]),
+ "bought300":   dict(k="55c8f4de", t0=2.72, n=22, strips=[CAP(0.67, 0.735)]),
+ "nose":        dict(k="55c8f4de", t0=10.16, n=7, strips=[CAP(0.67, 0.735)]),
+ "advice":      dict(k="131b3479", t0=0.16, n=18, strips=[CAP(0.64, 0.75)], masks=[[0.0, 0.05, 1.0, 0.235]]),
  "stopspend":   dict(k="131b3479", t0=2.96, n=8),
  "fourhundred": dict(k="45b04b7e", t0=0.48, n=4, bars=[[[0.4, 0.03, 0.24, 0.42, 0.86], [2.0, 0.03, 0.24, 0.42, 0.86]]], strips=[CAP(0.59, 0.69)]),
  "luxury":      dict(k="45b04b7e", t0=0.48, n=17, bars=[[[0.4, 0.03, 0.24, 0.42, 0.86], [4.0, 0.03, 0.24, 0.42, 0.86]]], baruntil=4.0, strips=[CAP(0.59, 0.69)]),
@@ -35,15 +36,15 @@ S = {
                             [33.0, 0.3, 0.58, 0.58, 0.88], [33.4, 0.4, 0.46, 0.72, 0.74], [33.8, 0.22, 0.44, 0.56, 0.74], [34.2, 0.3, 0.66, 0.62, 0.94], [34.6, 0.3, 0.66, 0.62, 0.94]]]),
  # ---- the evidence: what they used to wear (every designer name bleeped)
  "smelllike":   dict(k="13da8647", t0=0.16, n=13, bleep=[0.64], bars=[[[0.0, 0.0, 0.08, 0.31, 0.5], [3.0, 0.0, 0.08, 0.31, 0.5]]]),
- "takeon":      dict(k="ffd64b03", t0=13.52, n=10, bleep=[15.92], fix={"Auris,": "Aurus,"}, strips=[CAP(0.53, 0.63)]),
- "pineapple":   dict(k="ffd64b03", t0=56.08, n=12, bleep=[56.56], strips=[CAP(0.53, 0.63)]),
+ "takeon":      dict(k="ffd64b03", t0=13.52, n=10, bleep=[15.92], masks=[[0.0, 0.15, 1.0, 0.225]], fix={"Auris,": "Aurus,"}, strips=[CAP(0.53, 0.63)]),
+ "pineapple":   dict(k="ffd64b03", t0=56.08, n=12, bleep=[56.56], masks=[[0.0, 0.15, 1.0, 0.225]], strips=[CAP(0.53, 0.63)]),
  "shouldbe":    dict(k="7a428f27", t0=26.40, n=6, bleep=[27.28], strips=[CAP(0.64, 0.73)]),
  "flex":        dict(k="7a428f27", t0=39.44, n=23, bleep=[41.68], fix={"wish.": "wish", "That": "that"}, strips=[CAP(0.64, 0.73)]),
  "notsell":     dict(k="3c04e35e", t0=0.96, n=7, bleep=[1.76], strips=[CAP(0.69, 0.80)]),
  "loveex":      dict(k="3c04e35e", t0=10.48, n=11, bleep=[11.68], fix={"Exclusive.": "Xclusiv."}, strips=[CAP(0.68, 0.8)],
                      bars=[[[10.4, 0.0, 0.15, 0.62, 0.9], [11.9, 0.0, 0.1, 0.6, 0.9], [12.8, 0.0, 0.1, 0.55, 0.9], [13.7, 0.0, 0.4, 0.38, 1.0], [14.6, 0.0, 0.5, 0.27, 1.0], [16.6, 0.0, 0.5, 0.3, 1.0]]]),
  "hefty":       dict(k="f375d82d", t0=29.68, n=11, bleep=[30.48]),
- "obviously":   dict(k="bd13121a", t0=7.76, n=16, bleep=[8.96, 9.52, 10.08]),
+ "obviously":   dict(k="bd13121a", t0=7.76, n=16, bleep=[8.96, 9.52, 10.08], capy=1268),
  "inspiration": dict(k="8710f56c", t0=6.00, n=12, bleep=[8.24, 8.56, 8.72, 9.12, 9.84, 10.16]),
  "fourth":      dict(k="8710f56c", t0=11.20, n=6),
  "rougeon":     dict(k="9701771d", t0=3.20, n=12, bleep=[4.48, 5.44], fix={"Valeria": "Velario"}, strips=[CAP(0.67, 0.83)]),
@@ -53,8 +54,8 @@ S = {
  "getout":      dict(k="44a7c07d", t0=4.24, n=6),
  "fivebottles": dict(k="75b37066", t0=10.32, n=14, fix={"per": "for"}, bars=[[[10.2, 0.2, 0.0, 0.84, 0.56], [13.6, 0.2, 0.0, 0.84, 0.56]]]),
  # ---- the secret: $49
- "spend49":     dict(k="96a2c14a", t0=6.24, n=10, strips=[CAP(0.7, 0.85)]),
- "inspired49":  dict(k="96a2c14a", t0=2.96, n=18, bleep=[4.32, 4.72, 5.36, 5.60, 5.76], bars=[[[2.9, 0.0, 0.07, 0.3, 0.27], [3.2, 0.0, 0.07, 0.3, 0.27]]], baruntil=3.25,
+ "spend49":     dict(k="96a2c14a", t0=6.24, n=10, vstop=9.66, strips=[CAP(0.7, 0.85)]),
+ "inspired49":  dict(k="96a2c14a", t0=2.96, n=18, vstop=9.66, bleep=[4.32, 4.72, 5.36, 5.60, 5.76], bars=[[[2.9, 0.0, 0.07, 0.3, 0.27], [3.2, 0.0, 0.07, 0.3, 0.27]]], baruntil=3.25,
                      strips=[CAP(0.7, 0.85)]),
  "shy295":      dict(k="5ff37388", t0=0.16, n=13, bleep=[0.56, 0.88, 1.12, 1.28], bars=[[[0.1, 0.03, 0.12, 0.36, 0.6], [1.9, 0.03, 0.12, 0.36, 0.6]]], baruntil=2.0,
                      strips=[CAP(0.6, 0.69)]),

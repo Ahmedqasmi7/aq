@@ -12,5 +12,5 @@ for q in t["plan"]:
     if sg in ("shy295", "only4999", "only4999l"):
         q["strips"] = [[0.0, 0.6, 1.0, 0.76]]
     if sg == "advice": q["strips"] = [[0.0, 0.64, 1.0, 0.75]]
-t["END"] = round(t["END_T"] + 4.2, 3)                # end card holds long enough to read the shop line
+t["END"] = round(t["END_T"] + 4.8, 3)                # end card holds long enough to read the shop line
 json.dump(t, open(p, "w")); print("patched", p)

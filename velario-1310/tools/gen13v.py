@@ -32,7 +32,7 @@ for p in PL:
     els.append(f'<div id="{qid}" class="qc clip" data-start="{p["s0"]}" data-duration="{r3(p["s1"] - p["s0"])}" data-track-index="7"><i>DEPOSITION · CASE #0049 · Q{qn}</i><b>{chars}</b></div>')
     for j, c in enumerate(p["txt"]):
         if c == " ": continue
-        A(f'tl.fromTo("#{qid}c{j}",{{opacity:0}},{{opacity:1,duration:0.01}},{r3(p["s0"] + 0.2 + j * 0.035)});')
+        A(f'tl.fromTo("#{qid}c{j}",{{opacity:0}},{{opacity:1,duration:0.01}},{r3(p["s0"] + 0.12 + j * 0.025)});')
 # glitch tear on every cut
 for p in PL[1:] + [dict(s0=END_T, kind="s")]:
     A(f'tl.fromTo("#tear",{{opacity:0.9,y:-40}},{{opacity:0,y:40,duration:0.1,ease:"none",immediateRender:false}},{r3(p["s0"] - 0.02)});')
@@ -54,7 +54,7 @@ for p in PL:
     for b in p["bars"]:
         kf = b["kf"]; end = min(b["until"] or p["s1"], p["s1"]) if b["until"] else (PL[PL.index(p) + 1]["s0"] if PL.index(p) + 1 < len(PL) else END_T)
         bid = f"rb{bi}"; lid = f"rl{bi}"; bi += 1
-        bars.append(f'<div id="{bid}" class="rb"></div><div id="{lid}" class="rl">REDACTED</div>')
+        bars.append(f'<div id="{bid}" class="rb"></div>'); bars.append(f'<div id="{lid}" class="rl">REDACTED</div>')
         def st(f):
             t, x0, y0, x1, y1 = f; m = 0.025; x0, y0, x1, y1 = max(0, x0 - m), max(0, y0 - m), min(1, x1 + m), min(1, y1 + m)
             return (x0 * 1080, y0 * 1920, (x1 - x0) * 1080, (y1 - y0) * 1920)
@@ -73,10 +73,15 @@ for p in PL:
         e = PL[PL.index(p) + 1]["s0"] if PL.index(p) + 1 < len(PL) else END_T
         bars.append(f'<div id="st_{p["id"]}_{si}" class="strip clip" data-layout-allow-safe-zone data-start="{p["s0"]}" data-duration="{r3(e - p["s0"])}" data-track-index="4" '
                     f'style="left:{x0*1080:.0f}px;top:{y0*1920:.0f}px;width:{(x1-x0)*1080:.0f}px;height:{(y1-y0)*1920:.0f}px"><span>CAPTION REDACTED</span></div>')
+    for mi, (x0, y0, x1, y1) in enumerate(p.get("masks", [])):   # plain band over a creator title that fights the HUD
+        e = PL[PL.index(p) + 1]["s0"] if PL.index(p) + 1 < len(PL) else END_T
+        bars.append(f'<div id="mk_{p["id"]}_{mi}" class="strip clip" data-layout-allow-safe-zone data-start="{p["s0"]}" data-duration="{r3(e - p["s0"])}" data-track-index="4" '
+                    f'style="left:{x0*1080:.0f}px;top:{y0*1920:.0f}px;width:{(x1-x0)*1080:.0f}px;height:{(y1-y0)*1920:.0f}px"></div>')
 # bleep chips
 for p in PL:
     for j, (a, b) in enumerate(p["bleeps"]):
-        cid = f"bc_{p['id']}_{j}"; els.append(f'<div id="{cid}" class="bc">BLEEP</div>')
+        cid = f"bc_{p['id']}_{j}"; by = f' style="top:{p["capy"] + 100}px"' if p.get("capy") else ""   # chip rides under a moved caption, off the label
+        els.append(f'<div id="{cid}" class="bc"{by}>BLEEP</div>')
         A(f'tl.fromTo("#{cid}",{{scale:1.5,opacity:0}},{{scale:1,opacity:1,duration:0.08,ease:"power4.in"}},{r3(a)});')
         A(f'tl.set("#{cid}",{{opacity:0}},{r3(b + 0.05)});')
 # karaoke captions: <=3 words / 14 chars, bleeped words become redaction blocks
@@ -92,7 +97,8 @@ for p in PL:
         e = (ch[j + 1][0][1] - 0.04) if j + 1 < len(ch) else (PL[PL.index(p) + 1]["s0"] if PL.index(p) + 1 < len(PL) else END_T)
         cid = f"c_{p['id']}_{j}"
         spans = " ".join(f'<span id="{cid}w{k}" class="bk"></span>' if f else f'<span id="{cid}w{k}">{html.escape(w.upper())}</span>' for k, (w, _, f) in enumerate(c))
-        caps.append(f'<div id="{cid}" class="cap clip" data-start="{r3(s)}" data-duration="{r3(e - s - 0.01)}" data-track-index="5">{spans}</div>')
+        cy = f' style="top:{p["capy"]}px"' if p.get("capy") else ""
+        caps.append(f'<div id="{cid}" class="cap clip"{cy} data-layout-allow-safe-zone data-start="{r3(s)}" data-duration="{r3(e - s - 0.01)}" data-track-index="5">{spans}</div>')
         A(f'tl.fromTo("#{cid}",{{scale:0.85}},{{scale:1,duration:0.1,ease:"back.out(3)"}},{r3(s)});')
         for k, (w, wt, f) in enumerate(c):
             if not f: A(f'tl.to("#{cid}w{k}",{{color:"{GOLD}",duration:0.03}},{r3(max(s, wt))});')
@@ -107,6 +113,7 @@ A(f'tl.fromTo("#eshade",{{opacity:0}},{{opacity:1,duration:0.3}},{r3(END_T + 0.6
 for sel, d in (("#eo0", 0.7), ("#eo1", 0.8), ("#eo2", 0.9), ("#ev", 1.0), ("#ep", 1.1), ("#ess", 1.2), ("#eb", 1.35)):
     A(f'tl.fromTo("{sel}",{{y:40,opacity:0}},{{y:0,opacity:1,duration:0.3,ease:"power3.out"}},{r3(END_T + d)});')
 A(f'tl.fromTo("#eb",{{scale:1}},{{scale:1.06,duration:0.25,yoyo:true,repeat:1,ease:"sine.inOut"}},{r3(END_T + 1.9)});')
+BARS_HTML = "\n".join("        " + b for b in [x for x in bars if 'class="rl"' not in x] + [x for x in bars if 'class="rl"' in x])
 page = f'''<!doctype html>
 <html lang="en">
   <head>
@@ -138,7 +145,7 @@ page = f'''<!doctype html>
       .wp {{ position: absolute; left: 130px; top: 392px; height: 48px; padding: 0 22px; border-radius: 24px; border: 2px solid var(--gold); background: rgba(0,0,0,0.65);
         display: flex; align-items: center; gap: 8px; font-size: 24px; letter-spacing: 0.16em; color: #fff; }}
       .wp b {{ color: var(--gold); }}
-      .ex {{ position: absolute; left: 130px; top: 462px; padding: 18px 28px; background: rgba(0,0,0,0.85); border-left: 6px solid var(--gold); opacity: 0; display: flex; flex-direction: column; gap: 6px; }}
+      .ex {{ position: absolute; left: 130px; top: 462px; padding: 18px 28px; background: #050505; border-left: 6px solid var(--gold); opacity: 0; display: flex; flex-direction: column; gap: 6px; }}
       .ex b {{ font-family: "Cinzel", serif; font-size: 52px; color: var(--gold); letter-spacing: 0.08em; }}
       .ex span {{ font-size: 32px; letter-spacing: 0.2em; color: #fff; }}
       .bc {{ position: absolute; left: 390px; top: 900px; width: 300px; height: 76px; border: 4px solid var(--gold); background: #000; color: var(--gold); font-family: "Cinzel", serif;
@@ -165,7 +172,7 @@ page = f'''<!doctype html>
         font-family: "Cinzel", serif; font-weight: 700; line-height: 1; white-space: nowrap; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; opacity: 0; }}
       #case b {{ font-size: 84px; letter-spacing: 0.06em; padding-left: 0.06em; }}
       #case i {{ font-style: normal; font-family: "Glacial Indifference", sans-serif; font-size: 26px; letter-spacing: 0.3em; color: #fff; }}
-      #eshade {{ position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.8) 50%, rgba(0,0,0,0.55) 70%, rgba(0,0,0,0.85) 100%); opacity: 0; }}
+      #eshade {{ position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.88) 55%, rgba(0,0,0,0.72) 72%, rgba(0,0,0,0.9) 100%); opacity: 0; }}
       .ec {{ position: absolute; left: 120px; width: 740px; text-align: center; opacity: 0; }}
       #eo1 {{ top: 640px; font-size: 60px; letter-spacing: 0.2em; color: #fff; }}
       #eo2 {{ top: 710px; font-family: "Cinzel", serif; font-weight: 700; font-size: 170px; line-height: 1.1; color: var(--gold); }}
@@ -181,7 +188,7 @@ page = f'''<!doctype html>
     <div id="root" data-composition-id="main" data-layout-allow-blank data-start="0" data-duration="{END}" data-width="1080" data-height="1920">
 {chr(10).join("      " + v for v in vids)}
       <div id="red" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow style="position:absolute;inset:0">
-{chr(10).join("        " + b for b in bars)}
+{BARS_HTML}
       </div>
       <div id="scan"></div><div id="vig"></div><div id="tear"></div>
       <div id="ui" data-layout-allow-overlap data-layout-allow-occlusion style="position:absolute;inset:0">
