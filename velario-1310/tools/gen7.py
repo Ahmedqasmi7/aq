@@ -40,7 +40,7 @@ for gi,(a,b,items) in enumerate(G):
 kos=[]
 for ki,(a,b,lines,px,ex) in enumerate(KO):
     txt="<br>".join(html.escape(l) for l in lines)
-    bg={"reveal":"rgba(0,0,0,0.5)","cut":"rgba(0,0,0,0.45)"}.get(ex,"#000")
+    bg={"reveal":"rgba(0,0,0,0.68)","cut":"rgba(0,0,0,0.62)"}.get(ex,"#000")
     kos.append(f'<div id="ko{ki}" class="ko" style="font-size:{px}px;background:{bg}">{txt}</div><div id="kl{ki}" class="kl" style="font-size:{px}px">{txt}</div>')
     js.append(f'tl.fromTo(["#ko{ki}","#kl{ki}"],{{opacity:0,scale:1.12}},{{opacity:1,scale:1,duration:{0.6 if a==0 else 0.25},ease:"expo.out"}},{round(a,3)});')
     js.append(f'tl.fromTo(["#ko{ki}","#kl{ki}"],{{scale:1}},{{scale:1.05,duration:{round(b-a-0.3-(0.35 if a==0 else 0)-(0.42 if ex=='through' else 0),3)},ease:"none",immediateRender:false}},{round(a+(0.6 if a==0 else 0.25),3)});')
@@ -52,7 +52,7 @@ for ki,(a,b,lines,px,ex) in enumerate(KO):
 cam=[]
 for s in shots:
     t=s["t"]; d=round(s["end"]-t,3)
-    if s["src"]=="BLACK": continue
+    if s["src"]=="BLACK" or t>=Fe-0.01: continue   # v7: end card frame locked (label typo stays under the mask)
     cam.append(f'tl.fromTo("#pic",{{scale:1.0}},{{scale:{1.05 if d>0.6 else 1.025},duration:{d},ease:"none"}},{t});')
 for h in HITS:   # punch: the frame kicks with the hit
     cam.append(f'tl.fromTo("#cam",{{scale:1.045}},{{scale:1.0,duration:0.22,ease:"expo.out"}},{h});')
@@ -113,6 +113,9 @@ page=f'''<!doctype html>
       </div>
       <div id="s-end" class="scene clip" data-start="{Fe}" data-duration="{ENDD}" data-track-index="5">
         <div id="e-fade" style="position:absolute;left:0;right:0;top:0;height:700px;background:linear-gradient(180deg,#030303 0px,#030303 360px,rgba(3,3,3,0.85) 470px,rgba(3,3,3,0) 700px)"></div>
+        <div id="e-mask" style="position:absolute;left:0;right:0;top:1414px;bottom:0;background:linear-gradient(180deg,rgba(3,3,3,0) 0px,#030303 12px)"></div>
+        <div id="e-5" class="e" style="top:1520px;font-family:Cinzel,serif;font-size:46px;letter-spacing:0.18em;color:var(--gold);padding-left:0.18em">EXTRAIT DE PARFUM</div>
+        <div id="e-6" class="e" style="top:1600px;font-family:'Glacial Indifference',sans-serif;font-weight:700;font-size:30px;letter-spacing:0.3em;padding-left:0.3em">35% PERFUME OIL · 10+ HOURS</div>
         <div id="e-w" class="e" style="top:280px;font-family:Cinzel,serif;font-size:120px;letter-spacing:0.16em;color:var(--gold);padding-left:0.16em">VELARIO</div>
         <div id="e-l" style="position:absolute;left:390px;width:300px;top:432px;height:1px;background:rgba(214,178,106,0.8)"></div>
         <div id="e-1" class="e" style="top:458px;font-family:Cinzel,serif;font-size:58px;letter-spacing:0.08em">ANY 3 FOR $129</div>
@@ -136,12 +139,13 @@ page=f'''<!doctype html>
       tl.set("#dim", {{ opacity: 0 }}, {drop});
       tl.fromTo("#glow", {{ opacity: 0.7 }}, {{ opacity: 0, duration: 0.6, ease: "power2.out" }}, {drop});
       tl.fromTo("#glow", {{ opacity: 0.45 }}, {{ opacity: 0, duration: 0.5 }}, {pu(23)});
-      tl.set("#cam", {{ y: 260 }}, {Fe});
+      tl.set("#cam", {{ y: 290 }}, {Fe}); tl.set("#pic", {{ scale: 1 }}, {Fe});
       tl.fromTo("#glow", {{ opacity: 0.5 }}, {{ opacity: 0, duration: 0.8 }}, {Fe});
       tl.fromTo("#e-w", {{ opacity: 0, scale: 1.08 }}, {{ opacity: 1, scale: 1, duration: 0.9, ease: "power3.out" }}, {Fe});
       tl.fromTo("#e-l", {{ opacity: 0, scaleX: 0 }}, {{ opacity: 1, scaleX: 1, duration: 0.6, ease: "power2.out" }}, {round(Fe+0.4,3)});
       tl.fromTo("#e-1", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }}, {round(Fe+0.6,3)});
       tl.fromTo("#e-4", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }}, {st(28)});
+      tl.fromTo(["#e-5","#e-6"], {{ opacity: 0 }}, {{ opacity: 1, duration: 0.6 }}, {round(Fe+0.9,3)});
       tl.fromTo("#e-2", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5 }}, {round(st(28)+0.3,3)});
       window.__timelines["main"] = tl;
     </script>

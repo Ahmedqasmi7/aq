@@ -21,15 +21,15 @@
       .grp { position: absolute; left: 60px; right: 60px; top: 380px; height: 520px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; opacity: 0; }
       .t { font-family: "Cinzel", serif; font-weight: 500; color: var(--ink); text-align: center; line-height: 1.05; white-space: nowrap; letter-spacing: 0.06em;
         text-shadow: 0 2px 18px rgba(0,0,0,0.75), 0 0 60px rgba(0,0,0,0.5); }
-      .cap { font-size: 58px; }
-      .capL { font-size: 76px; font-weight: 600; }
-      .lux { font-size: 54px; letter-spacing: 0.12em; }
-      .luxL { font-size: 64px; letter-spacing: 0.08em; font-weight: 600; }
+      .cap { font-size: 68px; }
+      .capL { font-size: 86px; font-weight: 600; }
+      .lux { font-size: 62px; letter-spacing: 0.1em; }
+      .luxL { font-size: 76px; letter-spacing: 0.06em; font-weight: 600; }
       .huge { font-size: 150px; font-weight: 600; letter-spacing: 0.04em; }
       .num { font-size: 230px; font-weight: 500; color: var(--gold); letter-spacing: 0.02em; }
       .w { color: var(--ink); font-size: 200px; }
       .gold { color: var(--gold); }
-      .label { font-family: "Glacial Indifference", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.42em; color: var(--ink); padding-left: 0.42em; }
+      .label { font-family: "Glacial Indifference", sans-serif; font-weight: 700; font-size: 42px; letter-spacing: 0.36em; color: var(--ink); padding-left: 0.36em; }
       .ko { position: absolute; inset: 0; background: #000; color: #fff; display: flex; align-items: center; justify-content: center; text-align: center;
         font-family: "Cinzel", serif; font-weight: 800; line-height: 1.05; letter-spacing: 0.03em; mix-blend-mode: multiply; opacity: 0; padding-bottom: 260px; }
       .kl { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; color: transparent;
@@ -40,19 +40,23 @@
   <body>
     <div id="root" data-composition-id="main" data-layout-allow-blank data-start="0" data-duration="52.536" data-width="1080" data-height="1920">
       <div id="cam">
-        <video id="pic" class="clip" src="assets/reel6_picture.mp4" muted playsinline data-start="0" data-duration="52.536" data-track-index="0"></video>
+        <video id="pic" class="clip" src="assets/reel7_picture.mp4" muted playsinline data-start="0" data-duration="52.536" data-track-index="0"></video>
       </div>
       <div id="shade" class="clip" data-start="0" data-duration="52.536" data-track-index="1"></div>
       <div id="vig" class="clip" data-start="0" data-duration="52.536" data-track-index="2"></div>
+      <div id="dim" class="clip" data-start="0" data-duration="48.201" data-track-index="7" style="position:absolute;inset:0;background:#030303;opacity:0"></div>
       <div id="s-type" class="scene clip" data-start="0" data-duration="48.201" data-track-index="3" data-layout-allow-overlap data-layout-allow-occlusion>
-        <div id="g0" class="grp"><div id="g0-0" class="t cap">THREE BOTTLES OF</div><div id="g0-1" class="t cap">DESIGNER PERFUME.</div></div><div id="g1" class="grp"><div id="g1-0" class="t cap">NOW ASK YOURSELF</div><div id="g1-1" class="t cap gold">WHAT DID YOU PAY FOR?</div></div><div id="g2" class="grp"><div id="g2-0" class="t cap">MOST OF WHAT&#x27;S INSIDE</div></div><div id="g3" class="grp"><div id="g3-0" class="t cap">THE REST?</div></div><div id="g4" class="grp"><div id="g4-0" class="t capL">A BILLBOARD.</div></div><div id="g5" class="grp"><div id="g5-0" class="t capL">A RED CARPET.</div></div><div id="g6" class="grp"><div id="g6-0" class="t capL">A FAMOUS FACE.</div></div><div id="g7" class="grp"><div id="g7-0" class="t cap">AND A NAME</div><div id="g7-1" class="t capL gold">YOU WERE TAUGHT</div><div id="g7-2" class="t capL gold">TO WANT.</div></div><div id="g8" class="grp"><div id="g8-0" class="t cap">SO WHO CHOSE</div><div id="g8-1" class="t capL">THAT BOTTLE?</div></div><div id="g9" class="grp"><div id="g9-0" class="t huge">YOU...</div></div><div id="g10" class="grp"><div id="g10-0" class="t huge gold">OR THEM?</div></div><div id="g11" class="grp"><div id="g11-0" class="t lux">THE BRAND</div><div id="g11-1" class="t lux">THE DESIGNER HOUSES</div><div id="g11-2" class="t luxL gold">DON&#x27;T WANT YOU TO FIND.</div></div><div id="g12" class="grp"><div id="g12-0" class="t num">35%</div><div id="g12-1" class="t label">PERFUME OIL</div></div><div id="g13" class="grp"><div id="g13-0" class="t luxL gold">EXTRAIT</div><div id="g13-1" class="t label">DE PARFUM</div></div><div id="g14" class="grp"><div id="g14-0" class="t num">10+</div><div id="g14-1" class="t label">HOURS ON SKIN</div></div><div id="g15" class="grp"><div id="g15-0" class="t lux">INSPIRED BY</div><div id="g15-1" class="t lux">THE SCENTS YOU</div><div id="g15-2" class="t luxL gold">ALREADY LOVE.</div></div><div id="g16" class="grp"><div id="g16-0" class="t num">1/6</div><div id="g16-1" class="t label">OF THE COST</div></div><div id="g17" class="grp"><div id="g17-0" class="t num w">ANY 3</div></div><div id="g18" class="grp"><div id="g18-0" class="t num">$129</div></div><div id="g19" class="grp"><div id="g19-0" class="t lux">NOW YOU KNOW.</div></div><div id="g20" class="grp"><div id="g20-0" class="t lux">SO...</div><div id="g20-1" class="t luxL">WHAT WILL YOU</div><div id="g20-2" class="t luxL">PAY FOR</div></div><div id="g21" class="grp"><div id="g21-0" class="t huge gold">NEXT?</div></div>
+        <div id="g0" class="grp"><div id="g0-0" class="t cap">THREE BOTTLES OF</div><div id="g0-1" class="t cap">DESIGNER PERFUME.</div></div><div id="g1" class="grp"><div id="g1-0" class="t cap">NOW ASK YOURSELF</div><div id="g1-1" class="t cap gold">WHAT DID YOU PAY FOR?</div></div><div id="g2" class="grp"><div id="g2-0" class="t cap">MOST OF WHAT&#x27;S INSIDE</div></div><div id="g3" class="grp"><div id="g3-0" class="t cap">THE REST?</div></div><div id="g4" class="grp"><div id="g4-0" class="t capL">A BILLBOARD.</div></div><div id="g5" class="grp"><div id="g5-0" class="t capL">A RED CARPET.</div></div><div id="g6" class="grp"><div id="g6-0" class="t capL">A FAMOUS FACE.</div></div><div id="g7" class="grp"><div id="g7-0" class="t cap">AND A NAME</div><div id="g7-1" class="t capL gold">YOU WERE TAUGHT</div><div id="g7-2" class="t capL gold">TO WANT.</div></div><div id="g8" class="grp"><div id="g8-0" class="t cap">SO WHO CHOSE</div><div id="g8-1" class="t capL">THAT BOTTLE?</div></div><div id="g9" class="grp"><div id="g9-0" class="t huge">YOU...</div></div><div id="g10" class="grp"><div id="g10-0" class="t huge gold">OR THEM?</div></div><div id="g11" class="grp"><div id="g11-0" class="t lux">THE BRAND</div><div id="g11-1" class="t lux">THE DESIGNER HOUSES</div><div id="g11-2" class="t luxL gold">DON&#x27;T WANT</div><div id="g11-3" class="t luxL gold">YOU TO FIND.</div></div><div id="g12" class="grp"><div id="g12-0" class="t num">35%</div><div id="g12-1" class="t label">PERFUME OIL</div></div><div id="g13" class="grp"><div id="g13-0" class="t luxL gold">EXTRAIT</div><div id="g13-1" class="t label">DE PARFUM</div></div><div id="g14" class="grp"><div id="g14-0" class="t num">10+</div><div id="g14-1" class="t label">HOURS ON SKIN</div></div><div id="g15" class="grp"><div id="g15-0" class="t lux">INSPIRED BY</div><div id="g15-1" class="t lux">THE SCENTS</div><div id="g15-2" class="t luxL gold">YOU ALREADY LOVE.</div></div><div id="g16" class="grp"><div id="g16-0" class="t num">1/6</div><div id="g16-1" class="t label">OF THE COST</div></div><div id="g17" class="grp"><div id="g17-0" class="t num w">ANY 3</div></div><div id="g18" class="grp"><div id="g18-0" class="t num">$129</div></div><div id="g19" class="grp"><div id="g19-0" class="t lux">NOW YOU KNOW.</div></div><div id="g20" class="grp"><div id="g20-0" class="t lux">SO...</div><div id="g20-1" class="t luxL">WHAT WILL YOU</div><div id="g20-2" class="t luxL gold">PAY FOR</div></div><div id="g21" class="grp"><div id="g21-0" class="t huge gold">NEXT?</div></div>
         <div id="hair"></div>
       </div>
       <div id="s-ko" class="scene clip" data-start="0" data-duration="48.201" data-track-index="4" data-layout-allow-overlap data-layout-allow-occlusion>
-        <div id="ko0" class="ko" style="font-size:200px">$1,635</div><div id="kl0" class="kl" style="font-size:200px">$1,635</div><div id="ko1" class="ko" style="font-size:150px">ALCOHOL.</div><div id="kl1" class="kl" style="font-size:150px">ALCOHOL.</div><div id="ko2" class="ko" style="font-size:170px">VELARIO</div><div id="kl2" class="kl" style="font-size:170px">VELARIO</div>
+        <div id="ko0" class="ko" style="font-size:200px;background:rgba(0,0,0,0.68)">$1,635</div><div id="kl0" class="kl" style="font-size:200px">$1,635</div><div id="ko1" class="ko" style="font-size:150px;background:rgba(0,0,0,0.62)">ALCOHOL.</div><div id="kl1" class="kl" style="font-size:150px">ALCOHOL.</div><div id="ko2" class="ko" style="font-size:170px;background:#000">VELARIO</div><div id="kl2" class="kl" style="font-size:170px">VELARIO</div>
       </div>
       <div id="s-end" class="scene clip" data-start="48.201" data-duration="4.335" data-track-index="5">
         <div id="e-fade" style="position:absolute;left:0;right:0;top:0;height:700px;background:linear-gradient(180deg,#030303 0px,#030303 360px,rgba(3,3,3,0.85) 470px,rgba(3,3,3,0) 700px)"></div>
+        <div id="e-mask" style="position:absolute;left:0;right:0;top:1414px;bottom:0;background:linear-gradient(180deg,rgba(3,3,3,0) 0px,#030303 12px)"></div>
+        <div id="e-5" class="e" style="top:1520px;font-family:Cinzel,serif;font-size:46px;letter-spacing:0.18em;color:var(--gold);padding-left:0.18em">EXTRAIT DE PARFUM</div>
+        <div id="e-6" class="e" style="top:1600px;font-family:'Glacial Indifference',sans-serif;font-weight:700;font-size:30px;letter-spacing:0.3em;padding-left:0.3em">35% PERFUME OIL · 10+ HOURS</div>
         <div id="e-w" class="e" style="top:280px;font-family:Cinzel,serif;font-size:120px;letter-spacing:0.16em;color:var(--gold);padding-left:0.16em">VELARIO</div>
         <div id="e-l" style="position:absolute;left:390px;width:300px;top:432px;height:1px;background:rgba(214,178,106,0.8)"></div>
         <div id="e-1" class="e" style="top:458px;font-family:Cinzel,serif;font-size:58px;letter-spacing:0.08em">ANY 3 FOR $129</div>
@@ -60,12 +64,12 @@
         <div id="e-2" class="e" style="top:608px;font-family:'Glacial Indifference',sans-serif;font-weight:700;font-size:28px;letter-spacing:0.16em;color:var(--gold)">FREE US SHIPPING ON 2+ · 30-DAY RETURNS</div>
       </div>
       <div id="glow" class="clip" data-start="0" data-duration="52.536" data-track-index="6"></div>
-      <audio id="mix" src="assets/audio/reel6_mix.wav" data-start="0" data-duration="52.536"></audio>
+      <audio id="mix" src="assets/audio/reel7_mix.wav" data-start="0" data-duration="52.536"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      tl.set("#glow", { opacity: 0 }, 0); tl.set("#pic", { scale: 1 }, 0); tl.set("#cam", { x: 0, y: 0, scale: 1 }, 0);
+      tl.set("#glow", { opacity: 0 }, 0); tl.set("#dim", { opacity: 0 }, 0); tl.set("#pic", { scale: 1 }, 0); tl.set("#cam", { x: 0, y: 0, scale: 1 }, 0);
       function show(s, a, b) { tl.set(s, { opacity: 1 }, a); tl.to(s, { opacity: 0, duration: 0.12 }, b - 0.12); }
       function rise(s, t) { tl.fromTo(s, { opacity: 0, y: 18, scale: 1.04 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, t); }
             tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:3.119,ease:"none"},0.0);
@@ -80,6 +84,7 @@
       tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:1.966,ease:"none"},18.698);
       tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:1.904,ease:"none"},20.664);
       tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:0.744,ease:"none"},22.568);
+      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:2.892,ease:"none"},23.312);
       tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:0.926,ease:"none"},26.204);
       tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:1.006,ease:"none"},27.13);
       tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:1.245,ease:"none"},28.136);
@@ -111,7 +116,6 @@
       tl.fromTo("#pic",{scale:1.0},{scale:1.025,duration:0.217,ease:"none"},46.349);
       tl.fromTo("#pic",{scale:1.0},{scale:1.025,duration:0.218,ease:"none"},46.566);
       tl.fromTo("#pic",{scale:1.0},{scale:1.025,duration:0.217,ease:"none"},46.784);
-      tl.fromTo("#pic",{scale:1.0},{scale:1.05,duration:4.335,ease:"none"},48.201);
       tl.fromTo("#cam",{scale:1.045},{scale:1.0,duration:0.22,ease:"expo.out"},0.55);
       tl.fromTo("#cam",{scale:1.045},{scale:1.0,duration:0.22,ease:"expo.out"},11.906);
       tl.fromTo("#cam",{scale:1.045},{scale:1.0,duration:0.22,ease:"expo.out"},14.549);
@@ -145,7 +149,7 @@
       rise("#g5-0",15.824);
       show("#g6",17.074,18.678);
       rise("#g6-0",17.074);
-      show("#g7",18.698,22.548);
+      show("#g7",18.698,21.648);
       rise("#g7-0",18.698);
       rise("#g7-1",20.264);
       rise("#g7-2",20.664);
@@ -160,6 +164,7 @@
       rise("#g11-0",27.28);
       rise("#g11-1",28.08);
       rise("#g11-2",29.24);
+      rise("#g11-3",29.59);
       show("#g12",30.987,33.46);
       rise("#g12-0",30.987);
       rise("#g12-1",31.587);
@@ -201,14 +206,17 @@
       tl.set(["#ko2","#kl2"],{opacity:0},27.16);
       tl.fromTo("#hair", { opacity: 0, scaleX: 0.02 }, { opacity: 1, scaleX: 1, duration: 0.831, ease: "power2.in" }, 25.373);
       tl.set("#hair", { opacity: 0 }, 26.203911885221995);
+      tl.fromTo("#dim", { opacity: 0.25 }, { opacity: 0.9, duration: 2.692, ease: "power1.in" }, 23.312);
+      tl.set("#dim", { opacity: 0 }, 26.203911885221995);
       tl.fromTo("#glow", { opacity: 0.7 }, { opacity: 0, duration: 0.6, ease: "power2.out" }, 26.203911885221995);
       tl.fromTo("#glow", { opacity: 0.45 }, { opacity: 0, duration: 0.5 }, 43.033);
-      tl.set("#cam", { y: 260 }, 48.201);
+      tl.set("#cam", { y: 290 }, 48.201); tl.set("#pic", { scale: 1 }, 48.201);
       tl.fromTo("#glow", { opacity: 0.5 }, { opacity: 0, duration: 0.8 }, 48.201);
       tl.fromTo("#e-w", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.9, ease: "power3.out" }, 48.201);
       tl.fromTo("#e-l", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.6, ease: "power2.out" }, 48.601);
       tl.fromTo("#e-1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 48.801);
       tl.fromTo("#e-4", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 49.115);
+      tl.fromTo(["#e-5","#e-6"], { opacity: 0 }, { opacity: 1, duration: 0.6 }, 49.101);
       tl.fromTo("#e-2", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 49.415);
       window.__timelines["main"] = tl;
     </script>
