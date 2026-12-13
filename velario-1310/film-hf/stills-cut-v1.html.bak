@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Cinzel"; src: url("assets/fonts/Cinzel.woff2") format("woff2"); font-weight: 400 900; }
+      @font-face { font-family: "Glacial Indifference"; src: url("assets/fonts/Glacial-700.woff2") format("woff2"); font-weight: 700; }
+      :root { --ground: #050505; --gold: #c9a45c; --gold-hi: #e6c98a; --ink: #f2efe8; --steel: #7f9cb8; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; background: var(--ground); overflow: hidden; }
+      .scene { position: absolute; inset: 0; background: var(--ground); }
+      .serif { font-family: "Cinzel", serif; }
+      .sans { font-family: "Glacial Indifference", sans-serif; font-weight: 700; }
+      .line { position: absolute; left: 150px; right: 150px; text-align: center; color: var(--ink); }
+      .gold { color: var(--gold); }
+      .cartrow { display: flex; justify-content: space-between; font-size: 32px !important; left: 110px; right: 110px; white-space: nowrap; }
+      .num { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-size: 34px; letter-spacing: 0.4em; color: var(--gold); }
+      .stamp { position: absolute; left: 50%; top: 380px; width: 360px; margin-left: -180px; text-align: center;
+        font-size: 92px; letter-spacing: 0.18em; color: var(--gold); border: 6px solid var(--gold); padding: 10px 0 4px; transform: rotate(-6deg); }
+      .myth { top: 560px; font-size: 78px; line-height: 1.1; }
+      .strike { position: absolute; left: 170px; height: 7px; width: 740px; background: var(--gold); transform-origin: left center; }
+      .sub { font-size: 42px; line-height: 1.25; letter-spacing: 0.02em; }
+      .photo { position: absolute; left: 150px; top: 270px; width: 780px; height: 780px; overflow: hidden; }
+      .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .hair { position: absolute; left: 240px; right: 240px; height: 2px; background: var(--gold); }
+      .cap { top: 1090px; font-size: 80px; letter-spacing: 0.04em; }
+      .cap2 { top: 1210px; font-size: 40px; letter-spacing: 0.12em; color: var(--gold); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-layout-allow-blank data-start="0" data-duration="45" data-width="1080" data-height="1920">
+
+      <!-- HOOK A -->
+      <div id="s-hook" class="scene clip" data-start="0" data-duration="1.2" data-track-index="1">
+        <div id="hook-1" class="line sans" style="top:640px;font-size:92px;line-height:1.05">YOUR <span class="gold">$1,635</span><br/>PERFUME IS</div>
+        <div id="hook-2" class="line serif" style="top:870px;font-size:96px;color:var(--steel)">MOSTLY<br/>ALCOHOL.</div>
+      </div>
+
+      <!-- QUESTION / CART -->
+      <div id="s-cart" class="scene clip" data-start="1.2" data-duration="3.39" data-track-index="1">
+        <div id="cart-1" class="line sans sub cartrow" style="top:420px">BACCARAT ROUGE 540 EXTRAIT 70ML<span class="gold">$495</span></div>
+        <div id="cart-2" class="line sans sub cartrow" style="top:510px">AVENTUS 100ML<span class="gold">$510</span></div>
+        <div id="cart-3" class="line sans sub cartrow" style="top:600px">LOST CHERRY 100ML<span class="gold">$630</span></div>
+        <div id="cart-rule" class="hair" style="top:700px;left:110px;right:110px"></div>
+        <div id="cart-total" class="line serif gold" style="top:730px;font-size:170px">$1,635</div>
+        <div id="cart-q" class="line serif" style="top:980px;font-size:84px">WHO DECIDED?</div>
+        <div id="cart-note" class="line sans" style="top:1240px;font-size:28px;color:#8a8478;letter-spacing:0.08em">US LIST PRICES, VERIFIED DEC 13, 2026</div>
+      </div>
+
+      <!-- MYTH 01 -->
+      <div id="s-m1" class="scene clip" data-start="4.59" data-duration="5.2" data-track-index="1">
+        <div class="num sans">01 / 05</div>
+        <div id="m1-stamp" class="stamp serif">MYTH</div>
+        <div id="m1-text" class="line serif myth">EXPENSIVE<br/>MEANS BETTER.</div>
+        <div id="m1-strike" class="strike" data-layout-allow-overlap style="top:692px"></div>
+        <div id="m1-sub" class="line sans sub" style="top:860px">YOU'RE PAYING FOR THE NAME.<br/>THE BILLBOARD. THE RENT.</div>
+      </div>
+
+      <!-- MYTH 02 -->
+      <div id="s-m2" class="scene clip" data-start="9.79" data-duration="3.25" data-track-index="1">
+        <div id="m2-wash" style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%, #1d3550 0%, #0b1622 55%, #050505 100%);opacity:0"></div>
+        <div class="num sans">02 / 05</div>
+        <div id="m2-stamp" class="stamp serif">MYTH</div>
+        <div id="m2-text" class="line serif myth">STRONGER<br/>MEANS PRICIER.</div>
+        <div id="m2-strike" class="strike" data-layout-allow-overlap style="top:692px"></div>
+        <div id="m2-sub" class="line sans sub" style="top:860px">STRENGTH IS OIL.</div>
+        <div id="m2-alc" class="line serif" style="top:950px;font-size:72px;color:var(--steel)">MOST PERFUME IS<br/>MOSTLY ALCOHOL.</div>
+      </div>
+
+      <!-- MYTH 03 -->
+      <div id="s-m3" class="scene clip" data-start="13.04" data-duration="2.6" data-track-index="1">
+        <div class="num sans">03 / 05</div>
+        <div id="m3-stamp" class="stamp serif">MYTH</div>
+        <div id="m3-text" class="line serif myth">THE BOTTLE IS<br/>THE LUXURY.</div>
+        <div id="m3-strike" class="strike" data-layout-allow-overlap style="top:692px"></div>
+        <div id="m3-sub" class="line sans sub" style="top:860px">YOU KEEP THE BOTTLE.<br/>YOU WEAR WHAT'S INSIDE.</div>
+      </div>
+
+      <!-- MYTH 04 -->
+      <div id="s-m4" class="scene clip" data-start="15.64" data-duration="1.26" data-track-index="1">
+        <div class="num sans">04 / 05</div>
+        <div id="m4-stamp" class="stamp serif">MYTH</div>
+        <div id="m4-text" class="line serif myth">YOU CAN'T GET<br/>IT FOR LESS.</div>
+        <div id="m4-sub" class="line serif gold" style="top:860px;font-size:110px">WATCH.</div>
+      </div>
+
+      <!-- BLACK BEAT 16.9-17.6 is the bare ground -->
+
+      <!-- REVEAL ON THE DROP -->
+      <div id="s-reveal" class="scene clip" data-start="17.6" data-duration="3.3" data-track-index="1">
+        <div id="rv-photo" class="photo"><img id="rv-img" src="assets/img/trio.jpg" alt="Velario Rougeon, Aurus and Sin" /></div>
+        <div id="rv-cap" class="line serif gold cap">THIS IS VELARIO.</div>
+        <div id="rv-flash" style="position:absolute;inset:0;background:#fff"></div>
+      </div>
+
+      <!-- ANSWERS -->
+      <div id="s-a1" class="scene clip" data-start="20.9" data-duration="1.55" data-track-index="1">
+        <div class="photo"><img id="a1-img" src="assets/img/rougeon.jpg" alt="Velario Rougeon" /></div>
+        <div class="line serif gold cap" style="font-size:130px;top:1070px">35%</div>
+        <div class="line sans cap2" style="top:1240px">PERFUME OIL</div>
+      </div>
+      <div id="s-a2" class="scene clip" data-start="22.45" data-duration="1.6" data-track-index="1">
+        <div class="photo"><img id="a2-img" src="assets/img/aurus.jpg" alt="Velario Aurus" /></div>
+        <div class="line serif cap" style="font-size:76px">EXTRAIT</div>
+        <div class="line sans cap2">TRUE EXTRAIT STRENGTH</div>
+      </div>
+      <div id="s-a3" class="scene clip" data-start="24.05" data-duration="1.75" data-track-index="1">
+        <div class="photo"><img id="a3-img" src="assets/img/sin.jpg" alt="Velario Sin" /></div>
+        <div class="line serif gold cap" style="font-size:130px;top:1070px">10+</div>
+        <div class="line sans cap2" style="top:1240px">HOURS ON SKIN</div>
+      </div>
+      <div id="s-a4" class="scene clip" data-start="25.8" data-duration="2.19" data-track-index="1">
+        <div class="photo"><img id="a4-img" src="assets/img/rougeon_prism.jpg" alt="Velario Rougeon" /></div>
+        <div class="line serif cap" style="font-size:64px">SMALL BATCH</div>
+        <div class="line sans cap2">MADE IN THE USA</div>
+      </div>
+
+      <!-- MYTH 05 -->
+      <div id="s-m5" class="scene clip" data-start="27.99" data-duration="2.6" data-track-index="1">
+        <div class="num sans">05 / 05</div>
+        <div id="m5-stamp" class="stamp serif">MYTH</div>
+        <div id="m5-text" class="line serif myth">NOBODY<br/>WILL NOTICE.</div>
+        <div id="m5-strike" class="strike" data-layout-allow-overlap style="top:692px"></div>
+        <div id="m5-sub1" class="line serif gold" style="top:860px;font-size:90px">THEY'LL ASK.</div>
+        <div id="m5-sub2" class="line sans sub" style="top:990px">LET THEM WONDER.</div>
+      </div>
+
+      <!-- THE FLIP -->
+      <div id="s-flip" class="scene clip" data-start="30.59" data-duration="6.75" data-track-index="1">
+        <div id="fl-photo" class="photo"><img id="fl-img" src="assets/img/trio.jpg" alt="Velario Rougeon, Aurus and Sin" /></div>
+        <div id="fl-1" class="line sans cap2" style="top:1080px;color:var(--ink);font-size:36px">INSPIRED BY YOUR FAVORITES.</div>
+        <div id="fl-2" class="line serif gold" style="top:1140px;font-size:100px">ANY 3 · $129</div>
+        <div id="fl-3" class="line sans cap2" style="top:1270px;color:var(--ink);font-size:36px">DON'T LOVE IT? SEND IT BACK.</div>
+      </div>
+
+      <!-- CALLBACK -->
+      <div id="s-cb" class="scene clip" data-start="37.34" data-duration="2.35" data-track-index="1">
+        <div id="cb-1" class="line serif" style="top:680px;font-size:80px">PAY FOR<br/>THE PERFUME.</div>
+        <div id="cb-2" class="line serif gold" style="top:900px;font-size:80px">NOT THE LOGO.</div>
+      </div>
+
+      <!-- END CARD -->
+      <div id="s-end" class="scene clip" data-start="39.69" data-duration="5.31" data-track-index="1">
+        <div id="end-photo" class="photo" style="left:340px;top:250px;width:400px;height:400px"><img src="assets/img/solis.jpg" alt="Velario bottle" /></div>
+        <div class="hair" style="top:690px"></div>
+        <div id="end-w" class="line serif gold" style="top:715px;font-size:96px;letter-spacing:0.12em">VELARIO</div>
+        <div class="hair" style="top:850px"></div>
+        <div id="end-1" class="line serif" style="top:880px;font-size:60px">ANY 3 FOR $129</div>
+        <div id="end-2" class="line sans sub" style="top:970px;font-size:32px;color:var(--gold)">SINGLES $49 · FREE US SHIPPING ON 2+</div>
+        <div id="end-3" class="line sans sub" style="top:1030px;font-size:32px">35% OIL · EXTRAIT DE PARFUM · 10+ HOURS</div>
+        <div id="end-4" class="line sans sub" style="top:1090px;font-size:32px">30-DAY RETURNS, NO QUESTIONS ASKED</div>
+        <div id="end-5" class="line serif gold" style="top:1160px;font-size:46px;letter-spacing:0.1em">WEARVELARIO.COM</div>
+      </div>
+
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="45" data-track-index="5" data-volume="1"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const F = 1 / 30;
+      // hook
+      tl.fromTo("#hook-1", { scale: 1.06 }, { scale: 1, duration: 0.25, ease: "power3.out" }, 0);
+      tl.fromTo("#hook-2", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.out" }, 0.25);
+      // cart
+      ["#cart-1", "#cart-2", "#cart-3"].forEach((s, i) =>
+        tl.fromTo(s, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, 1.25 + i * 0.35));
+      tl.fromTo("#cart-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.inOut" }, 2.3);
+      const ctr = { v: 0 };
+      tl.fromTo("#cart-total", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 2.4);
+      tl.fromTo(ctr, { v: 0 }, { v: 1635, duration: 0.9, ease: "power2.out",
+        onUpdate: () => { document.getElementById("cart-total").textContent = "$" + Math.round(ctr.v).toLocaleString("en-US"); } }, 2.4);
+      tl.fromTo("#cart-q", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 3.35);
+      tl.fromTo("#cart-note", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.4);
+      // myth stamp: punched on the downbeat, 2-frame freeze, then settle
+      function myth(n, t0, strikeAt, subs) {
+        tl.fromTo(`#m${n}-stamp`, { scale: 1.35, rotation: -6, opacity: 1 }, { scale: 1.35, duration: 2 * F }, t0);
+        tl.to(`#m${n}-stamp`, { scale: 1, duration: 0.14, ease: "power4.out" }, t0 + 2 * F);
+        tl.fromTo(`#m${n}-text`, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, t0 + 0.1);
+        if (strikeAt) tl.fromTo(`#m${n}-strike`, { scaleX: 0 }, { scaleX: 1, duration: 0.28, ease: "power2.inOut" }, strikeAt);
+        subs.forEach(([s, at]) => tl.fromTo(s, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, at));
+      }
+      myth(1, 4.59, 5.9, [["#m1-sub", 6.2]]);
+      myth(2, 9.79, 10.6, [["#m2-sub", 10.8], ["#m2-alc", 11.6]]);
+      tl.fromTo("#m2-wash", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 11.5); // the one steel-blue moment
+      myth(3, 13.04, 13.7, [["#m3-sub", 14.0]]);
+      myth(4, 15.64, null, [["#m4-sub", 16.15]]);
+      tl.fromTo("#m4-text", { opacity: 1 }, { opacity: 0.6, duration: 0.2 }, 16.3);
+      tl.fromTo("#m1-text", { scale: 1 }, { scale: 1.04, duration: 4.4, ease: "none", immediateRender: false }, 5.3);
+      tl.fromTo("#m1-sub", { scale: 1 }, { scale: 1.03, duration: 3.3, ease: "none", immediateRender: false }, 6.45);
+      // reveal: white flash on the drop frame, ramp 1 (fast push, then slow drift)
+      tl.fromTo("#rv-flash", { opacity: 1 }, { opacity: 0, duration: 0.45, ease: "power2.out" }, 17.6);
+      tl.fromTo("#rv-img", { scale: 1.22 }, { scale: 1.04, duration: 0.5, ease: "expo.out" }, 17.6);
+      tl.fromTo("#rv-img", { scale: 1.04 }, { scale: 1.0, duration: 2.75, ease: "none", immediateRender: false }, 18.1);
+      tl.fromTo("#rv-cap", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 17.7);
+      // answers: slow push on each still
+      [["#a1-img", 20.9, 1.55], ["#a2-img", 22.45, 1.6], ["#a3-img", 24.05, 1.75], ["#a4-img", 25.8, 2.19]].forEach(([s, t0, d]) =>
+        tl.fromTo(s, { scale: 1.0 }, { scale: 1.07, duration: d, ease: "none" }, t0));
+      myth(5, 27.99, 28.3, [["#m5-sub1", 28.4], ["#m5-sub2", 29.4]]);
+      // flip: ramp 2 (whip-in then hold)
+      tl.fromTo("#fl-img", { scale: 1.35, y: -60 }, { scale: 1.0, y: 0, duration: 0.45, ease: "expo.out" }, 30.59);
+      tl.fromTo("#fl-1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 30.7);
+      tl.fromTo("#fl-2", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 33.19);
+      tl.fromTo("#fl-3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 35.6);
+      // callback
+      tl.fromTo("#cb-1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 37.34);
+      tl.fromTo("#cb-2", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 38.39);
+      // end card
+      tl.fromTo("#end-photo", { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" }, 39.69);
+      tl.fromTo("#end-w", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" }, 39.8);
+      ["#end-1", "#end-2", "#end-3", "#end-4", "#end-5"].forEach((s, i) =>
+        tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 40.4 + i * 0.25));
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
