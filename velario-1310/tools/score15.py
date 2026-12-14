@@ -107,10 +107,10 @@ for act, t0, t1 in acts:
     if act == "cold":
         put(B, t0, drone([29, 36, 41], dur + 0.3, 1.0)); put(B, t1 - 1.6, riser(1.6, 0.5))
         for k in np.arange(t0 + 0.06, t1 - 0.2, 0.92): put(B, k, heart(0.9)); put(B, k + 0.22, heart(0.6))
-        offs = (0.0, 1.78, 2.36, 3.42, 3.98) if PL[0]["n"] == 21 else (0.06, 1.66, 3.98, 4.42)
+        offs = {21: (0.0, 1.78, 2.36, 3.42, 3.98), 25: (0.0, 1.47, 2.29, 2.58, 3.09)}.get(PL[0]["n"], (0.06, 1.66, 3.98, 4.42))
         for o in offs: put(B, t0 + o, sub(mf(29), 1.0, 0.9)); put(FXB, t0 + o, glitch(0.3))
         put(B, t0, boom(1.0)); fx("impact", t0, 1.0); fx("impact", t0 + offs[2], 0.8); fx("impact", t0 + offs[3], 0.8)
-        if PL[0]["n"] == 21:                         # alarm: two-tone siren under the first two seconds
+        if PL[0]["n"] in (21, 25):                         # alarm: two-tone siren under the first two seconds
             ts_ = np.arange(int(2.2 * SR)) / SR; f = np.where((ts_ * 4).astype(int) % 2 == 0, 880, 660)
             sir = 0.12 * np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.exp(-ts_ * 0.6); sir = lp(sir, 3000)
             put(FXB, t0, np.stack([sir, sir], 1))
@@ -136,6 +136,26 @@ for act, t0, t1 in acts:
             put(B, t + BT / 2, pluck(c[(k * 2 + 1) % 3] + 24, BT * 0.5, 0.1, 0.5))
     elif act == "tape":
         put(B, t0, static(dur, 0.35)); put(B, t0, drone([29, 36], dur, 0.6)); fx("tap", t0 + 0.2, 0.5); put(FXB, t0 + 0.76, glitch(0.7))
+    elif act == "meet":
+        put(B, t0, boom(0.8)); fx("impact", t0 + 0.15, 0.9); put(B, t0, drone([29, 36, 41], dur + 0.1, 0.8))
+    elif act == "role":                              # freeze-frame intro: hit + stamp, music holds
+        put(B, t0, sub(mf(29), 0.6, 0.9)); fx("shutter", t0, 1.0); fx("stamp", t0 + 0.22, 0.9); put(FXB, t0, glitch(0.4))
+    elif act == "target":
+        put(B, t0, drone([25, 32, 37], dur + 0.2, 1.0)); fx("whoosh", t0, 0.7); put(B, t0 + 1.08, boom(0.8)); fx("impact", t0 + 1.08, 0.8)
+        for k in np.arange(t0 + 0.1, t1 - 0.1, 0.25): put(FXB, k, tick(0.35))
+    elif act == "plan":
+        put(B, t0, drone([29, 36, 41], dur + 0.2, 0.8))
+        for k, t in grid(t0, t1): put(B, t, tock(0.5) if k % 2 == 0 else tick(0.4))
+        fx("stamp", t0 + 0.9, 0.6); fx("stamp", t0 + 2.2, 0.6); fx("rip", t0 + 2.75, 0.6)
+    elif act == "vault":
+        put(B, t0, drone([25, 32, 37, 44], dur + 0.1, 1.0)); put(B, t0, riser(1.2, 0.7)); put(B, t0 + 1.2, boom(1.1)); fx("impact", t0 + 1.2, 1.1); fx("stamp", t0 + 1.2, 0.8)
+    elif act == "take":
+        put(B, t0, drone([29, 36, 41], dur + 0.2, 0.7))
+        for k, t in grid(t0, t1): put(B, t, sub(mf(29), BT * 0.45, 0.5)); put(B, t + BT / 2, hat(0.1))
+        for dt in (0.75, 1.25, 2.25): fx("kaching", t0 + dt, 0.6); put(B, t0 + dt, stomp(0.8))
+    elif act == "getaway":
+        put(B, t0, drone([29, 36], dur + 0.2, 0.7)); fx("stamp", t0 + 0.15, 0.6); fx("whoosh", t0 + 1.1, 0.6)
+        fx("kaching", t0 + 1.24, 1.0); put(B, t0 + 1.24, boom(0.7))
     elif act == "exhibit":
         put(B, t0, boom(0.9)); fx("impact", t0 + 0.1, 0.9); put(B, t0, drone([25, 32, 37], dur + 0.2, 1.0)); put(B, t1 - 1.2, riser(1.2, 0.6)); fx("stamp", t0 + 0.1, 0.8)
     elif act == "reveal":
@@ -143,7 +163,7 @@ for act, t0, t1 in acts:
         for k in np.arange(t0, t1 - 0.1, 0.46): put(B, k, heart(0.9))
     elif act == "reveal2":
         put(B, t0, boom(1.2)); fx("impact", t0, 1.2); put(B, t0, brass([41, 48, 53, 60], 1.0, 0.9)); fx("rip", t0 + 0.03, 0.8)
-    elif act in ("leak1", "leak", "another", "money", "evidence"):   # the drive
+    elif act in ("leak1", "leak", "another", "money", "evidence", "crew", "proof"):   # the drive
         for k, t in grid(t0, t1):
             beat = k % 4; bar = k // 4; c = CHD[bar % 4]
             put(B, t, stomp(0.8))

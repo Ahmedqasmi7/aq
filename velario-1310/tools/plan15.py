@@ -19,10 +19,16 @@ NTXT += ["Exhibit A. The designer bottles... they didn't want you to see.", "The
          "$49 fragrances. Inspired by your favorite niche and designer scents... as extraits."]
 NTXT += ["There's a fragrance brand... that's been scamming influencers. Watch till the end... to see what we found out.",
          "Designer brands... don't want you to find out about this brand.", "The brand behind it all...", "Velario."]
-HF = {21: "h_cold", 22: "h02", 23: "h03", 24: "h04"}   # third session: the brand stays hidden until the reveal
+NTXT += ["Nineteen influencers... just pulled off the biggest heist in fragrance history.", "Meet the crew.",
+         "The target... a $400 designer scent.", "The plan... walk out with the luxury. Leave the price tag behind.",
+         "Then... they hit the vault.", "The take? 35% perfume oil. Ten hours on skin.", "The getaway price... $49.",
+         "And the getaway car...", "Velario."]
+HF = {21: "h_cold", 22: "h02", 23: "h03", 24: "h04", **{25 + j: f"z{j:02d}" for j in range(9)}}   # third session: the brand stays hidden until the reveal
+HIDES = {"fivebottles": {"masks": [(0.0, 0.6, 0.34, 1.0)], "strips": [(0.0, 0.455, 1.0, 0.535)]},   # segments: Velario bottle + burned caption
+         "lv500": {"masks": [(0.62, 0.7, 1.0, 1.0)]}}
 NF = lambda i: f"{NAR}{HF[i]}.wav" if i in HF else (f"{NAR}n{i:02d}.wav" if i < 12 else (f"{NAR}m{i - 12:02d}.wav" if i < 18 else f"{NAR}k{i - 18:02d}.wav"))   # m00..m05: the second session (the user's hook and notes)
-NLEN = {i: float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", NF(i)], capture_output=True, text=True).stdout) for i in range(25)}
-ENDVO = 20 if V == "f" else 17                                            # "Your favorite niche and designer scents... inspired. $49." plays over the end card
+NLEN = {i: float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", NF(i)], capture_output=True, text=True).stdout) for i in range(34)}
+ENDVO = 20 if V in ("f", "h") else 17                                            # "Your favorite niche and designer scents... inspired. $49." plays over the end card
 # The arc: an expose of Velario that proves itself wrong. (kind, ref, scene/act, tag)
 P60 = [
  ("n", 12, "cold"), ("n", 1, "suspect"), ("n", 3, "board2"),
@@ -68,13 +74,27 @@ PF = [
  ("r", "l20", "praise"), ("r", "l22", "praise"), ("r", "l24", "praise"),
  ("n", 16, "closed"), ("n", 11, "closed2"),
 ]
-PLAN = {"60": P60, "90": P90, "f": PF}[V]
-SPD = {"60": 1.12, "90": 1.05, "f": 1.12}[V]
-ASPD = {"praise": 1.2} if V == "f" else {}           # the praise montage cuts faster still
-NSPD = 1.1 if V == "f" else 1.0                      # narrator pace
-BLUR = 4 if V == "f" else 9                          # designer bottles: light enough to recognise                      # creator lines play a touch faster in the tight cut
-GAP = {"60": 0.03, "90": 0.08, "f": 0.02}[V]                     # air between two creator lines
-ENDD = {"60": 4.3, "90": 5.0, "f": 5.0}[V]                      # end card hold
+# THE HEIST (60s): the crew roll-call (freeze + role card), the target vault, the plan, the take, the getaway, the reveal.
+PH = [
+ ("n", 25, "cold"), ("n", 26, "meet"),
+ ("s", "nose", "crew"), ("f", 0.6, "role", "THE NOSE"), ("r", "l07", "crew"), ("f", 0.6, "role", "THE CHEMIST"),
+ ("r", "l02", "crew"), ("f", 0.6, "role", "THE INSIDE MAN"), ("s", "fivebottles", "crew"), ("f", 0.6, "role", "THE ACCOUNTANT"),
+ ("r", "l10", "crew"), ("f", 0.6, "role", "THE MUSCLE"), ("r", "l24", "crew"), ("f", 0.6, "role", "THE CLOSER"),
+ ("n", 27, "target"), ("s", "fourhundred", "evidence"), ("s", "lv500", "evidence"),
+ ("n", 28, "plan"),
+ ("n", 29, "vault"), ("r", "l06", "proof"), ("r", "l11", "proof"), ("r", "l14", "proof"), ("r", "l09", "proof"),
+ ("n", 30, "take"),
+ ("n", 31, "getaway"),
+ ("n", 32, "reveal"), ("n", 33, "reveal2"),
+ ("r", "l18", "praise"), ("r", "l16", "praise"), ("r", "l17", "praise"), ("r", "l22", "praise"),
+]
+PLAN = {"60": P60, "90": P90, "f": PF, "h": PH}[V]
+SPD = {"60": 1.12, "90": 1.05, "f": 1.12, "h": 1.12}[V]
+ASPD = {"praise": 1.2, "proof": 1.15} if V in ("f", "h") else {}           # the praise montage cuts faster still
+NSPD = 1.1 if V in ("f", "h") else 1.0                      # narrator pace
+BLUR = 4 if V in ("f", "h") else 9                          # designer bottles: light enough to recognise                      # creator lines play a touch faster in the tight cut
+GAP = {"60": 0.03, "90": 0.08, "f": 0.02, "h": 0.02}[V]                     # air between two creator lines
+ENDD = {"60": 4.3, "90": 5.0, "f": 5.0, "h": 5.0}[V]                      # end card hold
 BT = 0.5                                              # 120 BPM grid for the montages
 OUT = U.R + f"film-hf/assets/e15{V}/"; os.makedirs(OUT, exist_ok=True)
 AUD = S + f"v15{V}/"; os.makedirs(AUD, exist_ok=True)
@@ -93,7 +113,7 @@ for e in PLAN:
         d = NLEN[ref] / NSPD + (0.7 if act == "reveal2" else 0); ff("-i", NF(ref), "-af", f"atempo={NSPD}" if NSPD != 1 else "anull", AUD + idn + ".wav")
         plan.append(dict(id=idn, kind="n", act=act, n=ref, txt=NTXT[ref], s0=s0, s1=round(s0 + d, 3), words=[], bleeps=[]))
     elif kind in ("t", "f"):
-        d = ref; plan.append(dict(id=idn, kind=kind, act=act, s0=s0, s1=round(s0 + d, 3), words=[], bleeps=[]))
+        d = ref; plan.append(dict(id=idn, kind=kind, act=act, tag=tag, s0=s0, s1=round(s0 + d, 3), words=[], bleeps=[]))
     elif kind == "r":
         sp = ASPD.get(act, SPD); p = L12[ref]; d = (p["s1"] - p["s0"]) / sp
         ff("-i", D12 + p["id"] + ".wav", "-af", f"atempo={sp}" if sp != 1 else "anull", AUD + idn + ".wav")
@@ -115,9 +135,10 @@ for e in PLAN:
                 else: bleeps.append(x_)
         bars = [dict(kf=[[round(s0 + (t - a) / sp, 3), x0, y0, x1, y1] for t, x0, y0, x1, y1 in tr]) for tr in s.get("bars", [])]
         plan.append(dict(id=idn, kind="s", act=act, tag=tag, seg=ref, k=k, a=a, spd=sp, s0=s0, s1=round(s0 + d, 3), words=words, bleeps=bleeps,
-                         strips=s.get("strips", []), masks=s.get("masks", []), capy=s.get("capy"), bars=bars))
+                         strips=s.get("strips", []) + (HIDES.get(ref, {}).get("strips", []) if V in ("f", "h") else []),
+                         masks=s.get("masks", []) + (HIDES.get(ref, {}).get("masks", []) if V in ("f", "h") else []), capy=s.get("capy"), bars=bars))
     T = plan[-1]["s1"]
-END_T = round(T + 0.15, 3); EV = 1.04 if V == "f" else 1.0
+END_T = round(T + 0.15, 3); EV = 1.04 if V in ("f", "h") else 1.0
 END = round(END_T + max(ENDD, 0.35 + NLEN[ENDVO] / EV + 0.3), 3)
 ff("-i", NF(ENDVO), "-af", f"atempo={EV}" if EV != 1 else "anull", AUD + "endvo.wav")
 # no black covers: designer bottles get a light blur (the shape still reads, the name does not), burned-in captions a heavy one.
@@ -144,7 +165,7 @@ for i, p in enumerate(plan):
     if p["kind"] == "r":
         ff("-i", U.R + f"film-hf/assets/b12/{p['src']}.mp4", "-vf", f"setpts=PTS/{p['spd']},tpad=stop_mode=clone:stop_duration=1.5", "-an",
            "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-t", f"{p['vd'] + 0.1:.3f}", OUT + p["id"] + ".mp4")
-        if V == "f" and p["src"] in HIDE and p["act"] != "praise":   # brand stays hidden until the reveal: blur the label
+        if V in ("f", "h") and p["src"] in HIDE and p["act"] != "praise":   # brand stays hidden until the reveal: blur the label
             blurpost(OUT + p["id"] + ".mp4", [(*r_, 22) for r_ in HIDE[p["src"]]])
     elif p["kind"] == "s":
         U.render(OUT + p["id"] + ".mp4", p["k"], p["a"], p["vd"] + 0.05, spd=p["spd"], vstop=seg13.S[p["seg"]].get("vstop"), z=1.0, y0=0.0, xc=0.5)
@@ -162,7 +183,7 @@ if ev: ff("-ss", "0.4", "-i", OUT + ev[0]["id"] + ".mp4", "-frames:v", "1", "-vf
 for f, y in (("l04", 150), ("l09", 170), ("l07", 200), ("l14", 170), ("l08", 160), ("l12", 220)):
     ff("-i", OUT + f"g_{f}.jpg", "-vf", f"crop=540:620:0:{y},scale=300:-2", OUT + f"pf_{f}.jpg")
 U.render(OUT + "broll.mp4", "b0ecd922", 9.0, END - END_T + 0.05, dl=[(426, 700, 146, 80), (380, 790, 194, 110)], bottle=(0.5, 0.42, 0.6))
-TL = dict(name="THE $49 SECRET", V=V, nspd=NSPD, endvo=round(END_T + 0.35, 3), plan=plan, END_T=END_T, END=END, BT=BT, dir=f"e15{V}", audio=f"v15_{V}_mix.wav")
+TL = dict(name="THE HEIST" if V == "h" else "THE $49 SECRET", V=V, nspd=NSPD, endvo=round(END_T + 0.35, 3), plan=plan, END_T=END_T, END=END, BT=BT, dir=f"e15{V}", audio=f"v15_{V}_mix.wav")
 json.dump(TL, open(AUD + "timeline.json", "w"), indent=1); json.dump(TL, open(U.R + f"reel-src/ugc/timeline15_{V}.json", "w"), indent=1)
 for p in plan:
     print(p["id"], f"{p['s0']:6.2f}-{p['s1']:6.2f}", p["kind"], p["act"], p.get("txt") or " ".join(w for w, _, _ in p["words"]))
