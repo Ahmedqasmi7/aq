@@ -8323,7 +8323,6 @@
         {
           "id": "6a2f7133-3b4f-44b8-ac79-868efcc3f993",
           "scope": "project",
-          "report": "/home/user/aq/velario-1310/film-hf/.hyperframes/artifacts/checks/6a2f7133-3b4f-44b8-ac79-868efcc3f993.json",
           "metadata": {
             "ok": true,
             "browserSkipped": false,
@@ -8353,7 +8352,9 @@
           "revision": "14521f56-0911-47d3-95af-5b07f694be0c",
           "inputFingerprint": "6049e9310f310cd4cb5b14624bdcd269129b021f46378345fee9380981396de2",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "c771db25-9e86-4cb3-acc1-2c415292e091"
         }
       ],
       "2309de8a-dc4e-41be-a848-619a644a09bd": [
@@ -8434,7 +8435,6 @@
         {
           "id": "7d22c545-f0d0-48fc-ae9a-662d2d5c6edf",
           "scope": "project",
-          "report": "/home/user/aq/velario-1310/film-hf/.hyperframes/artifacts/checks/7d22c545-f0d0-48fc-ae9a-662d2d5c6edf.json",
           "metadata": {
             "ok": false,
             "browserSkipped": false,
@@ -8464,7 +8464,9 @@
           "revision": "b6affa3a-660a-47f4-ab13-74e08ee8028b",
           "inputFingerprint": "0847d16290f90218c6e558195e4c389e80319c00e7c9f509631a920952118bb5",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "c771db25-9e86-4cb3-acc1-2c415292e091"
         }
       ],
       "8da68051-e248-4b36-b51d-12f65af15cd9": [
@@ -21791,15 +21793,15 @@
   },
   "renders": {
     "latest": {
-      "id": "fb2d1b71-8e73-47ab-bad6-9f88c87635bd",
-      "completedAt": 1797209951102,
-      "output": "/home/user/aq/velario-1310/exports/Velario-ScammingInfluencers-final-9x16.mp4",
+      "id": "c771db25-9e86-4cb3-acc1-2c415292e091",
+      "completedAt": 1797211414417,
+      "output": "/home/user/aq/velario-1310/exports/Velario-TheHeist-60s-9x16.mp4",
       "status": "completed",
-      "revision": "49f455a1-8795-4f57-b004-9dab55971606"
+      "revision": "8da68051-e248-4b36-b51d-12f65af15cd9"
     },
     "retainedRevisions": [
-      "49f455a1-8795-4f57-b004-9dab55971606",
-      "14521f56-0911-47d3-95af-5b07f694be0c"
+      "8da68051-e248-4b36-b51d-12f65af15cd9",
+      "49f455a1-8795-4f57-b004-9dab55971606"
     ]
   },
   "pendingArtifactCleanup": []
