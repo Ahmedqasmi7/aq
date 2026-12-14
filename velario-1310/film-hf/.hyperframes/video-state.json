@@ -4637,8 +4637,8 @@
   },
   "checks": {
     "latest": {
-      "revision": "2309de8a-dc4e-41be-a848-619a644a09bd",
-      "id": "c60353a3-c1b4-44a6-85ed-6a3b76aaea78"
+      "revision": "14521f56-0911-47d3-95af-5b07f694be0c",
+      "id": "6a2f7133-3b4f-44b8-ac79-868efcc3f993"
     },
     "revisions": {
       "c1e71f46-0d5b-43b9-b4e2-2068195cee14": [
@@ -7853,7 +7853,6 @@
         {
           "id": "45d1c133-c023-49cb-b4d1-c582efdbb853",
           "scope": "project",
-          "report": "/home/user/aq/velario-1310/film-hf/.hyperframes/artifacts/checks/45d1c133-c023-49cb-b4d1-c582efdbb853.json",
           "metadata": {
             "ok": true,
             "browserSkipped": false,
@@ -7883,7 +7882,9 @@
           "revision": "dcc97ed7-27da-4ad6-b5f4-a5432ef512e2",
           "inputFingerprint": "40455390b51931fca4568bd76f086d9a5e81fb0eb0e67f5c0ee263a9b97d150d",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "fb2d1b71-8e73-47ab-bad6-9f88c87635bd"
         }
       ],
       "14521f56-0911-47d3-95af-5b07f694be0c": [
@@ -7927,7 +7928,6 @@
         {
           "id": "249fd26e-9c1f-474f-b60c-f605f3b49c8b",
           "scope": "project",
-          "report": "/home/user/aq/velario-1310/film-hf/.hyperframes/artifacts/checks/249fd26e-9c1f-474f-b60c-f605f3b49c8b.json",
           "metadata": {
             "ok": false,
             "browserSkipped": false,
@@ -7957,12 +7957,13 @@
           "revision": "2309de8a-dc4e-41be-a848-619a644a09bd",
           "inputFingerprint": "6ecb76c41e84023284f50b2419cc81d3947719777e180ec6537660224118b3c9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "fb2d1b71-8e73-47ab-bad6-9f88c87635bd"
         },
         {
           "id": "c60353a3-c1b4-44a6-85ed-6a3b76aaea78",
           "scope": "project",
-          "report": "/home/user/aq/velario-1310/film-hf/.hyperframes/artifacts/checks/c60353a3-c1b4-44a6-85ed-6a3b76aaea78.json",
           "metadata": {
             "ok": false,
             "browserSkipped": false,
@@ -7992,7 +7993,9 @@
           "revision": "2309de8a-dc4e-41be-a848-619a644a09bd",
           "inputFingerprint": "6ecb76c41e84023284f50b2419cc81d3947719777e180ec6537660224118b3c9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "fb2d1b71-8e73-47ab-bad6-9f88c87635bd"
         }
       ]
     },
@@ -20556,15 +20559,15 @@
   },
   "renders": {
     "latest": {
-      "id": "819a724b-cf82-4a2d-95b2-f010b4ff03be",
-      "completedAt": 1797206336130,
-      "output": "/home/user/aq/velario-1310/exports/Velario-The49Secret-v15-90s-9x16.mp4",
+      "id": "fb2d1b71-8e73-47ab-bad6-9f88c87635bd",
+      "completedAt": 1797209951102,
+      "output": "/home/user/aq/velario-1310/exports/Velario-ScammingInfluencers-final-9x16.mp4",
       "status": "completed",
-      "revision": "14521f56-0911-47d3-95af-5b07f694be0c"
+      "revision": "49f455a1-8795-4f57-b004-9dab55971606"
     },
     "retainedRevisions": [
-      "14521f56-0911-47d3-95af-5b07f694be0c",
-      "dcc97ed7-27da-4ad6-b5f4-a5432ef512e2"
+      "49f455a1-8795-4f57-b004-9dab55971606",
+      "14521f56-0911-47d3-95af-5b07f694be0c"
     ]
   },
   "pendingArtifactCleanup": []
