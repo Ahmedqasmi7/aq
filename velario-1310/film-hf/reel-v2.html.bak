@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Cinzel"; src: url("assets/fonts/Cinzel.woff2") format("woff2"); font-weight: 400 900; }
+      @font-face { font-family: "Glacial Indifference"; src: url("assets/fonts/Glacial-700.woff2") format("woff2"); font-weight: 700; }
+      :root { --ground: #050505; --gold: #d4ae66; --ink: #f4f1ea; --steel: #9fc0dc; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; background: var(--ground); overflow: hidden; }
+      #pic { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #shade { position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.15) 22%, rgba(0,0,0,0.25) 55%, rgba(0,0,0,0.7) 100%); }
+      .scene { position: absolute; inset: 0; }
+      .serif { font-family: "Cinzel", serif; }
+      .sans { font-family: "Glacial Indifference", sans-serif; font-weight: 700; }
+      .line { position: absolute; left: 150px; right: 150px; text-align: center; color: var(--ink);
+        text-shadow: 0 2px 6px rgba(0,0,0,0.6), 0 0 40px rgba(0,0,0,0.55); }
+      .gold { color: var(--gold); }
+      .num { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-size: 32px; letter-spacing: 0.4em; color: var(--gold); text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+      .stamp { position: absolute; left: 50%; top: 400px; width: 340px; margin-left: -170px; text-align: center;
+        font-size: 84px; letter-spacing: 0.18em; color: var(--gold); border: 6px solid var(--gold); padding: 8px 0 2px;
+        background: rgba(5,5,5,0.35); transform: rotate(-6deg); }
+      .myth { top: 600px; font-size: 80px; line-height: 1.1; }
+      .strike { position: absolute; left: 170px; height: 7px; width: 740px; background: rgba(212,174,102,0.92); transform-origin: left center; box-shadow: 0 2px 10px rgba(0,0,0,0.6); }
+      .sub { font-size: 44px; line-height: 1.25; letter-spacing: 0.02em; }
+      .big { font-size: 200px; line-height: 1; }
+      .label { font-size: 44px; letter-spacing: 0.22em; color: var(--gold); }
+      .cartrow { display: flex; justify-content: space-between; font-size: 32px !important; left: 110px; right: 110px; white-space: nowrap; }
+      .hair { position: absolute; left: 240px; right: 240px; height: 2px; background: var(--gold); }
+      .bottle { position: absolute; }
+      .glow { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 30% at 50% 36%, rgba(212,150,60,0.32) 0%, rgba(5,5,5,0) 70%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-layout-allow-blank data-start="0" data-duration="45" data-width="1080" data-height="1920">
+
+      <video id="pic" class="clip" src="assets/reel_picture.mp4" muted playsinline data-start="0" data-duration="45" data-track-index="0"></video>
+      <div id="shade" class="clip" data-start="0" data-duration="45" data-track-index="1"></div>
+
+      <!-- HOOK A over money rain -->
+      <div id="s-hook" class="scene clip" data-start="0" data-duration="1.2" data-track-index="2">
+        <div id="hook-1" class="line sans" style="top:640px;font-size:92px;line-height:1.05">YOUR <span class="gold">$1,635</span><br/>PERFUME IS</div>
+        <div id="hook-2" class="line serif" style="top:870px;font-size:100px;color:var(--steel)">MOSTLY<br/>ALCOHOL.</div>
+      </div>
+
+      <!-- QUESTION / CART over aisle + billboard -->
+      <div id="s-cart" class="scene clip" data-start="1.2" data-duration="3.39" data-track-index="2">
+        <div id="cart-1" class="line sans sub cartrow" style="top:420px"><span>BACCARAT ROUGE 540 EXTRAIT 70ML</span><span class="gold">$495</span></div>
+        <div id="cart-2" class="line sans sub cartrow" style="top:500px"><span>AVENTUS 100ML</span><span class="gold">$510</span></div>
+        <div id="cart-3" class="line sans sub cartrow" style="top:580px"><span>LOST CHERRY 100ML</span><span class="gold">$630</span></div>
+        <div id="cart-rule" class="hair" style="top:670px;left:110px;right:110px"></div>
+        <div id="cart-total" class="line serif gold" style="top:700px;font-size:180px">$1,635</div>
+        <div id="cart-q" class="line serif" style="top:960px;font-size:88px">WHO DECIDED?</div>
+        <div id="cart-note" class="line sans" style="top:1250px;font-size:28px;color:#c9c2b4;letter-spacing:0.08em">US LIST PRICES, VERIFIED DEC 13, 2026</div>
+      </div>
+
+      <!-- MYTH 01 over red carpet / queue / rope / money -->
+      <div id="s-m1" class="scene clip" data-start="4.59" data-duration="5.2" data-track-index="2">
+        <div class="num sans">01 / 05</div>
+        <div id="m1-stamp" class="stamp serif">MYTH</div>
+        <div id="m1-text" class="line serif myth" data-layout-allow-overlap data-layout-allow-occlusion>EXPENSIVE<br/>MEANS BETTER.</div>
+        <div id="m1-strike" class="strike" data-layout-allow-overlap style="top:732px"></div>
+        <div id="m1-a" class="line sans sub" style="top:900px">YOU'RE PAYING FOR THE NAME.</div>
+        <div id="m1-b" class="line serif gold" style="top:980px;font-size:64px">THE BILLBOARD.</div>
+        <div id="m1-c" class="line serif gold" style="top:1060px;font-size:64px">THE RENT.</div>
+      </div>
+
+      <!-- MYTH 02 over oil (warm) then alcohol pour (the one steel-blue moment) -->
+      <div id="s-m2" class="scene clip" data-start="9.79" data-duration="3.25" data-track-index="2">
+        <div class="num sans">02 / 05</div>
+        <div id="m2-stamp" class="stamp serif">MYTH</div>
+        <div id="m2-text" class="line serif myth" data-layout-allow-overlap data-layout-allow-occlusion>STRONGER<br/>MEANS PRICIER.</div>
+        <div id="m2-strike" class="strike" data-layout-allow-overlap style="top:732px"></div>
+        <div id="m2-sub" class="line serif gold" style="top:900px;font-size:72px">STRENGTH IS OIL.</div>
+        <div id="m2-alc" class="line serif" style="top:1010px;font-size:76px;color:var(--steel)">MOST PERFUME?<br/>MOSTLY ALCOHOL.</div>
+      </div>
+
+      <!-- MYTH 03 over bottling line + wrist -->
+      <div id="s-m3" class="scene clip" data-start="13.04" data-duration="2.6" data-track-index="2">
+        <div class="num sans">03 / 05</div>
+        <div id="m3-stamp" class="stamp serif">MYTH</div>
+        <div id="m3-text" class="line serif myth">THE BOTTLE IS<br/>THE LUXURY.</div>
+        <div id="m3-strike" class="strike" data-layout-allow-overlap style="top:732px"></div>
+        <div id="m3-sub" class="line sans sub" style="top:900px">YOU KEEP THE BOTTLE.<br/><span class="gold">YOU WEAR WHAT'S INSIDE.</span></div>
+      </div>
+
+      <!-- MYTH 04 over the aisle going dark -->
+      <div id="s-m4" class="scene clip" data-start="15.64" data-duration="1.26" data-track-index="2">
+        <div class="num sans">04 / 05</div>
+        <div id="m4-stamp" class="stamp serif">MYTH</div>
+        <div id="m4-text" class="line serif myth">YOU CAN'T GET<br/>IT FOR LESS.</div>
+        <div id="m4-sub" class="line serif gold" style="top:900px;font-size:120px">WATCH.</div>
+      </div>
+
+      <!-- REVEAL on the drop over the oil drop -->
+      <div id="s-reveal" class="scene clip" data-start="17.6" data-duration="3.3" data-track-index="2">
+        <div id="rv-word" class="line serif gold" style="top:560px;font-size:132px;letter-spacing:0.1em">VELARIO</div>
+        <div id="rv-sub" class="line sans label" style="top:740px">THIS IS VELARIO.</div>
+        <div id="rv-flash" style="position:absolute;inset:0;background:#fff7e8"></div>
+      </div>
+
+      <!-- ANSWERS -->
+      <div id="s-a1" class="scene clip" data-start="20.9" data-duration="1.55" data-track-index="2">
+        <div id="a1-n" class="line serif gold big" style="top:560px">35%</div>
+        <div id="a1-l" class="line sans label" style="top:790px">PERFUME OIL</div>
+      </div>
+      <div id="s-a2" class="scene clip" data-start="22.45" data-duration="1.6" data-track-index="2">
+        <div id="a2-n" class="line serif" style="top:420px;font-size:104px">EXTRAIT</div>
+        <div id="a2-l" class="line sans label" style="top:550px">TRUE EXTRAIT STRENGTH</div>
+      </div>
+      <div id="s-a3" class="scene clip" data-start="24.05" data-duration="1.75" data-track-index="2">
+        <div id="a3-n" class="line serif gold big" style="top:560px">10+</div>
+        <div id="a3-l" class="line sans label" style="top:790px">HOURS ON SKIN</div>
+      </div>
+      <div id="s-a4" class="scene clip" data-start="25.8" data-duration="2.19" data-track-index="2">
+        <div id="a4-n" class="line serif" style="top:560px;font-size:92px">SMALL BATCH</div>
+        <div id="a4-l" class="line sans label" style="top:690px">MADE IN THE USA</div>
+      </div>
+
+      <!-- MYTH 05 over red carpet flashes + rope opening -->
+      <div id="s-m5" class="scene clip" data-start="27.99" data-duration="2.6" data-track-index="2">
+        <div class="num sans">05 / 05</div>
+        <div id="m5-stamp" class="stamp serif">MYTH</div>
+        <div id="m5-text" class="line serif myth">NOBODY<br/>WILL NOTICE.</div>
+        <div id="m5-strike" class="strike" data-layout-allow-overlap style="top:732px"></div>
+        <div id="m5-sub1" class="line serif gold" style="top:900px;font-size:96px">THEY'LL ASK.</div>
+        <div id="m5-sub2" class="line sans sub" style="top:1030px">LET THEM WONDER.</div>
+      </div>
+
+      <!-- THE FLIP: the trio on black, ramp 2 -->
+      <div id="s-flip" class="scene clip" data-start="30.59" data-duration="6.75" data-track-index="2">
+        <div class="glow"></div>
+        <div id="fl-trio" style="position:absolute;left:0;top:0;width:1080px;height:1920px">
+          <img class="bottle" src="assets/img/cut_rougeon.png" alt="Velario Rougeon" style="left:40px;top:330px;width:316px" />
+          <img class="bottle" src="assets/img/cut_aurus.png" alt="Velario Aurus" style="left:382px;top:330px;width:316px" />
+          <img class="bottle" src="assets/img/cut_sin.png" alt="Velario Sin" style="left:724px;top:337px;width:316px" />
+        </div>
+        <div id="fl-1" class="line sans label" style="top:1040px;font-size:34px;color:var(--ink)">INSPIRED BY YOUR FAVORITES.</div>
+        <div id="fl-2" class="line serif gold" style="top:1100px;font-size:112px">ANY 3 · $129</div>
+        <div id="fl-3" class="line sans label" style="top:1250px;font-size:34px;color:var(--ink)">DON'T LOVE IT? SEND IT BACK.</div>
+      </div>
+
+      <!-- CALLBACK over the burning receipt -->
+      <div id="s-cb" class="scene clip" data-start="37.34" data-duration="2.35" data-track-index="2">
+        <div id="cb-1" class="line serif" style="top:560px;font-size:84px">PAY FOR<br/>THE PERFUME.</div>
+        <div id="cb-2" class="line serif gold" style="top:790px;font-size:84px">NOT THE LOGO.</div>
+      </div>
+
+      <!-- END CARD -->
+      <div id="s-end" class="scene clip" data-start="39.69" data-duration="5.31" data-track-index="2">
+        <div class="glow" style="background:radial-gradient(ellipse 55% 22% at 50% 26%, rgba(212,150,60,0.28) 0%, rgba(5,5,5,0) 70%)"></div>
+        <div id="end-trio" style="position:absolute;left:0;top:0;width:1080px;height:1920px">
+          <img class="bottle" src="assets/img/cut_rougeon.png" alt="Velario Rougeon" style="left:270px;top:250px;width:176px" />
+          <img class="bottle" src="assets/img/cut_aurus.png" alt="Velario Aurus" style="left:452px;top:250px;width:176px" />
+          <img class="bottle" src="assets/img/cut_sin.png" alt="Velario Sin" style="left:634px;top:254px;width:176px" />
+        </div>
+        <div class="hair" style="top:690px"></div>
+        <div id="end-w" class="line serif gold" style="top:715px;font-size:96px;letter-spacing:0.12em">VELARIO</div>
+        <div class="hair" style="top:850px"></div>
+        <div id="end-1" class="line serif" style="top:880px;font-size:60px">ANY 3 FOR $129</div>
+        <div id="end-2" class="line sans sub" style="top:970px;font-size:32px;color:var(--gold)">SINGLES $49 · FREE US SHIPPING ON 2+</div>
+        <div id="end-3" class="line sans sub" style="top:1030px;font-size:32px">35% OIL · EXTRAIT DE PARFUM · 10+ HOURS</div>
+        <div id="end-4" class="line sans sub" style="top:1090px;font-size:32px">30-DAY RETURNS, NO QUESTIONS ASKED</div>
+        <div id="end-5" class="line serif gold" style="top:1160px;font-size:46px;letter-spacing:0.1em">WEARVELARIO.COM</div>
+      </div>
+
+      <audio id="mix" src="assets/audio/reel_mix.wav" data-start="0" data-duration="45" data-track-index="5" data-volume="1"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const F = 1 / 30;
+      const up = (s, at, d = 0.25) => tl.fromTo(s, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+      const pop = (s, at, d = 0.3) => tl.fromTo(s, { opacity: 0, scale: 1.18 }, { opacity: 1, scale: 1, duration: d, ease: "power4.out" }, at);
+      // hook: on screen at frame 0
+      tl.fromTo("#hook-1", { scale: 1.06 }, { scale: 1, duration: 0.25, ease: "power3.out" }, 0);
+      pop("#hook-2", 0.22, 0.2);
+      // cart
+      ["#cart-1", "#cart-2", "#cart-3"].forEach((s, i) =>
+        tl.fromTo(s, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.22, ease: "power3.out" }, 1.25 + i * 0.25));
+      tl.fromTo("#cart-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.inOut" }, 2.0);
+      const ctr = { v: 0 };
+      tl.fromTo("#cart-total", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 2.1);
+      tl.fromTo(ctr, { v: 0 }, { v: 1635, duration: 0.8, ease: "power2.out",
+        onUpdate: () => { document.getElementById("cart-total").textContent = "$" + Math.round(ctr.v).toLocaleString("en-US"); } }, 2.1);
+      tl.fromTo("#cart-note", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.1);
+      up("#cart-q", 3.35);
+      // myth stamp: punched on the downbeat, 2-frame freeze, settle
+      function myth(n, t0, strikeAt) {
+        tl.fromTo(`#m${n}-stamp`, { scale: 1.4, opacity: 1 }, { scale: 1.4, duration: 2 * F }, t0);
+        tl.to(`#m${n}-stamp`, { scale: 1, duration: 0.14, ease: "power4.out" }, t0 + 2 * F);
+        up(`#m${n}-text`, t0 + 0.1, 0.22);
+        if (strikeAt) tl.fromTo(`#m${n}-strike`, { scaleX: 0 }, { scaleX: 1, duration: 0.26, ease: "power2.inOut" }, strikeAt);
+      }
+      myth(1, 4.59, 5.75); up("#m1-a", 6.0); pop("#m1-b", 7.19, 0.25); pop("#m1-c", 8.49, 0.25);
+      myth(2, 9.79, 10.45); pop("#m2-sub", 10.0, 0.25); pop("#m2-alc", 11.09, 0.3);
+      myth(3, 13.04, 13.6); up("#m3-sub", 13.9);
+      myth(4, 15.64, null); pop("#m4-sub", 16.2, 0.2);
+      // reveal: flash on the drop frame, wordmark lands
+      tl.fromTo("#rv-flash", { opacity: 0.85 }, { opacity: 0, duration: 0.3, ease: "power2.out" }, 17.6);
+      tl.fromTo("#rv-word", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, 17.62);
+      up("#rv-sub", 17.9, 0.35);
+      tl.fromTo("#rv-word", { scale: 1 }, { scale: 1.04, duration: 2.7, ease: "none", immediateRender: false }, 18.12);
+      // answers
+      pop("#a1-n", 20.92); up("#a1-l", 21.1);
+      pop("#a2-n", 22.47); up("#a2-l", 22.65);
+      pop("#a3-n", 24.07); up("#a3-l", 24.25);
+      pop("#a4-n", 25.82); up("#a4-l", 26.0);
+      myth(5, 27.99, 28.3); pop("#m5-sub1", 28.4, 0.25); up("#m5-sub2", 29.35);
+      // flip: ramp 2 whip-in, then slow drift
+      tl.fromTo("#fl-trio", { scale: 1.35, y: -80, opacity: 0.2 }, { scale: 1, y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 30.59);
+      tl.fromTo("#fl-trio", { scale: 1 }, { scale: 1.035, duration: 6.2, ease: "none", immediateRender: false }, 31.05);
+      up("#fl-1", 30.75); pop("#fl-2", 33.19); up("#fl-3", 35.6);
+      // callback
+      up("#cb-1", 37.34, 0.3); pop("#cb-2", 38.39, 0.4);
+      // end card
+      tl.fromTo("#end-trio", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 39.69);
+      pop("#end-w", 39.8, 0.6);
+      ["#end-1", "#end-2", "#end-3", "#end-4", "#end-5"].forEach((s, i) =>
+        tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 40.3 + i * 0.22));
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

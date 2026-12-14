@@ -1,0 +1,644 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 528 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/aq/velario-1310/film-hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 95 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/aq/velario-1310/film-hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"ov\"> is a timeline element that contains nested <div id=\"vc_l00\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#ov",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/aq/velario-1310/film-hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"ov\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"capt\"> is a timeline element that contains nested <div id=\"c_l00_0\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#capt",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/aq/velario-1310/film-hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"capt\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 51.792,
+        "selector": "#g2",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 204.37,
+          "top": 313.35,
+          "right": 775.63,
+          "bottom": 464.65,
+          "width": 571.25,
+          "height": 151.3
+        },
+        "containerSelector": "#eshade",
+        "text": "VELARIO",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 51.825
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 204.37,
+          "y": 313.35,
+          "width": 571.25,
+          "height": 151.3
+        },
+        "firstSeen": 51.792,
+        "lastSeen": 51.792,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          51.792
+        ]
+      },
+      {
+        "selector": "#c_l22_2",
+        "dataAttributes": {
+          "data-start": "42.737",
+          "data-duration": "0.73",
+          "data-track-index": "2"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 196.47,
+          "y": 1023,
+          "width": 587.06,
+          "height": 89
+        },
+        "time": 43.188,
+        "rect": {
+          "left": 196.47,
+          "top": 1023,
+          "right": 783.53,
+          "bottom": 1112,
+          "width": 587.06,
+          "height": 89
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "TAKE MY MONEY.",
+        "message": "<div> \"TAKE MY MONEY.\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 43.188,
+        "lastSeen": 43.188,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          43.188
+        ]
+      }
+    ],
+    "duration": 51.825,
+    "samples": [
+      2.879,
+      8.638,
+      14.396,
+      20.154,
+      25.913,
+      31.671,
+      37.429,
+      43.188,
+      48.946,
+      51.792
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 2,
+    "truncated": false,
+    "faceCheck": {
+      "ran": false,
+      "reason": "could not download opencv.js (fetch failed)"
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.29:1; WCAG AA requires 3:1.",
+        "text": "PERFUME",
+        "fg": "rgb(201,160,74)",
+        "bg": "rgb(144,90,79)",
+        "ratio": 2.29,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(216,187,125)",
+        "large": true,
+        "selector": "#c_l02_0w1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 410.125,
+          "y": 1023,
+          "width": 301.265625,
+          "height": 89
+        },
+        "time": 2.879,
+        "times": [
+          2.879
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      2.879,
+      14.396,
+      25.913,
+      37.429,
+      48.946
+    ],
+    "checked": 5,
+    "passed": 4
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"ANY 3 FOR\" (3 words) is on screen 1.46 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "ANY 3 FOR",
+        "selector": "#eo1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 289.78,
+          "y": 564.39,
+          "width": 400.4200000000001,
+          "height": 75
+        },
+        "time": 50.373,
+        "words": 3,
+        "seconds": 1.456,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 50.077,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 50.202,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 50.326,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 50.451,
+            "opacity": 0.89,
+            "heightPx": 75
+          },
+          {
+            "time": 50.576,
+            "opacity": 1,
+            "heightPx": 75
+          },
+          {
+            "time": 50.701,
+            "opacity": 1,
+            "heightPx": 75
+          },
+          {
+            "time": 50.826,
+            "opacity": 1,
+            "heightPx": 75
+          },
+          {
+            "time": 51.325,
+            "opacity": 1,
+            "heightPx": 75
+          },
+          {
+            "time": 51.45,
+            "opacity": 1,
+            "heightPx": 75
+          },
+          {
+            "time": 51.575,
+            "opacity": 1,
+            "heightPx": 75
+          },
+          {
+            "time": 51.7,
+            "opacity": 1,
+            "heightPx": 75
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"$109\" (1 word) is on screen 1.31 s (±0.06 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "$109",
+        "selector": "#eo2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 300.11,
+          "y": 610.86,
+          "width": 379.78,
+          "height": 229
+        },
+        "time": 50.576,
+        "words": 1,
+        "seconds": 1.312,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 50.202,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 50.326,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 50.451,
+            "opacity": 0.32,
+            "heightPx": 229
+          },
+          {
+            "time": 50.576,
+            "opacity": 0.95,
+            "heightPx": 229
+          },
+          {
+            "time": 50.701,
+            "opacity": 1,
+            "heightPx": 229
+          },
+          {
+            "time": 50.826,
+            "opacity": 1,
+            "heightPx": 229
+          },
+          {
+            "time": 50.951,
+            "opacity": 1,
+            "heightPx": 229
+          },
+          {
+            "time": 51.325,
+            "opacity": 1,
+            "heightPx": 229
+          },
+          {
+            "time": 51.45,
+            "opacity": 1,
+            "heightPx": 229
+          },
+          {
+            "time": 51.575,
+            "opacity": 1,
+            "heightPx": 229
+          },
+          {
+            "time": 51.7,
+            "opacity": 1,
+            "heightPx": 229
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"35% PERFUME OIL · 10+ HOURS\" (5 words) is on screen 1.19 s (±0.06 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "35% PERFUME OIL · 10+ HOURS",
+        "selector": "#ep",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 204.52,
+          "y": 848.89,
+          "width": 570.95,
+          "height": 45
+        },
+        "time": 50.701,
+        "words": 5,
+        "seconds": 1.187,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 50.326,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 50.451,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 50.576,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 50.701,
+            "opacity": 0.78,
+            "heightPx": 45
+          },
+          {
+            "time": 50.826,
+            "opacity": 0.98,
+            "heightPx": 45
+          },
+          {
+            "time": 50.951,
+            "opacity": 1,
+            "heightPx": 45
+          },
+          {
+            "time": 51.076,
+            "opacity": 1,
+            "heightPx": 45
+          },
+          {
+            "time": 51.325,
+            "opacity": 1,
+            "heightPx": 45
+          },
+          {
+            "time": 51.45,
+            "opacity": 1,
+            "heightPx": 45
+          },
+          {
+            "time": 51.575,
+            "opacity": 1,
+            "heightPx": 45
+          },
+          {
+            "time": 51.7,
+            "opacity": 1,
+            "heightPx": 45
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"FREE US SHIPPING · 30-DAY RETURNS\" (6 words) is on screen 1.06 s (±0.06 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "FREE US SHIPPING · 30-DAY RETURNS",
+        "selector": "#ess",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 228.8,
+          "y": 900.89,
+          "width": 522.3900000000001,
+          "height": 35
+        },
+        "time": 50.826,
+        "words": 6,
+        "seconds": 1.062,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 50.451,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 50.576,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 50.701,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 50.826,
+            "opacity": 0.78,
+            "heightPx": 35
+          },
+          {
+            "time": 50.951,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 51.076,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 51.201,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 51.325,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 51.45,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 51.575,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 51.7,
+            "opacity": 1,
+            "heightPx": 35
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"SHOP WEARVELARIO.COM\" (3 words) is on screen 0.94 s (±0.06 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "SHOP WEARVELARIO.COM",
+        "selector": "#eb",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 262.5,
+          "y": 1126.14,
+          "width": 454.98,
+          "height": 42
+        },
+        "time": 50.951,
+        "words": 3,
+        "seconds": 0.937,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 50.576,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 50.701,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 50.826,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 50.951,
+            "opacity": 0.7,
+            "heightPx": 42
+          },
+          {
+            "time": 51.076,
+            "opacity": 0.99,
+            "heightPx": 42
+          },
+          {
+            "time": 51.201,
+            "opacity": 1,
+            "heightPx": 42
+          },
+          {
+            "time": 51.325,
+            "opacity": 1,
+            "heightPx": 43
+          },
+          {
+            "time": 51.45,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 51.575,
+            "opacity": 1,
+            "heightPx": 43
+          },
+          {
+            "time": 51.7,
+            "opacity": 1,
+            "heightPx": 42
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 415
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
