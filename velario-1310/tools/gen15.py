@@ -31,7 +31,10 @@ for i, p in enumerate(PL):
     if p["kind"] not in "rs": continue
     e = nxt(i)
     vids.append(f'<video id="v_{p["id"]}" class="clip full" src="assets/{DIR}/{p["id"]}.mp4" muted playsinline data-start="{p["s0"]}" data-duration="{r3(e - p["s0"])}" data-track-index="0"></video>')
-    n = uniq.index(p["k"]) + 1; tag = TAGS.get(p.get("src"), {"labclip": f"LAB NOTE: {p['tag']}", "leak": "STATUS: SLIPPED", "leak1": "STATUS: SLIPPED",
+    PRAISE = {"l16": "VERDICT: CAN'T TELL THEM APART", "l15": "VERDICT: SAME PROFILE", "l18": "VERDICT: 10/10", "l13": "VERDICT: CLEAN", "l12": "VERDICT: DECADENT",
+              "l08": "VERDICT: OIL FELT", "l10": "VERDICT: BEAST MODE", "l04": "VERDICT: GUILTY OF SEXY", "l17": "VERDICT: NAILED IT", "l20": "SENTENCE: BUY TRIPLES",
+              "l22": "VERDICT: TAKE MY MONEY", "l24": "VERDICT: JUST GET IT"}
+    n = uniq.index(p["k"]) + 1; tag = PRAISE.get(p.get("src"), "VERDICT: NO DIFFERENCE") if p["act"] == "praise" else "EXHIBIT A: THE ORIGINAL" if p["act"] == "evidence" else TAGS.get(p.get("src"), {"labclip": f"LAB NOTE: {p['tag']}", "leak": "STATUS: SLIPPED", "leak1": "STATUS: SLIPPED",
                                                                "money": "STATUS: VICTIM", "coverup": "STATUS: KNEW", "verdict": "VERDICT: GUILTY"}.get(p["act"], p.get("tag") or ""))
     over.append(f'<div id="wc_{p["id"]}" class="wc clip" data-start="{p["s0"]}" data-duration="{r3(e - p["s0"])}" data-track-index="3"><b>WITNESS {n:02d}</b><span>{html.escape(tag)}</span></div>')
     A(f'tl.fromTo("#wc_{p["id"]}",{{x:-50,opacity:0}},{{x:0,opacity:1,duration:0.2,ease:"power3.out"}},{at(p["s0"] + 0.06)});')
@@ -60,7 +63,7 @@ def nwords(p, sel_prefix, start_rel=0.0):
     return " ".join(spans)
 for i, p in enumerate(PL):
     if p["kind"] != "n": continue
-    if p["act"] != "cold":
+    if p["act"] not in ("cold", "reveal2"):
         cid = f"nc_{p['id']}"
         caps.append(f'<div id="{cid}" class="nc clip" data-layout-allow-safe-zone data-start="{p["s0"]}" data-duration="{r3(p["s1"] - p["s0"] + 0.05)}" data-track-index="5">{nwords(p, cid + "w")}</div>')
 # creator karaoke captions: <=3 words / 15 chars per card, a bleeped designer name becomes a gold BLEEP block
@@ -83,21 +86,28 @@ for i, p in enumerate(PL):
         for k, (w, wt, f) in enumerate(c):
             if not f: A(f'tl.to("#{cid}w{k}",{{color:"{GOLD}",duration:0.03}},{r3(max(s_, wt))});')
 s = by["cold"]; t = s["s0"]
-faces = "".join(f'<img id="cf{j}" class="ff" src="assets/{DIR}/g_{f}.jpg" alt="">' for j, f in enumerate(("l09", "l21", "l06", "l14", "l20", "l24", "l07", "l12")))
-scene(s, faces + '<div id="ck" class="shk"><div id="g1"><div id="c0" class="ct">BEWARE.</div><div id="c1" class="ct">A NEW</div><div id="c2" class="ct">$49 SCAM</div>'
-         '<div id="c3" class="ct">IS IN THE MARKET</div></div><div id="g2"><div id="c5" class="ct">WATCH</div><div id="c6" class="ct">TILL THE END</div>'
-         '<div id="c7" class="ct">SO YOU DON&#8217;T FALL FOR IT.</div></div><div id="c4" class="ct">CASE #0049 · OPENED</div></div>')
-for j, ft in enumerate((0.5, 1.0, 1.5, 2.2, 2.9, 3.5, 4.5, 5.6)):
-    A(f'tl.fromTo("#cf{j}",{{opacity:0.45}},{{opacity:0,duration:0.18,immediateRender:false}},{at(t + ft)}); tl.set("#cf{j}",{{opacity:0}},0);')
-slam("#c0", t + 0.06, 2.6); rise("#c1", t + 1.3, 20, 0.2); slam("#c2", t + 1.66, 2.0); rise("#c3", t + 2.9, 20, 0.2)
-A(f'tl.to("#g1",{{opacity:0,duration:0.12}},{at(t + 3.82)});')
-slam("#c5", t + 3.98, 1.8); slam("#c6", t + 4.42, 1.8); rise("#c7", t + 5.3, 20, 0.25); fade("#c4", t + 0.6, 0.3)
-for tt_ in (0.18, 1.78, 4.1): A(f'tl.fromTo("#ck",{{x:-18,y:8}},{{x:0,y:0,duration:0.4,ease:"elastic.out(1,0.3)",immediateRender:false}},{at(t + tt_)});')
+faces = "".join(f'<img id="cf{j}" class="ff" src="assets/{DIR}/pf_{f}.jpg" alt="">' for j, f in enumerate(("l09", "l04", "l07", "l14", "l08", "l12", "l09", "l04")))   # face crops only: no bottle label on screen before the reveal
+scene(s, faces + '<div id="alert"><div id="at1" class="atape">SCAM ALERT · SCAM ALERT · SCAM ALERT · SCAM ALERT · SCAM ALERT</div>'
+         '<div id="at2" class="atape">SCAM ALERT · SCAM ALERT · SCAM ALERT · SCAM ALERT · SCAM ALERT</div></div><div id="strobe"></div>'
+         '<div id="ck" class="shk"><div id="g1"><div id="c0" class="ct">THIS FRAGRANCE BRAND</div><div id="c1" class="ct">HAS BEEN</div><div id="c2" class="ct">SCAMMING</div>'
+         '<div id="c3" class="ct">INFLUENCERS</div></div><div id="g2"><div id="c5" class="ct">WATCH</div><div id="c6" class="ct">TILL THE END</div>'
+         '<div id="c7" class="ct">TO SEE WHAT WE FOUND.</div></div><div id="c4" class="ct">CASE #0049 · OPENED</div></div>')
+for j, ft in enumerate((0.25, 0.5, 0.75, 1.0, 1.25, 1.55, 2.1, 2.7)):
+    A(f'tl.fromTo("#cf{j}",{{opacity:0.5}},{{opacity:0,duration:0.14,immediateRender:false}},{at(t + ft)}); tl.set("#cf{j}",{{opacity:0}},0);')
+for st_ in (0.0, 0.22, 1.78, 2.36, 3.42):
+    A(f'tl.fromTo("#strobe",{{opacity:0.75}},{{opacity:0,duration:0.16,immediateRender:false}},{at(t + st_)});')
+A('tl.set("#strobe",{opacity:0},0);')
+A(f'tl.fromTo("#at1",{{x:0}},{{x:-900,duration:{at(s["s1"] - t)},ease:"none"}},{at(t)}); tl.fromTo("#at2",{{x:-900}},{{x:0,duration:{at(s["s1"] - t)},ease:"none"}},{at(t)});')
+A(f'tl.fromTo("#alert",{{scaleY:0}},{{scaleY:1,duration:0.12,ease:"power3.out"}},{at(t)});')
+slam("#c0", t + 0.0, 2.4, None, 0.1); rise("#c1", t + 1.45, 20, 0.15); slam("#c2", t + 1.78, 2.2, -4, 0.1); slam("#c3", t + 2.36, 2.0, None, 0.1)
+A(f'tl.to("#g1",{{opacity:0,duration:0.1}},{at(t + 3.32)});')
+slam("#c5", t + 3.42, 1.8, None, 0.1); slam("#c6", t + 3.98, 1.8, None, 0.1); rise("#c7", t + 4.52, 20, 0.2); fade("#c4", t + 0.5, 0.3)
+for tt_ in (0.02, 1.8, 2.38, 3.45): A(f'tl.fromTo("#ck",{{x:-22,y:10}},{{x:0,y:0,duration:0.4,ease:"elastic.out(1,0.3)",immediateRender:false}},{at(t + tt_)});')
 # suspect: mugshot height chart, the bottle under a camera flash, $49 tag, SMELLS LIKE $400? stamp
 s = by["suspect"]; t = s["s0"]
 chart = "".join(f'<div class="hl" style="top:{360 + k * 82}px"><i>{72 - k * 2}</i></div>' for k in range(10))
-scene(s, f'<div id="mg">{chart}<img id="sb" src="assets/img/cut_aurus.png" alt=""></div>'
-         '<div id="tag49"><i></i>$49</div><div id="pl"><b>SUSPECT #0049</b><span>VELARIO · EXTRAIT DE PARFUM</span><span>RECORD: NONE</span></div>'
+scene(s, f'<div id="mg">{chart}<img id="sb" src="assets/img/red_aurus.png" alt=""></div>'
+         '<div id="tag49"><i></i>$49</div><div id="pl"><b>SUSPECT #0049</b><span>BRAND: <em class="rdx">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</em> · EXTRAIT</span><span>RECORD: NONE</span></div>'
          '<div id="s400"><span>SMELLS LIKE</span><b>$400?</b></div>')
 flash(t, 1.0); flash(t + 2.72, 0.9)
 A(f'tl.fromTo("#sb",{{scale:1}},{{scale:1.05,duration:{at(s["s1"] - t)},ease:"none"}},{at(t)});')
@@ -151,7 +161,7 @@ s = by["paper"]; t = s["s0"]
 cols = "".join(f'<i style="width:{w}%"></i>' for w in (100, 96, 100, 88, 100, 93, 100, 72, 100, 97, 100, 84, 100, 90))
 scene(s, f'<div id="np" data-layout-ignore><div class="mh">THE EVENING CASE</div><div class="dl"><span>JANUARY 2026</span><span>FINAL EDITION</span></div>'
          f'<div class="hd">THE $49 SECRET IS OUT</div><div class="sh">Influencers caught on camera leaking the price of a 35% Extrait de Parfum</div>'
-         f'<div class="bd2"><div class="ph"><img src="assets/img/cut_sin.png" alt=""></div><div class="tx">{cols}</div></div></div>', cls="black")
+         f'<div class="bd2"><div class="ph"><img src="assets/img/red_sin.png" alt=""></div><div class="tx">{cols}</div></div></div>', cls="black")
 A(f'tl.fromTo("#np",{{rotation:600,scale:0.1,opacity:0}},{{rotation:-3,scale:1,opacity:1,duration:0.55,ease:"power3.out"}},{at(t)});')
 A(f'tl.to("#np",{{scale:1.06,duration:{at(s["s1"] - t - 0.55)},ease:"none"}},{at(t + 0.55)});')
 # the lab: A analyses, B reports
@@ -161,7 +171,7 @@ def lab(p, done, p1=None):
     rows = "".join(f'<div class="lr"><i>{a}</i><b id="lv{p["id"]}{j}">{"ANALYZING" if not done else v}</b><svg id="ck{p["id"]}{j}" class="ckm" width="34" height="34" viewBox="0 0 34 34">'
                    f'<path d="M5 18 L14 27 L30 8" fill="none" stroke="#C9A04A" stroke-width="5"/></svg></div>' for j, (a, v) in enumerate(ROWS))
     st = '<div id="legit"><span>UNFORTUNATELY</span><b>IT&#8217;S TRUE.</b></div>' if done else ""
-    scene(p, f'<div class="lab"><img class="lb" src="assets/img/cut_rougeon.png" alt=""><div class="scanl" id="sl{p["id"]}"></div>'
+    scene(p, f'<div class="lab"><img class="lb" src="assets/img/red_rougeon.png" alt=""><div class="scanl" id="sl{p["id"]}"></div>'
              f'<div class="rp"><h3>LAB REPORT</h3><h4>SAMPLE #0049 · 50ML</h4>{rows}</div>{st}</div>', cls="black labbg", s1=p1)
     t = p["s0"]
     A(f'tl.fromTo("#sl{p["id"]}",{{y:0}},{{y:560,duration:0.9,ease:"sine.inOut",yoyo:true,repeat:{int((p1 - t) / 0.9)}}},{at(t)});')
@@ -179,6 +189,28 @@ def lab(p, done, p1=None):
             for row, q in [(2, by[k]) for k in ("legit2",) if k in by] + [(0, by["legit3"])]:
                 A(f'tl.fromTo("#lv{p["id"]}{row}",{{scale:1,color:"#ffffff"}},{{scale:1.25,color:"{GOLD}",duration:0.25,ease:"back.out(3)",transformOrigin:"0% 50%"}},{at(q["s0"] + 0.1)});')
 lab(by["lab"], False); lab(by["legit"], True, (by.get("legit3") or by["legit"])["s1"])
+# EXHIBIT A: designer brands don't want you to find out
+if "exhibit" in by:
+    s = by["exhibit"]; t = s["s0"]
+    scene(s, f'<img id="exi" class="fullimg" src="assets/{DIR}/exhibit.jpg" alt=""><div class="dim"></div><div id="exa">EXHIBIT A</div>'
+             '<div id="ext"><span>DESIGNER BRANDS</span><b>DON&#8217;T WANT YOU</b><span>TO FIND OUT</span></div>')
+    A(f'tl.fromTo("#exi",{{scale:1.25}},{{scale:1.05,duration:{at(s["s1"] - t)},ease:"power1.out"}},{at(t)});')
+    flash(t, 1.0); slam("#exa", t + 0.1, 2.4, -6, 0.1); rise("#ext span:first-child", t + 0.35, 30, 0.2); slam("#ext b", t + 1.0, 1.8, None, 0.12); rise("#ext span:last-child", t + 1.6, 20, 0.2)
+# the reveal: four redacted bottles, the bars rip off on "Velario."
+if "reveal" in by:
+    s = by["reveal"]; t = s["s0"]; s2 = by["reveal2"]; t2 = s2["s0"]
+    BT_ = [("aurus", 60), ("rosex", 300), ("rougeon", 540), ("sin", 780)]
+    bots = "".join(f'<div id="rv{j}" class="rvb" style="left:{x}px"><img src="assets/img/hq_{n}.png" alt=""><div id="rx{j}" class="rxb">REDACTED</div></div>' for j, (n, x) in enumerate(BT_))
+    scene(s, f'<div id="rvl">{bots}</div><div id="rvq">WHO IS IT?</div><div id="rvw">VELARIO</div><div id="rvs">EXTRAIT DE PARFUM · MADE IN USA</div>', cls="black", s1=s2["s1"])
+    for j in range(4): A(f'tl.fromTo("#rv{j}",{{y:80,opacity:0}},{{y:0,opacity:0.55,duration:0.3,ease:"power3.out"}},{at(t + 0.05 + j * 0.12)});')
+    rise("#rvq", t + 0.5, 20, 0.2); off("#rvq", t2 - 0.05, 0.08)
+    flash(t2, 1.0)
+    for j in range(4):
+        A(f'tl.to("#rv{j}",{{opacity:1,duration:0.1}},{at(t2)});')
+        A(f'tl.to("#rx{j}",{{x:{-700 if j < 2 else 700},rotation:{-25 if j < 2 else 25},opacity:0,duration:0.35,ease:"power3.in"}},{at(t2 + 0.03 + j * 0.04)});')
+    slam("#rvw", t2 + 0.1, 2.6, None, 0.14); rise("#rvs", t2 + 0.45, 20, 0.25)
+    A(f'tl.fromTo("#rvl",{{scale:1}},{{scale:1.06,duration:{at(s2["s1"] - t2)},ease:"none"}},{at(t2)});')
+    A(f'tl.fromTo("#sc_{s["id"]}",{{x:-24}},{{x:0,duration:0.45,ease:"elastic.out(1,0.3)",immediateRender:false}},{at(t2)});')
 # the usual suspects
 s = by["who"]; t = s["s0"]
 tags = "".join(f'<div id="ut{j}" class="ut" style="left:{x - 95}px"><i style="height:{h}px"></i><b>{v}</b></div>' for j, (x, h, v) in enumerate(((215, 170, "$300"), (490, 250, "$400"), (765, 140, "$500"))))
@@ -236,21 +268,39 @@ page = f'''<!doctype html>
       .dim2 {{ position: absolute; inset: 0; background: rgba(0,0,0,0.35); }}
       .ct {{ position: absolute; left: 120px; width: 740px; text-align: center; }}
       .ff {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; opacity: 0; }}
-      #c0 {{ top: 470px; font-family: "Cinzel", serif; font-weight: 900; font-size: 150px; line-height: 1; color: #fff; opacity: 0; text-shadow: 0 10px 40px #000; }}
-      #c1 {{ top: 690px; font-size: 56px; letter-spacing: 0.3em; padding-left: 0.3em; color: #d9d2c4; opacity: 0; }}
-      #c2 {{ top: 770px; font-family: "Cinzel", serif; font-weight: 900; font-size: 128px; line-height: 1; color: var(--gold); opacity: 0; white-space: nowrap; text-shadow: 0 10px 40px #000; }}
-      #c3 {{ top: 930px; font-size: 46px; letter-spacing: 0.2em; padding-left: 0.2em; opacity: 0; }}
+      #c0 {{ top: 380px; font-family: "Cinzel", serif; font-weight: 900; font-size: 100px; line-height: 1; color: #fff; opacity: 0; text-shadow: 0 10px 40px #000; }}
+      #c1 {{ top: 712px; font-size: 56px; letter-spacing: 0.3em; padding-left: 0.3em; color: #d9d2c4; opacity: 0; }}
+      #c2 {{ top: 790px; font-family: "Cinzel", serif; font-weight: 900; font-size: 124px; line-height: 1; color: var(--red); opacity: 0; white-space: nowrap; text-shadow: 0 10px 40px #000; }}
+      #c3 {{ top: 945px; font-family: "Cinzel", serif; font-weight: 900; font-size: 96px; color: var(--gold); white-space: nowrap; opacity: 0; text-shadow: 0 10px 40px #000; }}
       #c5 {{ top: 560px; font-family: "Cinzel", serif; font-weight: 900; font-size: 150px; line-height: 1; opacity: 0; text-shadow: 0 10px 40px #000; }}
       #c6 {{ top: 730px; font-family: "Cinzel", serif; font-weight: 900; font-size: 96px; line-height: 1; color: var(--gold); opacity: 0; white-space: nowrap; text-shadow: 0 10px 40px #000; }}
       #c7 {{ top: 880px; font-size: 44px; letter-spacing: 0.12em; opacity: 0; }}
-      #c4 {{ top: 1080px; font-size: 26px; letter-spacing: 0.3em; padding-left: 0.3em; color: var(--red); opacity: 0; }}
+      #c4 {{ top: 1110px; font-size: 26px; letter-spacing: 0.3em; padding-left: 0.3em; color: var(--red); opacity: 0; }}
+      #alert {{ position: absolute; left: -200px; top: 1330px; width: 1480px; height: 230px; transform: rotate(-6deg); }}
+      .atape {{ position: absolute; left: 0; width: 2400px; height: 88px; background: #F2C230; color: #0a0a0a; font-size: 50px; letter-spacing: 0.2em; line-height: 88px; white-space: nowrap; font-weight: 700; }}
+      #at1 {{ top: 0; }} #at2 {{ top: 120px; background: #C8202A; color: #fff; }}
+      #strobe {{ position: absolute; inset: 0; background: #C8202A; mix-blend-mode: screen; opacity: 0; }}
+      #exa {{ position: absolute; left: 240px; top: 470px; width: 600px; text-align: center; padding: 10px 0; border: 8px solid var(--red); color: var(--red); font-size: 84px; letter-spacing: 0.12em; font-weight: 700; opacity: 0; background: rgba(0,0,0,0.55); }}
+      #ext {{ position: absolute; left: 90px; top: 700px; width: 900px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-shadow: 0 8px 30px #000; }}
+      #ext span {{ font-size: 54px; letter-spacing: 0.22em; color: #fff; opacity: 0; }}
+      #ext b {{ font-family: "Cinzel", serif; font-weight: 900; font-size: 92px; color: var(--gold); white-space: nowrap; opacity: 0; }}
+      #rvl {{ position: absolute; inset: 0; transform-origin: 540px 900px; }}
+      .rvb {{ position: absolute; top: 560px; width: 240px; opacity: 0; }}
+      .rvb img {{ width: 220px; display: block; }}
+      .rxb {{ position: absolute; left: 6px; top: 172px; width: 208px; height: 92px; background: #080808; border: 3px solid var(--red); color: var(--red); font-size: 26px; font-weight: 700;
+        letter-spacing: 0.08em; display: flex; align-items: center; justify-content: center; }}
+      #rvq {{ position: absolute; left: 140px; top: 380px; width: 800px; text-align: center; font-size: 60px; letter-spacing: 0.3em; color: #fff; opacity: 0; }}
+      #rvw {{ position: absolute; left: 90px; top: 330px; width: 900px; text-align: center; font-family: "Cinzel", serif; font-weight: 900; font-size: 150px; letter-spacing: 0.06em;
+        color: var(--gold); opacity: 0; text-shadow: 0 10px 50px rgba(201,160,74,0.45); }}
+      #rvs {{ position: absolute; left: 90px; top: 1110px; width: 900px; text-align: center; font-size: 28px; letter-spacing: 0.22em; color: #e8e2d4; opacity: 0; }}
+      .rdx {{ font-style: normal; color: #e8e2d4; letter-spacing: -0.05em; }}
       .hl {{ position: absolute; left: 190px; width: 670px; height: 2px; background: rgba(255,255,255,0.14); }}
       .hl i {{ position: absolute; left: -60px; top: -16px; font-style: normal; font-size: 26px; color: rgba(255,255,255,0.4); }}
-      #sb {{ position: absolute; left: 334px; top: 380px; height: 640px; }}
+      #sb {{ position: absolute; left: 362px; top: 300px; height: 560px; }}
       #tag49 {{ position: absolute; left: 640px; top: 420px; width: 190px; height: 116px; background: linear-gradient(180deg,#D8B062,#A57B2C); color: #000; border-radius: 10px;
         font-family: "Cinzel", serif; font-weight: 900; font-size: 74px; display: flex; align-items: center; justify-content: center; transform-origin: 20px 58px; opacity: 0; }}
       #tag49 i {{ position: absolute; left: 12px; top: 50px; width: 16px; height: 16px; border-radius: 8px; background: #070707; }}
-      #pl {{ position: absolute; left: 215px; top: 890px; width: 550px; padding: 18px 0; background: #050505; border: 4px solid #e8e2d4; display: flex; flex-direction: column;
+      #pl {{ position: absolute; left: 215px; top: 895px; width: 550px; padding: 18px 0; background: #050505; border: 4px solid #e8e2d4; display: flex; flex-direction: column;
         align-items: center; gap: 6px; opacity: 0; }}
       #pl b {{ font-family: "Cinzel", serif; font-size: 46px; color: var(--gold); letter-spacing: 0.06em; }}
       #pl span {{ font-size: 22px; letter-spacing: 0.2em; color: #e8e2d4; }}

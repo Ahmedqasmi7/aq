@@ -43,3 +43,10 @@ and the real scam is paying $400.
 - Claims: 35% perfume oil, Extrait de Parfum, 10+ hours, small batch made in USA, free US shipping on 2+, 30-day returns.
 - Prices: $49 single (January), any 3 for $129 (vs $147 bought separately).
 - Never "dupe", "clone" or "copy". No em dashes on screen. Black and gold, Cinzel + Glacial Indifference.
+
+## Final cut (v16, "SCAMMING INFLUENCERS"): brand hidden until the reveal
+- Hook (user, 3rd brief): "There's a fragrance brand... that's been scamming influencers. Watch till the end to see what we found out." Cold open is a red/yellow SCAM ALERT tape, red strobe, siren, boom on frame 0, "THIS FRAGRANCE BRAND / HAS BEEN / SCAMMING / INFLUENCERS" in 2.4s.
+- "Designer brands don't want you to find out about this brand." over an EXHIBIT A card, then six designer-bottle witnesses with a LIGHT blur (boxblur 4) so the bottles read.
+- Velario stays hidden: redacted bottle cutouts (red_*.png) in suspect/newspaper/lab, placard "BRAND: ███", no spoken "Velario" (rougeon clip says "Valeria", swapped for hefty), l09's bottle label blurred, cold-open flashes use face crops only.
+- Reveal: "The brand behind it all... Velario." Four bottles, redaction bars rip off, VELARIO slam. Then a 14-witness praise montage at 1.2x, CASE CLOSED, end card with the corrected VO "$49 fragrances. Inspired by your favorite niche and designer scents... as extraits."
+- Tools: plan15.py f / gen15.py / score15.py f. 89.3s.
