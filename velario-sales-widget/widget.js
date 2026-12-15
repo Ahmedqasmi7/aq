@@ -41,7 +41,7 @@ const stats = ctx => {
   const os = (s.orders || []).filter(o => o[0] <= ctx.now).map(o => ({ t: o[0], amt: o[1], name: o[2], id: o[3], day: dayOf(o[0], TZ) }));
   const first = s.more ? dayOf(s.oldest, TZ) + 1 : s.from ?? today + 1;
   const days = Array.from({ length: 7 }, (_, i) => today - 6 + i).map(day => { const l = os.filter(o => o.day === day); return { day, sum: l.reduce((a, o) => a + o.amt, 0), n: l.length, full: day >= first }; });
-  const td = days[6], yd = days[5], yBy = os.filter(o => o.day === today - 1 && o.t <= ctx.now - DAY).reduce((a, o) => a + o.amt, 0);
+  const td = days[6], yd = days[5], yBy = os.filter(o => o.day === today - 1 && o.t <= Math.min(ctx.now, s.at || ctx.now) - DAY).reduce((a, o) => a + o.amt, 0);
   const pct = yd.full && yBy > 0 && td.full ? Math.round((td.sum / yBy - 1) * 100) : null;
   const week = days.filter(d => d.full), wSum = week.reduce((a, d) => a + d.sum, 0), wN = week.reduce((a, d) => a + d.n, 0);
   const todays = os.filter(o => o.day === today);
