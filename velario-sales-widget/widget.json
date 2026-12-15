@@ -1,0 +1,41 @@
+{
+ "skill": "55f45c6a.d963c6a7",
+ "harness": "1.1",
+ "name": "Velario Sales",
+ "prompt": "An iOS widget for my Shopify store (Velario, through the Shopify connector): today's sales, orders and AOV, black and gold.",
+ "look": {
+  "level": 2,
+  "style": "Plain card",
+  "idea": "How much Velario sold today, and versus yesterday",
+  "hero": "today's sales in gold-lit white, with orders and AOV under it and 7 days of gold bars",
+  "archetype": "number",
+  "palette": "black, warm ivory ink, gold accent",
+  "type": "default, hero 34"
+ },
+ "hosts": [
+  "admin.shopify.com"
+ ],
+ "location": false,
+ "settings": [],
+ "connector": {
+  "name": "Shopify",
+  "tools": [
+   "graphql_query"
+  ],
+  "reads": [
+   "graphql_query"
+  ]
+ },
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 30
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}

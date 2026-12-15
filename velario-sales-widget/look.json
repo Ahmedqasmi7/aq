@@ -1,0 +1,8 @@
+{"level": 2, "use": "office", "core": "today's sales in USD, order count, AOV, vs yesterday, last 7 days", "asked": "black and gold, refined, premium, not cheap or AI-looking", "theme": false, "build": "rates",
+"things": ["perfume flacon", "gold foil label", "receipt tape", "ledger page", "gift box ribbon", "atomizer cap"],
+"ideas": [
+ {"name": "Gold ledger", "body": "black ground, sales figure in gold as hero, thin gold bars for 7 days on one base line", "holds": "hero = today's sales; bars = daily sales; meta line = orders and AOV", "detail": "no order rows in small", "own": false, "ground": "#0B0B0C, #D4AF6A, #F5EBD7, #8A7A5C; dark twin same", "type": "default", "rows": "order number left, time and amount right", "fit": 5, "calm": false},
+ {"name": "Foil label", "body": "black card, gold hairline label band across top holding the date, figures below", "holds": "band = date; hero = sales; two columns = orders and AOV", "detail": "no chart in medium", "own": false, "ground": "#111111, #C9A45C, #EFE6D2, #5E5444", "type": "default", "rows": "plain", "fit": 4, "calm": false},
+ {"name": "Flacon fill", "body": "a flat bottle outline whose gold liquid rises with share of best day", "holds": "fill height = today vs best day of week", "detail": "AOV as small text", "own": false, "ground": "#0A0A0A, #D9B26F, #F2E8D5, #6B5D45", "type": "default", "rows": "none", "fit": 3, "calm": false},
+ {"name": "Plain card", "body": "white card, black ink, gold only on the chart", "holds": "hero = sales; meta = orders, AOV", "detail": "no ornament", "own": false, "ground": "#FFFFFF, #111111, #B08A3E; dark #0E0E0E", "type": "default", "rows": "plain", "fit": 5, "calm": true}
+]}
