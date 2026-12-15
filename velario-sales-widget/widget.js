@@ -28,8 +28,8 @@ const system = ({ ground = { light: "#FFFFFF", dark: "#1F1F1F" }, well = { light
     round: (icon, label, action, args, o = {}) => Button({ action, args }, Icon(icon, { label, font: 17, color: gray, width: 32, height: 32, ...o })),
     root: { containerBackground: { linear: [ground, ground] }, tint: accent, color: ink, lineGap: 3, padding: 4, ...FULL } }; };
 
-const GOLD = "#D4AF6A", INK = "#F5EFE3", LEFT = { maxWidth: "infinity", frameAlign: "leading" };
-const { t, second, main, quiet, round, root, muted } = system({ ground: "#0B0B0C", well: "#1A1918", ink: INK, gray: "#F5EFE3B3", muted: "#F5EFE38C", accent: GOLD });
+const GOLD = "#C9A55C", INK = "#F2EBDD", LEFT = { maxWidth: "infinity", frameAlign: "leading" };
+const { t, second, main, quiet, round, root, muted } = system({ ground: "#0E0D0B", well: "#1C1A16", ink: INK, gray: "#F2EBDDB3", muted: "#F2EBDD8C", accent: GOLD });
 
 const money = v => v >= 10000 ? "$" + (v / 1000).toFixed(1) + "K" : "$" + Math.round(v).toLocaleString("en-US");
 const aovText = v => v == null ? "–" : v < 100 ? "$" + v.toFixed(2) : "$" + Math.round(v);
@@ -52,32 +52,32 @@ const stats = ctx => {
 const change = (st, font = 13) => st.pct == null
   ? second(st.loaded ? "– vs yesterday" : "Not loaded yet", font, { color: muted })
   : HStack({ spacing: 4 }, second((st.pct > 0 ? "+" : "") + st.pct + "% vs yesterday", font, { privacy: true }),
-      Icon(st.pct > 0 ? "trend-up" : st.pct < 0 ? "trend-down" : "minus", { font: 17, color: st.pct >= 0 ? GOLD : "#F5EFE3B3", label: st.pct > 0 ? "Up" : st.pct < 0 ? "Down" : "Same", privacy: true }));
+      Icon(st.pct > 0 ? "trend-up" : st.pct < 0 ? "trend-down" : "minus", { font: 17, color: st.pct >= 0 ? GOLD : "#F2EBDDB3", label: st.pct > 0 ? "Up" : st.pct < 0 ? "Down" : "Same", privacy: true }));
 
-const heroBlock = (label, st, font = 34) => VStack({ align: "leading", spacing: 2 },
+const heroBlock = (label, st, big) => { const font = big && money(st.sum).length + st.plus.length <= 5 ? 48 : 34; return VStack({ align: "leading", spacing: 2 },
   second(label, 15),
   st.loaded ? t(money(st.sum) + st.plus, font, "bold", { contentTransition: "numericText", accentable: true, privacy: true, minScale: 0.8 })
-    : t("–", font, "bold", { color: muted }));
+    : t("–", font, "bold", { color: muted })); };
 
 const ordersLine = (st, font = 13) => HStack({ spacing: 4 }, second(count(st.n, "order") + st.plus + " ·", font, { fixedSize: true }), second("AOV " + aovText(st.aov), font, { privacy: true }));
 
 // 7 days of sales: today in gold, a day with no sale is a dot on the base line.
-const bars = (ctx, st, w, h) => { const bw = 10, cw = 16, max = Math.max(1, ...st.days.map(d => d.sum)), gap = (w - 7 * cw) / 6;
+const bars = (ctx, st, w, h, labels = true) => { const bw = labels ? 10 : 8, cw = labels ? 16 : 8, max = Math.max(1, ...st.days.map(d => d.sum)), gap = (w - 7 * cw) / 6;
   return HStack({ spacing: gap, align: "bottom", label: "Sales of the last 7 days", privacy: true }, st.days.map((d, i) => VStack({ spacing: 4, width: cw },
-    ZStack({ align: "bottom", width: bw, height: h }, Capsule({ fill: i === 6 ? GOLD : d.full ? "#F5EFE359" : "#F5EFE31F", width: bw, height: d.full ? Math.max(bw, (d.sum / max) * h) : bw, accentable: i === 6 })),
-    Text(sayDay(d.day, ctx.locale, { weekday: "narrow" }), { font: 13, color: muted, width: cw, textAlign: "center", lineLimit: 1 })))); };
+    ZStack({ align: "bottom", width: bw, height: h }, Capsule({ fill: i === 6 ? GOLD : d.full ? "#F2EBDD4D" : "#F2EBDD1F", width: bw, height: d.full ? Math.max(bw, (d.sum / max) * h) : bw, accentable: i === 6 })),
+    labels ? Text(sayDay(d.day, ctx.locale, { weekday: "narrow" }), { font: 13, color: muted, width: cw, textAlign: "center", lineLimit: 1 }) : null))); };
 
 const again = (ctx, side) => { const s = ctx.state;
   if (s.tapUntil > ctx.now) return quiet("Tap again", "refresh", null, { width: 112 });
   if (s.byTap && !s.at) return quiet("Load", "refresh", null, { width: 112 });
   return round("arrow-clockwise", "Refresh", "refresh", null, { frameAlign: side }); };
 
-const stale = ctx => ctx.state.at && ctx.now - ctx.state.at > 60 * 60000 ? Text({ date: ctx.state.at, style: "relative", font: 13, color: muted, lineLimit: 1 }) : null;
+const stale = (ctx, fs = 13) => ctx.state.at && ctx.now - ctx.state.at > 360 * 60000 ? Text({ date: ctx.state.at, style: "relative", font: fs, color: muted, lineLimit: 1 }) : null;
 
 const timeOf = (ctx, o, st) => formatOf(ctx.locale, { timeZone: TZ, hour: "numeric", minute: "2-digit", ...(o.day === st.today ? {} : { weekday: "short" }) }).format(new Date(o.t));
-const row = (ctx, st, h) => o => { const r = HStack({ spacing: 8, height: h, maxWidth: "infinity" },
+const row = (ctx, st, h) => o => { const top = o.amt === Math.max(...st.list.map(x => x.amt)); const r = HStack({ spacing: 8, height: h, maxWidth: "infinity" },
     t(o.name, 15, "semibold", { fixedSize: true }), second(timeOf(ctx, o, st), 15, { ...LEFT }),
-    t(money(o.amt), 15, "semibold", { monospacedDigit: true, privacy: true, fixedSize: true }));
+    t(money(o.amt), 15, "semibold", { color: top ? GOLD : INK, monospacedDigit: true, privacy: true, fixedSize: true }));
   return st.shop && /^\d+$/.test(String(o.id)) ? Link("https://admin.shopify.com/store/" + st.shop + "/orders/" + o.id, r) : r; };
 
 const stat = (label, value, priv) => VStack({ align: "leading", spacing: 4, ...LEFT }, second(label, 13), t(value, 15, "semibold", { privacy: priv, monospacedDigit: true, minScale: 0.8 }));
@@ -85,7 +85,7 @@ const stat = (label, value, priv) => VStack({ align: "leading", spacing: 4, ...L
 widget = {
   layout: 2,
   initialState: { at: 0, from: null, more: false, oldest: 0, shop: "", orders: [], byTap: null, tapUntil: 0, tapInput: null },
-  refreshMinutes: 30,
+  refreshMinutes: 180,
   async load(ctx) {
     const p = partsOf(dayOf(ctx.now, TZ) - 6), from = p.year + "-" + String(p.month).padStart(2, "0") + "-" + String(p.n).padStart(2, "0");
     const r = await read(ctx, "graphql_query", { query: Q(from) });
@@ -104,19 +104,19 @@ widget = {
   },
   actions: { async refresh(ctx) { ctx.isTap = true; return widget.load(ctx); } },
   leftOut: { small: ["refresh"] },
-  timeline(ctx) { const out = midnights(ctx.now); if (ctx.state.tapUntil > ctx.now) out.unshift({ at: ctx.state.tapUntil, state: {} }); return out; },
+  timeline(ctx) { const h0 = Math.floor(ctx.now / 3600000) * 3600000, out = Array.from({ length: 7 }, (_, i) => ({ at: h0 + (i + 1) * 3600000 + 1000, state: {} })).concat(midnights(ctx.now)).sort((a, b) => a.at - b.at).filter((e, i, a) => !i || e.at - a[i - 1].at > 60000); if (ctx.state.tapUntil > ctx.now) out.unshift({ at: ctx.state.tapUntil, state: {} }); return out; },
 
   render(ctx) {
     const f = ctx.family, st = stats(ctx), W = ctx.width, col = { ...root, align: "leading", spacing: 0 };
     if (f === "small") {
       const s = ctx.state, byTap = s.byTap || s.tapUntil > ctx.now;
-      return VStack(col, heroBlock("Sales today", st), Spacer({ minLength: 0 }),
-        byTap ? again(ctx, "leading") : VStack({ align: "leading", spacing: 4 }, second(count(st.n, "order") + st.plus, 13), stale(ctx) ?? change(st)));
+      return VStack(col, heroBlock("Velario today", st), Spacer({ minLength: 0 }),
+        byTap ? again(ctx, "leading") : VStack({ align: "leading", spacing: 8 }, stale(ctx) ?? second(count(st.n, "order") + st.plus + (st.pct == null ? "" : " · " + (st.pct > 0 ? "+" : "") + st.pct + "%"), 13, { privacy: st.pct != null }), bars(ctx, st, ctx.width - 40, 22, false)));
     }
-    const top = (hb, w) => HStack({ align: "top", spacing: 12, maxWidth: "infinity", height: 122 },
-      VStack({ align: "leading", spacing: 0, ...LEFT, maxHeight: "infinity" }, hb, Spacer({ minLength: 0 }), VStack({ align: "leading", spacing: 4 }, ordersLine(st), stale(ctx) ?? change(st))),
+    const top = (hb, w, fs = 13) => HStack({ align: "top", spacing: 12, maxWidth: "infinity", height: 122 },
+      VStack({ align: "leading", spacing: 0, ...LEFT, maxHeight: "infinity" }, hb, Spacer({ minLength: 0 }), VStack({ align: "leading", spacing: fs > 13 ? 6 : 4 }, ordersLine(st, fs), stale(ctx, fs) ?? change(st, fs))),
       VStack({ align: "trailing", spacing: 0, width: w, maxHeight: "infinity" }, again(ctx, "topTrailing"), Spacer({ minLength: 0 }), bars(ctx, st, w, 64)));
-    if (f === "medium") return VStack(col, top(heroBlock("Velario sales today", st), 132));
+    if (f === "medium") return VStack(col, top(heroBlock("Velario sales today", st, false), 132));
     const xl = f === "extraLarge";
     const week = xl ? VStack({ align: "leading", spacing: 8, height: 64, margin: { top: 16 } }, t("Last " + count(st.wDays, "day"), 15, "semibold"),
       HStack({ spacing: 12, maxWidth: "infinity" }, stat("Sales", st.loaded ? money(st.wSum) : "–", true), stat("Orders", st.loaded ? String(st.wN) : "–"), stat("AOV", st.wN ? aovText(st.wSum / st.wN) : "–", true))) : null;
@@ -124,7 +124,7 @@ widget = {
     const head = st.isToday ? count(st.n, "order") + st.plus + " today" : "Latest orders";
     const body = st.list.length ? List({ id: "orders", spacing: 0 }, Header({ height: 32 }, t(head, 17, "semibold", { ...LEFT, minScale: 0.8 })), st.list.map(row(ctx, st, rh)))
       : VStack({ ...FULL, align: "center", spacing: 8 }, Icon("receipt", { font: 28, style: "duotone", color: GOLD, fill: "#D4AF6A40" }), second(st.loaded ? "No orders this week" : "Orders show here", 15));
-    return VStack(col, top(heroBlock("Velario sales today", st), 140), week, VStack({ ...FULL, margin: { top: 16 } }, body));
+    return VStack(col, top(heroBlock("Velario sales today", st, true), 112, 15), week, VStack({ ...FULL, margin: { top: 16 } }, body));
   },
 
   lockScreen: {

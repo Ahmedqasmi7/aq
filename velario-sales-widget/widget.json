@@ -1,16 +1,16 @@
 {
- "skill": "55f45c6a.d963c6a7",
+ "skill": "55f45c6a.8fd241ff",
  "harness": "1.1",
  "name": "Velario Sales",
- "prompt": "An iOS widget for my Shopify store (Velario, through the Shopify connector): today's sales, orders and AOV, black and gold.",
+ "prompt": "An iOS widget for my Shopify store (Velario, through the Shopify connector): today's sales, orders and AOV, black and gold. Auto update every 3 hours; make it as premium and beautiful as possible.",
  "look": {
   "level": 2,
-  "style": "Plain card",
+  "style": "Ivory card",
   "idea": "How much Velario sold today, and versus yesterday",
-  "hero": "today's sales in gold-lit white, with orders and AOV under it and 7 days of gold bars",
+  "hero": "today's sales in ivory, 48 in large, with orders, AOV and 7 days of antique gold bars",
   "archetype": "number",
-  "palette": "black, warm ivory ink, gold accent",
-  "type": "default, hero 34"
+  "palette": "warm black, champagne ivory ink, antique gold accent",
+  "type": "default, hero 34, 48 in large"
  },
  "hosts": [
   "admin.shopify.com"
@@ -29,13 +29,14 @@
  "updates": [
   {
    "kind": "poll",
-   "origin": "inferred",
-   "minutes": 30
+   "origin": "asked",
+   "words": "auto update every 3 hours",
+   "minutes": 180
   },
   {
    "kind": "clock",
    "origin": "inferred",
-   "every": 1440
+   "every": 60
   }
  ]
 }
