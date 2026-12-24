@@ -1,0 +1,8 @@
+{"level": 1, "use": "personal", "core": "one short surah: its name and meaning, each verse in Arabic with its English meaning, verse number, next and previous verse, a new surah each day", "asked": "", "theme": false, "build": "word",
+"things": ["mushaf page", "round verse-end marker holding the number", "surah title band", "prayer mat", "lantern", "bookmark ribbon"],
+"ideas": [
+ {"name": "Verse marker", "body": "deep night-blue ground, a gold ring marker holding the verse number leads the Arabic line", "holds": "ring = verse number; row of small rings = position in the surah, current filled", "detail": "no ornament, no frame", "own": false, "ground": "#0F1A2B, #C9A55C, #F2EBDD, #8A93A6; dark twin same", "type": "default", "rows": "Arabic right, English under it", "fit": 5, "calm": false},
+ {"name": "Title band", "body": "a deep green band across the top holds the surah name, ivory body below with the verse", "holds": "band = surah name and number; body = verse", "detail": "no rings", "own": false, "ground": "#0E3B2E, #F4EFE4, #B8955A; dark #0B2A21", "type": "default", "rows": "plain", "fit": 4, "calm": false},
+ {"name": "Page margin", "body": "black ground, a thin gold column of verse numbers at the leading edge, text to the right", "holds": "column = verse numbers, current in gold", "detail": "no band", "own": false, "ground": "#0E0D0B, #C9A55C, #F2EBDD", "type": "default", "rows": "number, then text", "fit": 4, "calm": false},
+ {"name": "Plain page", "body": "white card, black ink, one gold mark for the verse number", "holds": "mark = verse number", "detail": "nothing else", "own": false, "ground": "#FFFFFF, #111111, #A8842F; dark #121212", "type": "default", "rows": "plain", "fit": 5, "calm": true}
+]}

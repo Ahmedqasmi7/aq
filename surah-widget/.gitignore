@@ -1,0 +1,8 @@
+# Checker output and the Shopify sample hold real store data: keep them out of git
+replies.json
+preview.json
+index.html
+*.svg
+kept/
+.rounds.json
+start.js
