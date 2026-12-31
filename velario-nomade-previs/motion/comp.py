@@ -38,6 +38,16 @@ def cover(fr, zoom=1.0, cx=0.5, cy=0.5, rot=0.0, ow=W, oh=H):
     im = im.resize((ow, oh), Image.LANCZOS, box=(x0, y0, x0+cw, y0+chh))
     return np.asarray(im, np.float32)/255
 
+def deblack(img, region=1.0):
+    """label contrast curve: crushes the grey sheen on the black label, keeps white/ivory type bright.
+    only low-saturation pixels (gold type and amber glass are left alone)."""
+    l = img.mean(2); sat = img.max(2)-img.min(2)
+    lc = np.clip((l-0.15)/(0.58-0.15), 0, None)*0.72
+    lc = np.where(l > 0.58, l*0.72/0.58*0+np.maximum(l, 0.72), lc)
+    ratio = np.where(l > 1e-4, lc/np.maximum(l, 1e-4), 1.0)
+    w = region*np.clip((0.17-sat)/0.07, 0, 1)
+    return img*(1+w*(ratio-1))[..., None]
+
 def grade(img, warm=0.6, contrast=1.15, sat=0.85, lift=True):
     l = img.mean(-1, keepdims=True)
     img = l+(img-l)*sat
@@ -79,6 +89,10 @@ EC = MD+'outEC/'; I23 = MD+'out23/'; E01 = MD+'out01/'
 def png(p): return np.asarray(Image.open(p).convert('RGB'), np.float32)/255
 def pnga(p):
     a = np.asarray(Image.open(p), np.float32)/255; return a[..., :3], a[..., 3:4]
+
+BD = S + 'bottle/D_'
+def bot(shot, i):
+    return png(f'{BD}{shot}/{i:03d}.png')
 
 def bottle_pending(f, label):
     """placeholder ONLY for internal layout; never ships"""
@@ -206,7 +220,17 @@ def frame(f):
         return None, img
     # ---------- 14 radiograph 103-114: BOTTLE (Gemini) ----------
     if f <= 114:
-        return 'BOTTLE-radiograph', bottle_pending(f, 'radiograph')
+        k = f-103
+        x = bot('xray', k+1)
+        lum = x.mean(axis=2, keepdims=True)
+        lum = np.clip((lum-0.18)/0.8, 0, 1)**2.6
+        sy = H*(0.08+0.84*eout((k+1)/12, 2))
+        rev = np.clip((sy-_yy)/90+0.5, 0, 1)[..., None]
+        edge = np.exp(-((_yy-sy)/10)**2)[..., None]
+        img = OBS + lum*rev*(IVO*0.55+GOLD*0.45)
+        img = img + (GOLD*0.9+HOT*0.3)*edge*(0.25+lum*3.0)
+        img = img + bloom(lum*rev*GOLD*0.6, 0.8, thresh=0.0, radii=(6, 24))*0.6
+        return 'BOTTLE-radiograph', img
     # ---------- 15 flash 115 ----------
     if f == 115:
         return None, np.zeros((H, W, 3), np.float32)+IVO*1.1
@@ -220,7 +244,11 @@ def frame(f):
         return None, grade(img, 0.5, 1.2, 1.0)
     # ---------- 17 hero 129-144, 18 atomizer 145-151: BOTTLE ----------
     if f <= 151:
-        return 'BOTTLE-hero', bottle_pending(f, 'hero')
+        k = f-129
+        img = grade(bot('hero', k+1) if k < 16 else bot('macro', k-15), 0.25, 1.05, 1.0, lift=False)
+        if k < 16:  # deepen the label black (same treatment as the end card)
+            img = deblack(img)
+        return 'BOTTLE-hero', img
     # ---------- 19 black 152-155 ----------
     if f <= 155:
         return None, np.zeros((H, W, 3), np.float32)+OBS*0.6
@@ -228,8 +256,14 @@ def frame(f):
     if f <= 171:
         k = f-156
         fr = clip(SH+'hd-spiral.mp4', 3.0, 16)[k]
-        img = cover(fr, 1.0+0.25*ein(k/15, 2))
-        return None, grade(img, 0.5, 1.2, 1.0)
+        img = grade(cover(fr, 1.0+0.25*ein(k/15, 2)), 0.5, 1.2, 1.0)
+        if k < 6:  # grow out of a single point of light, as the reference does
+            rr = 30+(H*0.75)*eout(k/6, 3)
+            d = np.sqrt((_xx-W/2)**2+(_yy-H*0.5)**2)
+            m = np.clip((rr-d)/(rr*0.35+1), 0, 1)[..., None]
+            core = np.exp(-(d/(18+20*k))**2)[..., None]*(1.4-0.2*k)
+            img = img*m+OBS*0.6*(1-m)+(HOT*0.6+GOLD*0.4)*core
+        return None, img
     # ---------- 21 profile gold mist 172-196: profile silhouette, gold dust drift, burns to ivory ----------
     if f <= 196:
         k = f-172
@@ -256,7 +290,29 @@ def frame(f):
         return None, png(f'{I23}{f-202:03d}.png')
     # ---------- EC 243-290: bottle plate (Gemini) under kinetic type ----------
     if f <= 290:
-        base = bottle_pending(f, 'ec')
+        k = f-243
+        base = grade(bot('ec', k+1), 0.2, 1.05, 1.0, lift=False)
+        # deepen the label black to match the Shopify label (gold/white type is saturated or bright, so it is spared)
+        box = (np.clip((_xx-300)/40, 0, 1)*np.clip((780-_xx)/40, 0, 1)*np.clip((_yy-760)/40, 0, 1)*np.clip((1300-_yy)/40, 0, 1))
+        base = deblack(base, box)
+        # pull the floor down so the stat line and URL read
+        fl = 1-0.62*np.clip((_yy-1290)/330, 0, 1)**0.8
+        side = 1-0.35*np.clip(np.abs(_xx-W/2)/(W/2), 0, 1)**2*np.clip((_yy-1290)/200, 0, 1)
+        base = base*(fl*side)[..., None]
+        if k < 18:
+            lv = clip(S+'lv/lv_C3pwDbZoSE5.mp4', 29.2, 18)[k]
+            sc_ = 0.78+0.004*k
+            lw_, lh_ = int(W*sc_), int(H*sc_)
+            small = np.asarray(Image.fromarray((np.clip(cover(lv),0,1)*255).astype(np.uint8)).resize((lw_, lh_), Image.LANCZOS), np.float32)/255
+            can = np.zeros((H, W, 3), np.float32)+OBS; am = np.zeros((H, W, 1), np.float32)
+            ox, oy = (W-lw_)//2, 430-int(40*k/17)
+            ys, ye = oy, min(H, oy+lh_)
+            can[ys:ye, ox:ox+lw_] = small[:ye-ys]; am[ys:ye, ox:ox+lw_] = 1
+            am = blur(np.repeat(am, 3, 2), 150)[..., :1]
+            lv = blur(can*am+OBS*(1-am), 15)
+            lv = grade(lv*0.62, 0.4, 1.1, 0.9)
+            mix = ease(np.clip((k-11)/6, 0, 1))
+            base = lv*(1-mix)+base*mix
         rgb, a = pnga(f'{EC}{f-242:03d}.png')
         return 'BOTTLE-ec', base*(1-a)+rgb*a
     # ---------- 24 strobe 291-296 ----------
