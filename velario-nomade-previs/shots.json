@@ -1,0 +1,152 @@
+[
+ {
+  "name": "01 ember streak",
+  "start": 1,
+  "end": 5,
+  "frames": 5
+ },
+ {
+  "name": "02 oud-ember burst",
+  "start": 6,
+  "end": 6,
+  "frames": 1
+ },
+ {
+  "name": "03 profile rim light",
+  "start": 7,
+  "end": 12,
+  "frames": 6
+ },
+ {
+  "name": "04 3x3 x-ray to CT disc",
+  "start": 13,
+  "end": 15,
+  "frames": 3
+ },
+ {
+  "name": "05 whip",
+  "start": 16,
+  "end": 16,
+  "frames": 1
+ },
+ {
+  "name": "B1 agarwood evolution",
+  "start": 17,
+  "end": 35,
+  "frames": 19
+ },
+ {
+  "name": "07 chip smears to smoke",
+  "start": 36,
+  "end": 38,
+  "frames": 3
+ },
+ {
+  "name": "B2 nomad pictogram",
+  "start": 39,
+  "end": 52,
+  "frames": 14
+ },
+ {
+  "name": "09 smear",
+  "start": 53,
+  "end": 53,
+  "frames": 1
+ },
+ {
+  "name": "B3 dune sunrise flare",
+  "start": 54,
+  "end": 76,
+  "frames": 23
+ },
+ {
+  "name": "11 saffron crocus",
+  "start": 77,
+  "end": 84,
+  "frames": 8
+ },
+ {
+  "name": "12 dark rose on plum",
+  "start": 85,
+  "end": 90,
+  "frames": 6
+ },
+ {
+  "name": "B4 circle match cuts",
+  "start": 91,
+  "end": 102,
+  "frames": 12
+ },
+ {
+  "name": "14 bottle radiograph",
+  "start": 103,
+  "end": 114,
+  "frames": 12
+ },
+ {
+  "name": "15 glass flash",
+  "start": 115,
+  "end": 115,
+  "frames": 1
+ },
+ {
+  "name": "16 amber floods glass",
+  "start": 116,
+  "end": 128,
+  "frames": 13
+ },
+ {
+  "name": "17 hero turn + cap seat",
+  "start": 129,
+  "end": 144,
+  "frames": 16
+ },
+ {
+  "name": "18 atomizer press",
+  "start": 145,
+  "end": 151,
+  "frames": 7
+ },
+ {
+  "name": "19 black",
+  "start": 152,
+  "end": 155,
+  "frames": 4
+ },
+ {
+  "name": "20 sillage nebula",
+  "start": 156,
+  "end": 171,
+  "frames": 16
+ },
+ {
+  "name": "21 profile in gold mist",
+  "start": 172,
+  "end": 196,
+  "frames": 25
+ },
+ {
+  "name": "22 ivory out",
+  "start": 197,
+  "end": 202,
+  "frames": 6
+ },
+ {
+  "name": "23 halftone smoke to infinity",
+  "start": 203,
+  "end": 242,
+  "frames": 40
+ },
+ {
+  "name": "EC end card",
+  "start": 243,
+  "end": 290,
+  "frames": 48
+ },
+ {
+  "name": "24 strobe loop",
+  "start": 291,
+  "end": 296,
+  "frames": 6
+ }
+]
